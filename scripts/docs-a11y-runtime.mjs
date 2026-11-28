@@ -343,14 +343,19 @@ async function createBrowserAuditor(viewports) {
             if (${JSON.stringify(viewportId === 'mobile')} && localNav && maxScrollTop > 80) {
               const previousScrollBehavior = root.style.scrollBehavior;
               root.style.scrollBehavior = 'auto';
-              window.scrollTo(0, Math.min(640, maxScrollTop));
-              await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+              // 页面初始化可能恢复滚动位置。先确认实际滚动，再采样吸顶位置。
+              const targetScrollTop = Math.min(640, maxScrollTop);
+              const deadline = performance.now() + 1000;
+              do {
+                window.scrollTo({ top: targetScrollTop, behavior: 'instant' });
+                await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+              } while (window.scrollY < 80 && performance.now() < deadline);
 
               const localNavStyle = window.getComputedStyle(localNav);
               localNavPosition = localNavStyle.position;
               localNavTop = Math.round(localNav.getBoundingClientRect().top * 100) / 100;
               scrollTop = Math.round(window.scrollY);
-              localNavSticky = ['sticky', 'fixed'].includes(localNavPosition) && Math.abs(localNavTop) <= 2;
+              localNavSticky = scrollTop >= 80 && ['sticky', 'fixed'].includes(localNavPosition) && Math.abs(localNavTop) <= 2;
               window.scrollTo(0, 0);
               root.style.scrollBehavior = previousScrollBehavior;
             }

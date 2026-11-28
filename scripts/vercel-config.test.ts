@@ -11,6 +11,7 @@ describe('Vercel documentation deployment config', () => {
 
     expect(config).toEqual({
       $schema: 'https://openapi.vercel.sh/vercel.json',
+      cleanUrls: true,
       installCommand: 'pnpm install --frozen-lockfile',
       buildCommand: 'pnpm docs:build',
       outputDirectory: 'docs/.vitepress/dist'

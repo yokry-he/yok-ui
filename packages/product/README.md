@@ -1,14 +1,14 @@
 # @yok-ui/product
 
-Productivity and developer-experience components for Yok UI.
+Yok UI 的效率与开发体验组件包，提供命令面板、代码展示、复制操作和主题切换能力。
 
-## Install
+## 安装
 
 ```bash
 pnpm add @yok-ui/product @yok-ui/core @yok-ui/themes
 ```
 
-## Full import
+## 完整引入
 
 ```ts
 import { createApp } from 'vue'
@@ -22,10 +22,16 @@ import App from './App.vue'
 createApp(App).use(YokCore).use(YokProduct).mount('#app')
 ```
 
-## On-demand import
+## 按需引入
 
 ```ts
-import { YCodeBlock, YCommandPalette, YCopyButton, YThemeSwitcher } from '@yok-ui/product'
+import { YCommandPalette } from '@yok-ui/product/command-palette'
+import { YCopyButton } from '@yok-ui/product/copy-button'
+import '@yok-ui/themes/yok-light.css'
+import '@yok-ui/core/styles/base.css'
+import '@yok-ui/core/button/style.css'
+import '@yok-ui/product/command-palette/style.css'
+import '@yok-ui/product/copy-button/style.css'
 ```
 
-Product components depend on Core tokens and base interaction styles, so import a theme and Core styles once in your app entry.
+Product 组件依赖 Core 的 Token 与基础交互样式。使用 Resolver 时，基础样式和 `YCopyButton` 所需的 Button 样式会自动补齐。

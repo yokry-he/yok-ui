@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YStatistic'
@@ -37,7 +38,8 @@ const props = withDefaults(defineProps<Props>(), {
   ariaLabel: ''
 })
 
-const accessibleName = computed(() => props.ariaLabel || props.title || 'Statistic')
+const yokConfig = useYokConfig()
+const accessibleName = computed(() => props.ariaLabel || props.title || yokConfig.t('statistic.ariaLabel'))
 
 const formattedValue = computed(() => {
   if (props.formatter) {
@@ -92,7 +94,7 @@ const formattedValue = computed(() => {
     <div v-if="loading" class="yok-statistic__loading" role="status" aria-live="polite">
       <span class="yok-statistic__skeleton yok-statistic__skeleton--value" />
       <span class="yok-statistic__skeleton yok-statistic__skeleton--unit" />
-      <span class="yok-statistic__loading-text">Loading statistic</span>
+      <span class="yok-statistic__loading-text">{{ yokConfig.t('statistic.loading') }}</span>
     </div>
 
     <div v-else class="yok-statistic__content" aria-live="polite">

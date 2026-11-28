@@ -20,7 +20,7 @@ describe('YBulkActionMenu', () => {
       }
     })
 
-    expect(wrapper.text()).toContain('3 selected')
+    expect(wrapper.text()).toContain('3 项已选择')
     expect(wrapper.get('button[aria-haspopup="menu"]').attributes('aria-expanded')).toBe('false')
 
     await wrapper.get('button[aria-haspopup="menu"]').trigger('click')
@@ -64,7 +64,7 @@ describe('YBulkActionMenu', () => {
     const trigger = wrapper.get('button[aria-haspopup="menu"]')
 
     expect(trigger.attributes('disabled')).toBeDefined()
-    expect(wrapper.text()).toContain('0 selected')
+    expect(wrapper.text()).toContain('0 项已选择')
 
     await trigger.trigger('click')
 

@@ -18,18 +18,18 @@ const searchCode = [
 ].join('\n')
 </script>
 
-# Empty
+# 空状态 Empty
 
 Empty 用于空列表、未创建资源和路线图占位。Yok UI 的空状态保持友好，但必须提供下一步动作。
 
-::: tip TIP
+::: tip 提示 TIP
 `YEmpty` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## First creation {#empty-first-creation}
+## 首次使用 First creation {#empty-first-creation}
 
 <DocDemo
-  title="First creation"
+  title="首次使用 First creation"
   description="首次创建空态要说明价值并提供明确下一步，不只展示“暂无数据”。"
   :code="createCode"
   :setup="emptySetup"
@@ -42,10 +42,10 @@ Empty 用于空列表、未创建资源和路线图占位。Yok UI 的空状态�
   </YEmpty>
 </DocDemo>
 
-## Search empty {#empty-search-empty}
+## 搜索 Search empty {#empty-search-empty}
 
 <DocDemo
-  title="Search empty"
+  title="搜索 Search empty"
   description="搜索无结果时优先提供清除筛选或调整关键词的入口。"
   :code="searchCode"
   :setup="emptySetup"
@@ -58,7 +58,7 @@ Empty 用于空列表、未创建资源和路线图占位。Yok UI 的空状态�
   </YEmpty>
 </DocDemo>
 
-## Usage notes {#empty-usage-notes}
+## 使用说明 Usage notes {#empty-usage-notes}
 
 - Empty 必须说明为什么没有内容，并给出下一步；不要只展示图形或一句 “暂无数据”。
 - 首次创建空态应强调价值和创建入口；搜索无结果应优先提供清除筛选或修改关键词。
@@ -66,11 +66,11 @@ Empty 用于空列表、未创建资源和路线图占位。Yok UI 的空状态�
 - 移动端空态保持短标题和单一主操作，避免把整页变成大面积空白。
 - 操作区可使用默认插槽；需要更明确结构时使用 `#action`。
 
-## Empty API {#empty-api}
+## 接口说明 Empty API {#empty-api}
 
 <ComponentApiSection name="YEmpty" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 空状态标题和说明应明确解释当前为什么没有内容。
 - `action` 插槽中的下一步操作应使用真实按钮或链接语义。

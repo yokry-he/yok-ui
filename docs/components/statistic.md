@@ -120,18 +120,18 @@ const countdownCode = [
 ].join('\n')
 </script>
 
-# Statistic
+# 统计数值 Statistic / 倒计时 Countdown
 
 Statistic 用于突出展示关键数值，例如活跃用户、转化率、余额、库存、完成度或同比变化。它参考 Ant Design 的 `Statistic` 数据展示模式，保留 `value`、`title`、`prefix`、`suffix`、`precision`、`formatter`、`loading` 等常用能力，同时用 Vue 插槽扩展标题、数值和单位区域。
 
-::: tip TIP
+::: tip 提示 TIP
 `YStatistic` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic statistics {#statistic-basic-statistics}
+## 基础用法 Basic statistics {#statistic-basic-statistics}
 
 <DocDemo
-  title="Basic statistics"
+  title="基础用法 Basic statistics"
   description="核心指标应把数值、标题和单位一起表达，避免只依赖颜色区分状态。"
   :code="basicCode"
   :setup="statisticSetup"
@@ -144,10 +144,10 @@ Statistic 用于突出展示关键数值，例如活跃用户、转化率、余�
   </div>
 </DocDemo>
 
-## Unit And Precision {#statistic-unit-and-precision}
+## 单位 Unit And Precision {#statistic-unit-and-precision}
 
 <DocDemo
-  title="Unit and precision"
+  title="单位与精度 Unit and precision"
   description="金额和国际化数字格式需要明确精度、千分位和小数分隔符。"
   :code="precisionCode"
   :setup="statisticSetup"
@@ -173,7 +173,7 @@ Statistic 用于突出展示关键数值，例如活跃用户、转化率、余�
   </div>
 </DocDemo>
 
-## Usage notes {#statistic-usage-notes}
+## 使用说明 Usage notes {#statistic-usage-notes}
 
 - Statistic 适合突出一个关键数值，例如概览页 KPI、余额、转化率、库存和任务完成度；如果需要比较多行数据，应优先使用 Table、Descriptions 或图表。
 - 金额、比例、库存等业务含义应通过 `prefix`、`suffix`、`title` 和可读文本共同表达，不要只依赖颜色区分增长、风险或状态。
@@ -182,10 +182,10 @@ Statistic 用于突出展示关键数值，例如活跃用户、转化率、余�
 - 仪表盘或详情摘要中可以把 Statistic 放入 `YCard`，让指标标题、说明和操作入口形成稳定的信息块。
 - 读屏重点指标建议提供 `ariaLabel`；数值区域使用 `aria-live="polite"`，动态更新时不会打断当前朗读。
 
-## Formatter And Loading {#statistic-formatter-and-loading}
+## 格式化与加载 Formatter And Loading {#statistic-formatter-and-loading}
 
 <DocDemo
-  title="Formatter and loading"
+  title="格式化与加载 Formatter and loading"
   description="formatter 适合比例和业务格式化；loading 保持指标区域结构并提供状态反馈。"
   :code="formatterCode"
   :setup="statisticSetup"
@@ -205,10 +205,10 @@ Statistic 用于突出展示关键数值，例如活跃用户、转化率、余�
   </div>
 </DocDemo>
 
-## Custom Value {#statistic-custom-value}
+## 自定义内容 Custom Value {#statistic-custom-value}
 
 <DocDemo
-  title="Custom value"
+  title="自定义数值 Custom value"
   description="自定义 value 插槽时仍应保留可读文本，不要只渲染图形或装饰。"
   :code="customValueCode"
   :setup="statisticSetup"
@@ -227,10 +227,10 @@ Statistic 用于突出展示关键数值，例如活跃用户、转化率、余�
   </YStatistic>
 </DocDemo>
 
-## Countdown {#statistic-countdown}
+## 倒计时 Countdown {#statistic-countdown}
 
 <DocDemo
-  title="Countdown"
+  title="倒计时 Countdown"
   description="倒计时用于活动、订单和权益剩余时间，使用 timer 语义并在结束时配合业务提示。"
   :code="countdownCode"
   :setup="statisticSetup"
@@ -258,11 +258,11 @@ Statistic 用于突出展示关键数值，例如活跃用户、转化率、余�
   </div>
 </DocDemo>
 
-## Statistic API {#statistic-api}
+## 接口说明 Statistic API {#statistic-api}
 
 <ComponentApiSection :names="['YStatistic', 'YCountdown']" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 外层使用具名 `section`，默认可访问名称来自 `ariaLabel` 或 `title`。
 - `loading` 时同步 `aria-busy="true"`，并通过 `role="status"` 提供加载状态文本。

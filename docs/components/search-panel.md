@@ -39,18 +39,18 @@ const searchPanelSetup = [
 const basicCode = '<YSearchPanel v-model="filters" :fields="fields" />'
 </script>
 
-# Search Panel
+# 搜索面板 Search Panel
 
 Search Panel 用于后台筛选区，适合放在表格或数据列表上方。当前版本支持输入框和选择器字段。
 
-::: tip TIP
+::: tip 提示 TIP
 `YSearchPanel` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Table filters {#search-panel-table-filters}
+## 表格 Table filters {#search-panel-table-filters}
 
 <DocDemo
-  title="Table filters"
+  title="表格 Table filters"
   description="筛选面板以配置驱动字段，适合放在表格、资源页或 CRUD 页面顶部。"
   :code="basicCode"
   :setup="searchPanelSetup"
@@ -59,11 +59,11 @@ Search Panel 用于后台筛选区，适合放在表格或数据列表上方。�
   <YSearchPanel v-model="filters" :fields="fields" />
 </DocDemo>
 
-## Search Panel API {#search-panel-api}
+## 接口说明 Search Panel API {#search-panel-api}
 
 <ComponentApiSection name="YSearchPanel" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 每个字段都会使用配置中的 `label` 作为可访问名称，避免只依赖 placeholder。
 - 提交和重置按钮使用原生 button 语义，支持 Enter / Space 激活。

@@ -109,7 +109,7 @@ function handleClick(event: MouseEvent) {
 }
 
 .yok-link--primary {
-  --yok-link-color: var(--yok-color-primary);
+  --yok-link-color: var(--yok-semantic-text-link, var(--yok-color-primary));
 }
 
 .yok-link--success {

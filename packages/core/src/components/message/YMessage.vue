@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YMessage'
@@ -13,17 +15,20 @@ interface Props {
   closeLabel?: string
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   tone: 'info',
   title: '',
   closable: false,
   role: 'status',
-  closeLabel: 'Close message'
+  closeLabel: ''
 })
 
 defineEmits<{
   close: []
 }>()
+
+const yokConfig = useYokConfig()
+const resolvedCloseLabel = computed(() => props.closeLabel || yokConfig.t('message.close'))
 </script>
 
 <template>
@@ -33,7 +38,7 @@ defineEmits<{
       <strong v-if="title">{{ title }}</strong>
       <span><slot /></span>
     </div>
-    <button v-if="closable" class="yok-message__close yok-focus-ring" type="button" :aria-label="closeLabel" @click="$emit('close')">
+    <button v-if="closable" class="yok-message__close yok-focus-ring" type="button" :aria-label="resolvedCloseLabel" @click="$emit('close')">
       <YInternalIcon name="close" />
     </button>
   </div>

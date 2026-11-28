@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YBulkActionMenu'
@@ -37,10 +38,6 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   actions: () => [],
   open: undefined,
-  label: 'More actions',
-  selectedText: 'selected',
-  clearText: 'Clear',
-  ariaLabel: 'Bulk action menu',
   disabled: false
 })
 
@@ -52,17 +49,22 @@ const emit = defineEmits<{
 
 const internalOpen = ref(false)
 const confirmingValue = ref('')
+const { adminText, commonText } = useAdminLocale()
+const resolvedLabel = computed(() => adminText(props.label, '更多操作'))
+const resolvedSelectedText = computed(() => adminText(props.selectedText, '项已选择'))
+const resolvedClearText = computed(() => commonText(props.clearText, 'common.clear'))
+const resolvedAriaLabel = computed(() => props.ariaLabel ?? props.label ?? '批量操作菜单')
 const isControlled = computed(() => props.open !== undefined)
 const selectedCount = computed(() => props.selectedRowKeys.length)
 const hasSelection = computed(() => selectedCount.value > 0)
 const menuDisabled = computed(() => props.disabled || !hasSelection.value)
 const isOpen = computed(() => (menuDisabled.value ? false : isControlled.value ? Boolean(props.open) : internalOpen.value))
-const selectedSummary = computed(() => `${selectedCount.value} ${props.selectedText}`)
+const selectedSummary = computed(() => `${selectedCount.value} ${resolvedSelectedText.value}`)
 const groupedActions = computed(() => {
   const groups: Array<{ label: string; actions: YBulkActionMenuItem[] }> = []
 
   props.actions.forEach((action) => {
-    const groupLabel = action.group || 'Actions'
+    const groupLabel = action.group || '操作'
     let group = groups.find((item) => item.label === groupLabel)
 
     if (!group) {
@@ -165,12 +167,12 @@ watch(
       :disabled="menuDisabled"
       @click="toggleOpen"
     >
-      {{ label }}
+      {{ resolvedLabel }}
       <span class="yok-bulk-action-menu__chevron" aria-hidden="true">⌄</span>
     </button>
 
     <div v-if="isOpen" class="yok-bulk-action-menu__popover">
-      <div class="yok-bulk-action-menu__panel" role="menu" :aria-label="label" @keydown="handleMenuKeydown">
+      <div class="yok-bulk-action-menu__panel" role="menu" :aria-label="resolvedAriaLabel" @keydown="handleMenuKeydown">
         <section v-for="group in groupedActions" :key="group.label" class="yok-bulk-action-menu__group">
           <p class="yok-bulk-action-menu__group-label">{{ group.label }}</p>
           <button
@@ -184,7 +186,7 @@ watch(
           >
             <span class="yok-bulk-action-menu__item-copy">
               <strong>
-                {{ confirmingValue === action.value ? action.confirmText || 'Confirm' : action.label }}
+                {{ confirmingValue === action.value ? action.confirmText || commonText(undefined, 'common.confirm') : action.label }}
               </strong>
               <small v-if="action.description">{{ action.description }}</small>
             </span>
@@ -198,7 +200,7 @@ watch(
           :disabled="!hasSelection"
           @click="clearSelection"
         >
-          {{ clearText }}
+          {{ resolvedClearText }}
         </button>
       </div>
     </div>

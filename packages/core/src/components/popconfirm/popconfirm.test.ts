@@ -15,6 +15,7 @@ describe('YPopconfirm', () => {
 
     await wrapper.get('.yok-popconfirm__trigger').trigger('click')
     expect(wrapper.text()).toContain('Archive item?')
+    expect(wrapper.findAll('.yok-popconfirm__actions button').map((button) => button.text())).toEqual(['取消', '确认'])
 
     await wrapper.get('.yok-popconfirm__confirm').trigger('click')
     expect(wrapper.emitted('confirm')).toHaveLength(1)

@@ -37,7 +37,7 @@ describe('component docs Select parity', () => {
     expect(docs.length).toBeGreaterThan(100)
 
     for (const doc of docs) {
-      expect(doc.source, `${doc.file} should include a Select-style tip`).toContain('::: tip TIP')
+      expect(doc.source, `${doc.file} should include a Select-style tip`).toContain('::: tip 提示 TIP')
       expect(doc.source, `${doc.file} should not embed the old live runner section`).not.toMatch(/<LiveExampleRunner|## Live example/)
       expect(doc.source, `${doc.file} should not expose Playground or GitHub edit controls in static demos`).not.toMatch(
         /data-demo-action="source-file"|在\s*Playground|GitHub\s*中编辑|github\s*中编辑/i
@@ -51,7 +51,7 @@ describe('component docs Select parity', () => {
         new RegExp(`^## .+ API \\{#${doc.slug}-api\\}`, 'm')
       )
       expect(doc.source, `${doc.file} should expose a stable accessibility heading`).toMatch(
-        /^## Accessibility \{#accessibility\}/m
+        /^## 无障碍访问 Accessibility \{#accessibility\}/m
       )
     }
   })
@@ -59,7 +59,7 @@ describe('component docs Select parity', () => {
   it('orders API before Accessibility without rendering development evidence widgets', () => {
     for (const doc of docs) {
       const apiIndex = getLineIndex(doc.source, /^## .+ API \{#[^}]+\}/)
-      const accessibilityIndex = getLineIndex(doc.source, /^## Accessibility \{#accessibility\}/)
+      const accessibilityIndex = getLineIndex(doc.source, /^## 无障碍访问 Accessibility \{#accessibility\}/)
 
       expect(apiIndex, `${doc.file} API heading should exist`).toBeGreaterThan(-1)
       expect(accessibilityIndex, `${doc.file} Accessibility heading should exist`).toBeGreaterThan(apiIndex)
@@ -101,7 +101,7 @@ describe('component docs Select parity', () => {
     for (const doc of docs) {
       const firstDemoIndex = getLineIndex(doc.source, /^<DocDemo\b/)
       const apiIndex = getLineIndex(doc.source, /^## .+ API \{#[^}]+\}/)
-      const accessibilityIndex = getLineIndex(doc.source, /^## Accessibility \{#accessibility\}/)
+      const accessibilityIndex = getLineIndex(doc.source, /^## 无障碍访问 Accessibility \{#accessibility\}/)
 
       expect(firstDemoIndex, `${doc.file} should include at least one example before API`).toBeGreaterThan(-1)
       expect(apiIndex, `${doc.file} API should follow example sections`).toBeGreaterThan(firstDemoIndex)

@@ -32,7 +32,7 @@ describe('SourceFileReference', () => {
     const wrapper = mount(SourceFileReference)
 
     expect(wrapper.get('.source-file-reference__docs-link').attributes('href')).toBe('/components/button')
-    expect(wrapper.get('.source-file-reference__docs-link').text()).toContain('返回 Button 文档')
+    expect(wrapper.get('.source-file-reference__docs-link').text()).toContain('返回 按钮 Button 文档')
     expect(wrapper.get('.source-file-reference__copy').attributes('aria-label')).toBe('复制当前源码')
     await nextTick()
     expect(wrapper.get('.source-file-reference__copy').attributes('data-hydrated')).toBe('true')

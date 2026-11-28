@@ -14,6 +14,8 @@ describe('YBacktop', () => {
       }
     })
 
+    expect(wrapper.get('button').attributes('aria-label')).toBe('返回顶部')
+
     await wrapper.get('button').trigger('click')
 
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })

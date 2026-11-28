@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { YButton, YTag, YTextarea } from '@yok-ui/core'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YApprovalCommentBox'
@@ -58,18 +59,13 @@ const props = withDefaults(defineProps<Props>(), {
   selectedSuggestions: () => [],
   suggestions: () => [],
   attachments: () => [],
-  title: 'Approval comment',
   description: '',
   reviewer: '',
   target: '',
-  placeholder: 'Write a clear review comment...',
   maxLength: 500,
   required: true,
   disabled: false,
   loading: false,
-  submitText: 'Submit review',
-  cancelText: 'Cancel',
-  ariaLabel: 'Approval comment'
 })
 
 const emit = defineEmits<{
@@ -82,15 +78,21 @@ const emit = defineEmits<{
 }>()
 
 const errorMessage = ref('')
+const { adminText, commonText } = useAdminLocale()
+const resolvedTitle = computed(() => adminText(props.title, '审批意见'))
+const resolvedPlaceholder = computed(() => adminText(props.placeholder, '请输入清晰、具体的审批意见'))
+const resolvedSubmitText = computed(() => adminText(props.submitText, '提交审核'))
+const resolvedCancelText = computed(() => commonText(props.cancelText, 'common.cancel'))
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '审批意见'))
 const commentLength = computed(() => props.modelValue.length)
 const remaining = computed(() => Math.max(props.maxLength - commentLength.value, 0))
 const selectedSuggestionItems = computed(() =>
   props.suggestions.filter((suggestion) => props.selectedSuggestions.includes(suggestion.value))
 )
 const decisionOptions: Array<{ label: string; value: YApprovalDecision; tone: YApprovalSuggestionTone }> = [
-  { label: 'Approve', value: 'approve', tone: 'success' },
-  { label: 'Request changes', value: 'requestChanges', tone: 'warning' },
-  { label: 'Reject', value: 'reject', tone: 'danger' }
+  { label: '批准', value: 'approve', tone: 'success' },
+  { label: '要求修改', value: 'requestChanges', tone: 'warning' },
+  { label: '拒绝', value: 'reject', tone: 'danger' }
 ]
 
 function updateComment(value: string) {
@@ -134,7 +136,7 @@ function submitComment() {
   const comment = props.modelValue.trim()
 
   if (props.required && !comment) {
-    errorMessage.value = 'Comment is required.'
+    errorMessage.value = '请输入审批意见。'
     emit('invalid', errorMessage.value)
     return
   }
@@ -162,10 +164,10 @@ watch(
 </script>
 
 <template>
-  <section class="yok-approval-comment-box" :aria-label="ariaLabel" :aria-busy="loading ? 'true' : 'false'">
+  <section class="yok-approval-comment-box" :aria-label="resolvedAriaLabel" :aria-busy="loading ? 'true' : 'false'">
     <header class="yok-approval-comment-box__header">
       <div class="yok-approval-comment-box__copy">
-        <h3>{{ title }}</h3>
+        <h3>{{ resolvedTitle }}</h3>
         <p v-if="description">{{ description }}</p>
       </div>
       <div v-if="reviewer || target" class="yok-approval-comment-box__meta">
@@ -174,7 +176,7 @@ watch(
       </div>
     </header>
 
-    <div class="yok-approval-comment-box__decisions" role="group" aria-label="Review decision">
+    <div class="yok-approval-comment-box__decisions" role="group" aria-label="审核决定">
       <button
         v-for="option in decisionOptions"
         :key="option.value"
@@ -195,8 +197,8 @@ watch(
 
     <YTextarea
       :model-value="modelValue"
-      label="Comment"
-      :placeholder="placeholder"
+      label="审批意见"
+      :placeholder="resolvedPlaceholder"
       :rows="4"
       :disabled="disabled || loading"
       :error="errorMessage"
@@ -207,10 +209,10 @@ watch(
       <span class="yok-approval-comment-box__counter" :data-limit="remaining === 0 ? 'true' : undefined">
         {{ commentLength }} / {{ maxLength }}
       </span>
-      <span v-if="required" class="yok-approval-comment-box__required">Required</span>
+      <span v-if="required" class="yok-approval-comment-box__required">必填</span>
     </div>
 
-    <div v-if="suggestions.length" class="yok-approval-comment-box__suggestions" aria-label="Comment suggestions">
+    <div v-if="suggestions.length" class="yok-approval-comment-box__suggestions" aria-label="审批意见建议">
       <button
         v-for="suggestion in suggestions"
         :key="suggestion.value"
@@ -229,7 +231,7 @@ watch(
       </button>
     </div>
 
-    <ul v-if="attachments.length" class="yok-approval-comment-box__attachments" aria-label="Review attachments">
+    <ul v-if="attachments.length" class="yok-approval-comment-box__attachments" aria-label="审核附件">
       <li v-for="attachment in attachments" :key="attachment.name">
         <a v-if="attachment.url" :href="attachment.url">{{ attachment.name }}</a>
         <span v-else>{{ attachment.name }}</span>
@@ -246,7 +248,7 @@ watch(
         :disabled="disabled || loading"
         @click="submitComment"
       >
-        {{ submitText }}
+        {{ resolvedSubmitText }}
       </YButton>
       <YButton
         class="yok-approval-comment-box__cancel"
@@ -254,7 +256,7 @@ watch(
         variant="secondary"
         @click="$emit('cancel')"
       >
-        {{ cancelText }}
+        {{ resolvedCancelText }}
       </YButton>
     </footer>
   </section>

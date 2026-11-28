@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, type ComponentPublicInstance } from 'vue'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YFilterTabs'
@@ -22,7 +23,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  ariaLabel: 'Filter tabs'
+  ariaLabel: undefined
 })
 
 const emit = defineEmits<{
@@ -36,6 +37,8 @@ const activeIndex = computed(() => {
   const index = props.items.findIndex((item) => item.value === props.modelValue)
   return index >= 0 ? index : props.items.findIndex((item) => !item.disabled)
 })
+const { adminText } = useAdminLocale()
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '筛选标签页'))
 
 function setTabRef(element: Element | ComponentPublicInstance | null, index: number) {
   if (element instanceof HTMLButtonElement) {
@@ -103,7 +106,7 @@ function findLastEnabledIndex() {
 </script>
 
 <template>
-  <div class="yok-filter-tabs" role="tablist" :aria-label="ariaLabel">
+  <div class="yok-filter-tabs" role="tablist" :aria-label="resolvedAriaLabel">
     <button
       v-for="(item, index) in items"
       :key="item.value"

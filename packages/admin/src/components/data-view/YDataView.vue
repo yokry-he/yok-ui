@@ -20,6 +20,7 @@ import YDataTable, {
 } from '../data-table/YDataTable.vue'
 import type { YBulkActionItem } from '../bulk-action-bar'
 import YSavedViews, { type YSavedViewItem } from '../saved-views/YSavedViews.vue'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YDataView'
@@ -89,8 +90,8 @@ const props = withDefaults(defineProps<Props>(), {
   viewPreference: undefined,
   title: '',
   description: '',
-  ariaLabel: 'Data view',
-  savedViewsTitle: 'Saved views',
+  ariaLabel: undefined,
+  savedViewsTitle: undefined,
   savedViewsDescription: '',
   tableTitle: '',
   tableDescription: '',
@@ -112,13 +113,13 @@ const props = withDefaults(defineProps<Props>(), {
   minColumnWidth: 96,
   remote: false,
   loading: false,
-  loadingText: 'Loading data...',
+  loadingText: undefined,
   errorText: '',
-  emptyText: 'No data yet',
-  columnResetText: 'Restore saved view',
-  saveText: 'Save current',
-  createText: 'Create view',
-  manageText: 'Manage views'
+  emptyText: undefined,
+  columnResetText: undefined,
+  saveText: undefined,
+  createText: undefined,
+  manageText: undefined
 })
 
 const emit = defineEmits<{
@@ -142,6 +143,8 @@ const emit = defineEmits<{
 
 const internalViewValue = ref(props.defaultView || props.views[0]?.value || '')
 const internalPreferences = ref<Record<string, Partial<YDataTableViewPreference>>>({})
+const { adminText } = useAdminLocale()
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '数据视图'))
 
 const selectedViewValue = computed(() => props.modelValue ?? internalViewValue.value)
 const selectedView = computed(() => props.views.find((view) => view.value === selectedViewValue.value) ?? props.views[0] ?? null)
@@ -237,7 +240,7 @@ function handleSave() {
 </script>
 
 <template>
-  <section class="yok-data-view" :aria-label="ariaLabel">
+  <section class="yok-data-view" :aria-label="resolvedAriaLabel">
     <header v-if="title || description" class="yok-data-view__header">
       <h2 v-if="title">{{ title }}</h2>
       <p v-if="description">{{ description }}</p>

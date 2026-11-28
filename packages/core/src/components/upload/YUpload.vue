@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YUpload'
@@ -83,18 +84,18 @@ const props = withDefaults(defineProps<Props>(), {
   id: '',
   modelValue: () => [],
   rejectedFiles: () => [],
-  label: 'Upload files',
+  label: '',
   description: '',
   ariaDescribedby: '',
-  buttonLabel: 'Choose files',
+  buttonLabel: '',
   accept: '',
   multiple: false,
   disabled: false,
   drag: false,
   maxFiles: 0,
   maxSize: 0,
-  emptyText: 'No files selected yet',
-  dropLabel: 'Drop files here or click to choose',
+  emptyText: '',
+  dropLabel: '',
   invalid: false,
   error: '',
   autoUpload: false,
@@ -126,6 +127,7 @@ const emit = defineEmits<{
   dismissReject: [file: YUploadRejectedFile, files: YUploadRejectedFile[]]
 }>()
 
+const yokConfig = useYokConfig()
 const inputRef = ref<HTMLInputElement | null>(null)
 const isDragging = ref(false)
 const generatedId = useId()
@@ -143,6 +145,10 @@ const descriptionId = computed(() => `${uploadId.value}-description`)
 const errorId = computed(() => `${uploadId.value}-error`)
 const rejectedId = computed(() => `${uploadId.value}-rejected`)
 const displayedRejectedFiles = computed(() => [...props.rejectedFiles, ...runtimeRejectedFiles.value])
+const resolvedLabel = computed(() => props.label || yokConfig.t('upload.label'))
+const resolvedButtonLabel = computed(() => props.buttonLabel || yokConfig.t('upload.selectFile'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('upload.empty'))
+const resolvedDropLabel = computed(() => props.dropLabel || yokConfig.t('upload.drop'))
 const hasInvalidState = computed(() => props.invalid || Boolean(props.error) || displayedRejectedFiles.value.length > 0)
 const hasListActions = computed(() => props.clearable && props.modelValue.length > 0)
 const describedBy = computed(() => [
@@ -156,10 +162,10 @@ const selectedCountText = computed(() => {
   const count = props.modelValue.length
 
   if (count === 0) {
-    return props.emptyText
+    return resolvedEmptyText.value
   }
 
-  return `${count} file${count > 1 ? 's' : ''} selected`
+  return yokConfig.t('upload.selectedCount', { count })
 })
 
 function formatSize(size: number) {
@@ -196,7 +202,7 @@ function createRejectedFile(file: File, reason: YUploadRejectReason, index: numb
 }
 
 function getMaxSizeMessage() {
-  return `Max file size is ${formatSize(props.maxSize)}.`
+  return yokConfig.t('upload.maxSize', { size: formatSize(props.maxSize) })
 }
 
 function isAcceptedFile(file: File) {
@@ -266,7 +272,10 @@ async function resolveNextFiles(nativeFiles: File[]) {
 
   for (const file of nativeFiles) {
     if (!isAcceptedFile(file)) {
-      rejectFile(file, 'accept', props.accept ? `Unsupported file type. Use ${props.accept}.` : 'Unsupported file type.')
+      rejectFile(file, 'accept', yokConfig.t(
+        props.accept ? 'upload.unsupportedTypeWithAccept' : 'upload.unsupportedType',
+        { accept: props.accept }
+      ))
       continue
     }
 
@@ -279,7 +288,7 @@ async function resolveNextFiles(nativeFiles: File[]) {
       const result = await props.beforeUpload(file, nativeFiles)
 
       if (result === false || typeof result === 'string') {
-        rejectFile(file, 'before-upload', typeof result === 'string' ? result : 'File was blocked before upload.')
+        rejectFile(file, 'before-upload', typeof result === 'string' ? result : yokConfig.t('upload.beforeBlocked'))
         continue
       }
     }
@@ -302,7 +311,7 @@ async function resolveNextFiles(nativeFiles: File[]) {
       id: `rejected-exceed-${file.id}-${index}`,
       status: 'error' as const,
       reason: 'exceed' as const,
-      message: `Max ${props.maxFiles} file${props.maxFiles > 1 ? 's' : ''}. Remove one item before adding more.`
+      message: yokConfig.t('upload.maxFiles', { count: props.maxFiles })
     })))
     emit('exceed', selectedFiles, props.maxFiles)
     if (exceededNativeFiles.length) {
@@ -334,7 +343,7 @@ function startUpload(file: YUploadFile) {
   const updateUploadingFile = commitUploadState(file.id, {
     status: 'uploading',
     progress: file.progress ?? 0,
-    message: 'Uploading'
+    message: yokConfig.t('upload.uploading')
   }).file
 
   if (updateUploadingFile) {
@@ -349,7 +358,7 @@ function startUpload(file: YUploadFile) {
     settled = true
     requestHandles.delete(file.id)
 
-    const message = error instanceof Error ? error.message : 'Upload failed.'
+    const message = error instanceof Error ? error.message : yokConfig.t('upload.failed')
     const { file: errorFile, files } = commitUploadState(file.id, {
       status: 'error',
       message
@@ -360,7 +369,7 @@ function startUpload(file: YUploadFile) {
     }
   }
 
-  const finishUpload = (response?: unknown, message = 'Uploaded') => {
+  const finishUpload = (response?: unknown, message?: string) => {
     if (settled) {
       return
     }
@@ -371,7 +380,7 @@ function startUpload(file: YUploadFile) {
     const { file: successFile, files } = commitUploadState(file.id, {
       status: 'success',
       progress: 100,
-      message
+      message: message || yokConfig.t('upload.uploaded')
     })
 
     if (successFile) {
@@ -391,7 +400,7 @@ function startUpload(file: YUploadFile) {
       const { file: progressFile, files } = commitUploadState(file.id, {
         status: 'uploading',
         progress: Math.min(100, Math.max(0, progress)),
-        message: 'Uploading'
+        message: yokConfig.t('upload.uploading')
       })
 
       if (progressFile) {
@@ -518,7 +527,7 @@ function abortFile(file: YUploadFile) {
 
   const { file: abortedFile, files } = commitUploadState(file.id, {
     status: 'error',
-    message: 'Upload canceled.'
+    message: yokConfig.t('upload.canceled')
   })
 
   if (abortedFile) {
@@ -573,7 +582,7 @@ async function handleDrop(event: DragEvent) {
   if (props.disabled) {
     if (nativeFiles.length) {
       runtimeRejectedFiles.value = nativeFiles.map((file, index) =>
-        createRejectedFile(file, 'disabled', index, 'Upload is disabled.')
+        createRejectedFile(file, 'disabled', index, yokConfig.t('upload.disabled'))
       )
       emit('reject', nativeFiles, 'disabled')
     }
@@ -603,7 +612,7 @@ defineExpose({
   >
     <div class="yok-upload__header">
       <div>
-        <h3 :id="labelId">{{ label }}</h3>
+        <h3 :id="labelId">{{ resolvedLabel }}</h3>
         <p v-if="description" :id="descriptionId">{{ description }}</p>
       </div>
       <span class="yok-upload__header-actions">
@@ -613,10 +622,10 @@ defineExpose({
           class="yok-upload__action yok-focus-ring"
           type="button"
           :disabled="disabled"
-          aria-label="Clear all files"
+          :aria-label="yokConfig.t('upload.clearAll')"
           @click="clearFiles"
         >
-          Clear
+          {{ yokConfig.t('upload.clear') }}
         </button>
       </span>
     </div>
@@ -636,10 +645,11 @@ defineExpose({
         ref="inputRef"
         class="yok-upload__input"
         type="file"
+        tabindex="-1"
         :accept="accept || undefined"
         :multiple="multiple"
         :disabled="disabled"
-        :aria-label="buttonLabel"
+        :aria-label="resolvedButtonLabel"
         :aria-describedby="describedBy"
         :aria-invalid="hasInvalidState ? 'true' : 'false'"
         @change="handleFileChange"
@@ -648,15 +658,16 @@ defineExpose({
         class="yok-upload__button yok-focus-ring"
         type="button"
         :disabled="disabled"
+        :aria-describedby="describedBy"
         @click="openPicker"
       >
-        {{ buttonLabel }}
+        {{ resolvedButtonLabel }}
       </button>
-      <span v-if="drag" class="yok-upload__drop-label">{{ dropLabel }}</span>
-      <span v-if="accept" class="yok-upload__accept">Accepts {{ accept }}</span>
+      <span v-if="drag" class="yok-upload__drop-label">{{ resolvedDropLabel }}</span>
+      <span v-if="accept" class="yok-upload__accept">{{ yokConfig.t('upload.accepts', { accept }) }}</span>
     </div>
 
-    <ul v-if="modelValue.length" class="yok-upload__list" aria-label="Selected files">
+    <ul v-if="modelValue.length" class="yok-upload__list" :aria-label="yokConfig.t('upload.selectedFiles')">
       <li
         v-for="file in modelValue"
         :key="file.id"
@@ -667,7 +678,7 @@ defineExpose({
           <img
             v-if="listType === 'picture' && (file.thumbUrl || file.url)"
             :src="file.thumbUrl || file.url"
-            :alt="`${file.name} preview`"
+            :alt="yokConfig.t('upload.previewAlt', { name: file.name })"
           />
           <template v-else>↑</template>
         </span>
@@ -685,7 +696,7 @@ defineExpose({
             class="yok-upload__icon-action yok-focus-ring"
             type="button"
             :disabled="disabled || modelValue[0]?.id === file.id"
-            :aria-label="`Move ${file.name} up`"
+            :aria-label="yokConfig.t('upload.moveUp', { name: file.name })"
             @click="moveFile(file, -1)"
           >
             ↑
@@ -695,7 +706,7 @@ defineExpose({
             class="yok-upload__icon-action yok-focus-ring"
             type="button"
             :disabled="disabled || modelValue[modelValue.length - 1]?.id === file.id"
-            :aria-label="`Move ${file.name} down`"
+            :aria-label="yokConfig.t('upload.moveDown', { name: file.name })"
             @click="moveFile(file, 1)"
           >
             ↓
@@ -705,46 +716,46 @@ defineExpose({
             class="yok-upload__action yok-focus-ring"
             type="button"
             :disabled="disabled"
-            :aria-label="`Preview ${file.name}`"
+            :aria-label="yokConfig.t('upload.previewFile', { name: file.name })"
             @click="previewFile(file)"
           >
-            Preview
+            {{ yokConfig.t('upload.preview') }}
           </button>
           <button
             v-if="downloadable && file.url"
             class="yok-upload__action yok-focus-ring"
             type="button"
             :disabled="disabled"
-            :aria-label="`Download ${file.name}`"
+            :aria-label="yokConfig.t('upload.downloadFile', { name: file.name })"
             @click="downloadFile(file)"
           >
-            Download
+            {{ yokConfig.t('upload.download') }}
           </button>
           <button
             v-if="file.status === 'uploading'"
             class="yok-upload__action yok-focus-ring"
             type="button"
             :disabled="disabled"
-            :aria-label="`Cancel ${file.name}`"
+            :aria-label="yokConfig.t('upload.cancelFile', { name: file.name })"
             @click="abortFile(file)"
           >
-            Cancel
+            {{ yokConfig.t('upload.cancel') }}
           </button>
           <button
             v-if="file.status === 'error' && file.raw"
             class="yok-upload__action yok-focus-ring"
             type="button"
             :disabled="disabled || !customRequest"
-            :aria-label="`Retry ${file.name}`"
+            :aria-label="yokConfig.t('upload.retryFile', { name: file.name })"
             @click="retryFile(file)"
           >
-            Retry
+            {{ yokConfig.t('upload.retry') }}
           </button>
           <button
             class="yok-upload__remove yok-focus-ring"
             type="button"
             :disabled="disabled"
-            :aria-label="`Remove ${file.name}`"
+            :aria-label="yokConfig.t('upload.removeFile', { name: file.name })"
             @click="removeFile(file)"
           >
             <YInternalIcon name="close" />
@@ -752,14 +763,14 @@ defineExpose({
         </span>
       </li>
     </ul>
-    <p v-else class="yok-upload__empty" role="status">{{ emptyText }}</p>
+    <p v-else class="yok-upload__empty" role="status">{{ resolvedEmptyText }}</p>
     <p v-if="error" :id="errorId" class="yok-upload__error" role="alert">{{ error }}</p>
     <ul
       v-if="displayedRejectedFiles.length"
       :id="rejectedId"
       class="yok-upload__rejected"
       role="alert"
-      aria-label="Rejected files"
+      :aria-label="yokConfig.t('upload.rejectedFiles')"
     >
       <li
         v-for="file in displayedRejectedFiles"
@@ -774,7 +785,7 @@ defineExpose({
           v-if="runtimeRejectedFiles.some((item) => item.id === file.id)"
           class="yok-upload__remove yok-focus-ring"
           type="button"
-          :aria-label="`Dismiss ${file.name}`"
+          :aria-label="yokConfig.t('upload.dismissRejected', { name: file.name })"
           @click="dismissRejectedFile(file)"
         >
           <YInternalIcon name="close" />

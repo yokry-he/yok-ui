@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 export const releaseLevels = Object.freeze([
   Object.freeze(['@yok-ui/themes', '@yok-ui/hooks', '@yok-ui/icons', '@yok-ui/resolver']),
   Object.freeze(['@yok-ui/core']),
-  Object.freeze(['@yok-ui/product', '@yok-ui/admin', '@yok-ui/brand'])
+  Object.freeze(['@yok-ui/product', '@yok-ui/admin', '@yok-ui/brand', '@yok-ui/i18n'])
 ])
 
 export const releasePackageNames = Object.freeze(releaseLevels.flat())

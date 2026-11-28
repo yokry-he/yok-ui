@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+import YInternalIcon from '../_internal/YInternalIcon.vue'
+
+const groupId = useId()
+
 interface CollapseItem {
   label: string
   value: string
@@ -46,23 +51,23 @@ function toggle(item: CollapseItem) {
 
 <template>
   <div class="yok-collapse">
-    <section v-for="item in items" :key="item.value" class="yok-collapse__item">
+    <section v-for="(item, index) in items" :key="item.value" class="yok-collapse__item">
       <button
         class="yok-collapse__trigger yok-focus-ring"
         type="button"
         :disabled="item.disabled"
         :aria-expanded="isOpen(item.value)"
-        :aria-controls="`yok-collapse-panel-${item.value}`"
+        :aria-controls="`${groupId}-panel-${index}`"
         @click="toggle(item)"
       >
-        <span>
+        <span class="yok-collapse__label">
           <slot :name="`label-${item.value}`" :item="item">{{ item.label }}</slot>
         </span>
-        <span aria-hidden="true">{{ isOpen(item.value) ? '-' : '+' }}</span>
+        <span class="yok-collapse__indicator" aria-hidden="true"><YInternalIcon :name="isOpen(item.value) ? 'minus' : 'plus'" /></span>
       </button>
       <div
         v-show="isOpen(item.value)"
-        :id="`yok-collapse-panel-${item.value}`"
+        :id="`${groupId}-panel-${index}`"
         class="yok-collapse__panel"
       >
         <slot :name="`panel-${item.value}`" :item="item">{{ item.content }}</slot>
@@ -87,7 +92,7 @@ function toggle(item: CollapseItem) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--yok-space-3);
+  gap: 8px;
   width: 100%;
   min-height: 48px;
   border: 0;
@@ -100,6 +105,26 @@ function toggle(item: CollapseItem) {
   padding: 0 var(--yok-space-4);
 }
 
+.yok-collapse__label,
+.yok-collapse__panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.yok-collapse__indicator {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  height: 20px;
+}
+
+.yok-collapse__trigger[aria-expanded="true"] {
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-surfaceMuted));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
+}
+
+.yok-collapse__trigger:focus-visible { outline-offset: -3px; }
+
 .yok-collapse__trigger:disabled {
   cursor: not-allowed;
   opacity: 0.56;
@@ -108,6 +133,6 @@ function toggle(item: CollapseItem) {
 .yok-collapse__panel {
   color: var(--yok-color-textMuted);
   line-height: 1.7;
-  padding: 0 var(--yok-space-4) var(--yok-space-4);
+  padding: var(--yok-space-3) var(--yok-space-4);
 }
 </style>

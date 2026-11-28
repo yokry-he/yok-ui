@@ -1,5 +1,5 @@
 ---
-title: Schema Form
+title: 结构化表单 Schema Form
 ---
 
 <script setup lang="ts">
@@ -362,20 +362,20 @@ const customFieldCode = [
 ].join('\n')
 </script>
 
-# Schema Form
+# 结构化表单 Schema Form
 
 Schema Form 面向后台和配置页：把字段、控件类型、校验规则、条件显隐和错误摘要放进一个 schema，减少表单页面重复拼装。
 
 它不是替代 `YForm`，而是复用 `YForm`、`YFormItem`、`YFieldArray` 和基础控件的高阶组合，适合资源创建、资料维护、配置编辑等页面。
 
-::: tip TIP
+::: tip 提示 TIP
 `YSchemaForm` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic Schema {#schema-form-basic-schema}
+## 基础用法 Basic Schema {#schema-form-basic-schema}
 
 <DocDemo
-  title="Basic schema"
+  title="基础模式 Basic schema"
   description="同一个 schema 声明字段、条件显隐、数组字段和提交失败后的错误摘要。"
   :code="profileCode"
   :setup="schemaFormSetup"
@@ -396,10 +396,10 @@ Schema Form 面向后台和配置页：把字段、控件类型、校验规则�
   <p class="demo-note">{{ profileMessage }}</p>
 </DocDemo>
 
-## Compact Density {#schema-form-compact-density}
+## 紧凑模式 Compact Density {#schema-form-compact-density}
 
 <DocDemo
-  title="Compact density"
+  title="紧凑密度 Compact density"
   description="紧凑模式适合抽屉、侧栏配置页或密集后台页面，仍然保留 schema 校验和重置能力。"
   :code="compactCode"
   :setup="schemaFormSetup"
@@ -418,10 +418,10 @@ Schema Form 面向后台和配置页：把字段、控件类型、校验规则�
   />
 </DocDemo>
 
-## Custom Field Slot {#schema-form-custom-field-slot}
+## 自定义内容 Custom Field Slot {#schema-form-custom-field-slot}
 
 <DocDemo
-  title="Custom field slot"
+  title="自定义字段插槽 Custom field slot"
   description="通过 field-{key} 插槽替换某个 schema 字段的渲染方式，让业务控件和 schema 校验共存。"
   :code="customFieldCode"
   :setup="schemaFormSetup"
@@ -456,11 +456,11 @@ Schema Form 面向后台和配置页：把字段、控件类型、校验规则�
   </YSchemaForm>
 </DocDemo>
 
-## Schema Form API {#schema-form-api}
+## 接口说明 Schema Form API {#schema-form-api}
 
 <ComponentApiSection name="YSchemaForm" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 每个字段由 `YFormItem` 生成标签、错误信息和 `aria-describedby` 关系。
 - `array` 字段复用 `YFieldArray`，适合像 Ant Design `Form.List` 一样声明动态成员、审批人、联系人等可增删字段组。

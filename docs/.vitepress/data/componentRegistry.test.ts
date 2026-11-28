@@ -18,6 +18,38 @@ import {
 } from '../config'
 
 describe('componentRegistry', () => {
+  it('marks locale-bound component copy as language-pack defaults', () => {
+    const localeBoundProps: Record<string, string[]> = {
+      YAutocomplete: ['placeholder', 'loadingText', 'remoteErrorText', 'emptyText'],
+      YMention: ['placeholder', 'loadingText', 'remoteErrorText', 'emptyText'],
+      YCascader: ['placeholder'],
+      YCascaderPanel: ['ariaLabel', 'emptyText'],
+      YTreeSelect: ['placeholder', 'emptyText', 'searchPlaceholder', 'treeAriaLabel'],
+      YTimePicker: ['placeholder'],
+      YAlert: ['closeLabel'],
+      YMessage: ['closeLabel'],
+      YNotification: ['closeLabel'],
+      YResult: ['ariaLabel'],
+      YRate: ['label'],
+      YProgress: ['label'],
+      YUpload: ['label', 'buttonLabel', 'emptyText', 'dropLabel'],
+      YTable: ['emptyText', 'loadingText'],
+      YVirtualTable: ['emptyText', 'loadingText']
+    }
+
+    Object.entries(localeBoundProps).forEach(([componentName, propNames]) => {
+      const props = componentApis[componentName]?.props ?? []
+
+      propNames.forEach((propName) => {
+        const prop = props.find((row) => row.name === propName)
+
+        expect(prop, `${componentName}.${propName}`).toBeDefined()
+        expect(prop?.defaultValue, `${componentName}.${propName}`).toBe('语言包')
+        expect(prop?.description, `${componentName}.${propName}`).toContain('语言包')
+      })
+    })
+  })
+
   it('keeps component names unique and documented', () => {
     const names = components.map((component) => component.name)
 
@@ -61,17 +93,9 @@ describe('componentRegistry', () => {
     expect(sectionSidebars['/resources/']).toBe(resourceSidebar)
     expect(sectionSidebars['/blocks/']).toBe(blockSidebar)
 
-    const componentSidebarRoot = componentSidebar[0] as {
-      text: string
-      collapsed: boolean
-      items: unknown[]
-    }
-
-    expect(componentSidebar).toHaveLength(1)
-    expect(componentSidebarRoot.text).toContain('yok-sidebar-root-label')
-    expect(componentSidebarRoot.collapsed).toBe(false)
-    expect(componentSidebarRoot.items[0]).toEqual({ text: 'Overview 组件总览', link: '/components/' })
-    expect(componentSidebarRoot.items[1]).toBe(componentSidebarGroups[0])
+    expect(componentSidebar.length).toBeGreaterThan(1)
+    expect(componentSidebar[0]).toEqual({ text: '组件总览', link: '/components/' })
+    expect(componentSidebar[1]).toBe(componentSidebarGroups[0])
 
     const componentSidebarText = JSON.stringify(componentSidebar)
     const guideSidebarText = JSON.stringify(guideSidebar)
@@ -79,8 +103,8 @@ describe('componentRegistry', () => {
     const resourceSidebarText = JSON.stringify(resourceSidebar)
     const blockSidebarText = JSON.stringify(blockSidebar)
 
-    expect(componentSidebarText).toContain('Overview 组件总览')
-    expect(componentSidebarText).toContain('Button / Button Group / Icon Button')
+    expect(componentSidebarText).toContain('组件总览')
+    expect(componentSidebarText).toContain('按钮 Button / 按钮组 Button Group / 图标按钮 Icon Button')
     expect(componentSidebarText).not.toContain('Installation')
     expect(componentSidebarText).not.toContain('Core')
     expect(componentSidebarText).not.toContain('Command Center')

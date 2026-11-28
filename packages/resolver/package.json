@@ -1,6 +1,6 @@
 {
   "name": "@yok-ui/resolver",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Auto-import resolver for Yok UI Vue 3 component packages.",
   "type": "module",
   "license": "MIT",
@@ -26,7 +26,8 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YPagination'
@@ -21,22 +22,31 @@ const props = withDefaults(defineProps<Props>(), {
   siblingCount: 1,
   disabled: false,
   hideOnSinglePage: false,
-  ariaLabel: 'Pagination',
-  previousText: 'Previous',
-  nextText: 'Next'
+  ariaLabel: '',
+  previousText: '',
+  nextText: ''
 })
+
+const yokConfig = useYokConfig()
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('pagination.navigation'))
+const resolvedPreviousText = computed(() => props.previousText || yokConfig.t('pagination.previous'))
+const resolvedNextText = computed(() => props.nextText || yokConfig.t('pagination.next'))
 
 const emit = defineEmits<{
   'update:page': [page: number]
   change: [page: number]
 }>()
 
-const pageCount = computed(() => Math.max(1, Math.ceil(props.total / props.pageSize)))
+const pageCount = computed(() => Number.isFinite(props.total) && Number.isFinite(props.pageSize) && props.pageSize > 0
+  ? Math.max(1, Math.ceil(props.total / props.pageSize))
+  : 1)
+
+const currentPage = computed(() => Math.min(pageCount.value, Math.max(1, Math.trunc(props.page) || 1)))
 
 const visiblePages = computed(() => {
   const pages: number[] = []
-  const start = Math.max(1, props.page - props.siblingCount)
-  const end = Math.min(pageCount.value, props.page + props.siblingCount)
+  const start = Math.max(1, currentPage.value - props.siblingCount)
+  const end = Math.min(pageCount.value, currentPage.value + props.siblingCount)
 
   for (let page = start; page <= end; page += 1) {
     pages.push(page)
@@ -73,26 +83,26 @@ function updatePage(nextPage: number) {
   <nav
     v-if="!(hideOnSinglePage && pageCount <= 1)"
     class="yok-pagination"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
     :aria-disabled="disabled ? 'true' : undefined"
   >
     <button
       class="yok-pagination__button yok-focus-ring"
       type="button"
-      :disabled="disabled || page <= 1"
-      @click="updatePage(page - 1)"
+      :disabled="disabled || currentPage <= 1"
+      @click="updatePage(currentPage - 1)"
     >
-      {{ previousText }}
+      {{ resolvedPreviousText }}
     </button>
     <div class="yok-pagination__pages">
       <button
         v-for="pageNumber in visiblePages"
         :key="pageNumber"
         class="yok-pagination__page yok-focus-ring"
-        :class="{ 'yok-pagination__page--active': pageNumber === page }"
+        :class="{ 'yok-pagination__page--active': pageNumber === currentPage }"
         type="button"
         :disabled="disabled"
-        :aria-current="pageNumber === page ? 'page' : undefined"
+        :aria-current="pageNumber === currentPage ? 'page' : undefined"
         @click="updatePage(pageNumber)"
       >
         {{ pageNumber }}
@@ -101,10 +111,10 @@ function updatePage(nextPage: number) {
     <button
       class="yok-pagination__button yok-focus-ring"
       type="button"
-      :disabled="disabled || page >= pageCount"
-      @click="updatePage(page + 1)"
+      :disabled="disabled || currentPage >= pageCount"
+      @click="updatePage(currentPage + 1)"
     >
-      {{ nextText }}
+      {{ resolvedNextText }}
     </button>
   </nav>
 </template>
@@ -145,10 +155,11 @@ function updatePage(nextPage: number) {
 
 .yok-pagination__page--active {
   border-color: var(--yok-color-primary);
-  background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
 }
 
+.yok-pagination__page:disabled,
 .yok-pagination__button:disabled {
   cursor: not-allowed;
   opacity: 0.5;

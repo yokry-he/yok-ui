@@ -49,12 +49,12 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
   ariaLabel: '',
   ariaDescribedby: '',
-  placeholder: 'Select date range',
+  placeholder: '',
   disabled: false,
   clearable: true,
   disabledDate: undefined,
   shortcuts: () => [],
-  separator: ' to ',
+  separator: '',
   error: '',
   invalid: false
 })
@@ -84,13 +84,16 @@ const describedBy = computed(() => [props.ariaDescribedby, props.error ? errorId
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const resolvedDensity = computed(() => yokConfig.density.value)
 const resolvedLocale = computed(() => props.locale ?? yokConfig.locale.value)
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('dateRangePicker.placeholder'))
+const resolvedSeparator = computed(() => props.separator || yokConfig.t('dateRangePicker.separator'))
 const monthLabel = computed(() => getMonthLabel(visibleMonth.value, resolvedLocale.value))
 const weekdayLabels = computed(() => getWeekdayLabels(resolvedLocale.value))
 const hasValue = computed(() => props.modelValue.length === 2)
-const formattedValue = computed(() => hasValue.value ? `${props.modelValue[0]}${props.separator}${props.modelValue[1]}` : '')
+const formattedValue = computed(() => hasValue.value ? `${props.modelValue[0]}${resolvedSeparator.value}${props.modelValue[1]}` : '')
 const { floatingStyles } = useFloatingLayer(controlRef, panelRef, {
   open,
   placement: computed(() => 'bottom-start'),
+  fitAvailableHeight: true,
   offset: 8
 })
 const cells = computed(() => createDateRangeCells({
@@ -160,16 +163,16 @@ function openPanel() {
   focusActiveCell()
 }
 
-function closePanel() {
+function closePanel(restoreFocus = true) {
   open.value = false
-  inputRef.value?.focus()
+  if (restoreFocus) inputRef.value?.focus()
 }
 
 const { layerStyle } = useDismissableLayer({
   open,
   reference: controlRef,
   floating: panelRef,
-  onDismiss: closePanel
+  onDismiss: event => closePanel(event.type === 'keydown')
 })
 
 function togglePanel() {
@@ -257,6 +260,7 @@ function handleInputKeydown(event: KeyboardEvent) {
 }
 
 function handleCalendarKeydown(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229) return
   const keyMap: Record<string, number> = {
     ArrowLeft: -1,
     ArrowRight: 1,
@@ -336,7 +340,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         type="text"
         readonly
         :value="formattedValue"
-        :placeholder="placeholder"
+        :placeholder="resolvedPlaceholder"
         :disabled="disabled"
         :aria-label="ariaLabel || undefined"
         :aria-describedby="describedBy"
@@ -351,7 +355,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         class="yok-date-range__trigger yok-focus-ring"
         type="button"
         :disabled="disabled"
-        :aria-label="open ? 'Close date range calendar' : 'Open date range calendar'"
+        :aria-label="yokConfig.t(open ? 'dateRangePicker.close' : 'dateRangePicker.open')"
         @click="togglePanel"
       >
         <YInternalIcon name="calendar" />
@@ -361,7 +365,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         class="yok-date-range__clear yok-focus-ring"
         type="button"
         :disabled="disabled"
-        aria-label="Clear date range"
+        :aria-label="yokConfig.t('dateRangePicker.clear')"
         @click="clearValue"
       >
         <YInternalIcon name="close" />
@@ -376,21 +380,21 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         ref="panelRef"
         class="yok-date-range__panel"
         role="dialog"
-        :aria-label="`${monthLabel} date range calendar`"
+        :aria-label="yokConfig.t('dateRangePicker.calendar', { month: monthLabel })"
         :style="[floatingStyles, layerStyle]"
         @keydown="handleCalendarKeydown"
       >
         <div class="yok-date-range__panel-header">
-          <button class="yok-date-range__nav yok-focus-ring" type="button" aria-label="Previous month" @click="moveMonth(-1)">
+          <button class="yok-date-range__nav yok-focus-ring" type="button" :aria-label="yokConfig.t('datePicker.previousMonth')" @click="moveMonth(-1)">
             <YInternalIcon name="chevronLeft" />
           </button>
           <strong>{{ monthLabel }}</strong>
-          <button class="yok-date-range__nav yok-focus-ring" type="button" aria-label="Next month" @click="moveMonth(1)">
+          <button class="yok-date-range__nav yok-focus-ring" type="button" :aria-label="yokConfig.t('datePicker.nextMonth')" @click="moveMonth(1)">
             <YInternalIcon name="chevronRight" />
           </button>
         </div>
 
-        <div v-if="resolvedShortcuts.length" class="yok-date-range__shortcuts" role="group" aria-label="Date range shortcuts">
+        <div v-if="resolvedShortcuts.length" class="yok-date-range__shortcuts" role="group" :aria-label="yokConfig.t('dateRangePicker.shortcuts')">
           <button
             v-for="shortcut in resolvedShortcuts"
             :key="`${shortcut.label}-${shortcut.value.join('-')}`"
@@ -446,7 +450,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
 
 <style scoped>
 .yok-date-range {
-  --yok-date-range-input-min-height: 38px;
+  --yok-date-range-input-min-height: var(--yok-semantic-control-min-height, 38px);
   --yok-date-range-input-font-size: 14px;
   --yok-date-range-action-size: 30px;
   --yok-date-range-action-inset: 4px;
@@ -472,12 +476,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
   --yok-date-range-input-padding-end: 82px;
 }
 
-.yok-date-range--compact {
-  gap: var(--yok-space-1);
-}
-
 .yok-date-range--compact.yok-date-range--md {
-  --yok-date-range-input-min-height: 34px;
   --yok-date-range-action-size: 26px;
   --yok-date-range-input-padding-end: 64px;
 }
@@ -556,6 +555,9 @@ function handleCalendarKeydown(event: KeyboardEvent) {
 }
 
 .yok-date-range__panel {
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: var(--yok-zIndex-floating, 1000);
   display: grid;
   width: min(312px, calc(100vw - 32px));

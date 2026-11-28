@@ -37,14 +37,14 @@ const productSettingsCode = [
 ].join('\n')
 </script>
 
-# Product Settings Block
+# 产品设置区块 Product Settings
 
 产品设置块用于展示主题、开关、基础配置和保存动作。
 
-## Preview
+## 预览 Preview
 
 <DocDemo
-  title="Product settings panel"
+  title="产品设置面板 Product settings panel"
   description="把主题切换、工作区名称、偏好开关和保存状态组合成轻量产品设置块。"
   :code="productSettingsCode"
   :setup="productSettingsSetup"
@@ -72,7 +72,7 @@ const productSettingsCode = [
   </YThemeProvider>
 </DocDemo>
 
-## Composition
+## 组合方式 Composition
 
 | Component | Role |
 | --- | --- |

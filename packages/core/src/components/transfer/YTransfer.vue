@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 import {
   filterTransferOptions,
   getEnabledTransferKeys,
@@ -26,11 +27,11 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: () => [],
-  titles: () => ['Source', 'Target'],
+  titles: undefined,
   filterable: false,
   disabled: false,
-  emptyText: 'No options',
-  ariaLabel: 'Transfer options'
+  emptyText: '',
+  ariaLabel: ''
 })
 
 const emit = defineEmits<{
@@ -38,11 +39,18 @@ const emit = defineEmits<{
   change: [payload: YTransferChangePayload]
   check: [payload: YTransferCheckPayload]
 }>()
+const yokConfig = useYokConfig()
 
 const leftChecked = ref<string[]>([])
 const rightChecked = ref<string[]>([])
 const leftQuery = ref('')
 const rightQuery = ref('')
+const resolvedTitles = computed<[string, string]>(() => props.titles ?? [
+  yokConfig.t('transfer.source'),
+  yokConfig.t('transfer.target')
+])
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('transfer.empty'))
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('transfer.ariaLabel'))
 
 const optionGroups = computed(() => splitTransferOptions(props.options, props.modelValue))
 const leftOptions = computed(() => optionGroups.value.source)
@@ -130,8 +138,8 @@ function moveLeft() {
 </script>
 
 <template>
-  <div class="yok-transfer" :class="{ 'yok-transfer--disabled': disabled }" role="group" :aria-label="ariaLabel">
-    <section class="yok-transfer__panel" :aria-label="titles[0]">
+  <div class="yok-transfer" :class="{ 'yok-transfer--disabled': disabled }" role="group" :aria-label="resolvedAriaLabel">
+    <section class="yok-transfer__panel" :aria-label="resolvedTitles[0]">
       <header class="yok-transfer__header">
         <label class="yok-transfer__select-all">
           <input
@@ -142,7 +150,7 @@ function moveLeft() {
             :aria-checked="leftIndeterminate ? 'mixed' : leftAllChecked ? 'true' : 'false'"
             @change="toggleAll('left', ($event.target as HTMLInputElement).checked)"
           />
-          <span>{{ titles[0] }}</span>
+          <span>{{ resolvedTitles[0] }}</span>
         </label>
         <span class="yok-transfer__count">{{ leftCheckedEnabledKeys.length }}/{{ leftOptions.length }}</span>
       </header>
@@ -153,7 +161,7 @@ function moveLeft() {
         class="yok-transfer__search yok-focus-ring"
         type="search"
         :disabled="disabled"
-        :placeholder="`Search ${titles[0]}`"
+        :placeholder="yokConfig.t('transfer.search', { title: resolvedTitles[0] })"
       />
 
       <div v-if="filteredLeftOptions.length" class="yok-transfer__list" role="listbox" aria-multiselectable="true">
@@ -179,19 +187,19 @@ function moveLeft() {
           </span>
         </label>
       </div>
-      <div v-else class="yok-transfer__empty" role="status">{{ emptyText }}</div>
+      <div v-else class="yok-transfer__empty" role="status">{{ resolvedEmptyText }}</div>
     </section>
 
     <div class="yok-transfer__actions">
-      <button class="yok-transfer__action yok-focus-ring" type="button" :disabled="!canMoveRight" aria-label="Move selected to target" @click="moveRight">
+      <button class="yok-transfer__action yok-focus-ring" type="button" :disabled="!canMoveRight" :aria-label="yokConfig.t('transfer.moveToTarget')" @click="moveRight">
         <YInternalIcon name="chevronRight" />
       </button>
-      <button class="yok-transfer__action yok-focus-ring" type="button" :disabled="!canMoveLeft" aria-label="Move selected to source" @click="moveLeft">
+      <button class="yok-transfer__action yok-focus-ring" type="button" :disabled="!canMoveLeft" :aria-label="yokConfig.t('transfer.moveToSource')" @click="moveLeft">
         <YInternalIcon name="chevronLeft" />
       </button>
     </div>
 
-    <section class="yok-transfer__panel" :aria-label="titles[1]">
+    <section class="yok-transfer__panel" :aria-label="resolvedTitles[1]">
       <header class="yok-transfer__header">
         <label class="yok-transfer__select-all">
           <input
@@ -202,7 +210,7 @@ function moveLeft() {
             :aria-checked="rightIndeterminate ? 'mixed' : rightAllChecked ? 'true' : 'false'"
             @change="toggleAll('right', ($event.target as HTMLInputElement).checked)"
           />
-          <span>{{ titles[1] }}</span>
+          <span>{{ resolvedTitles[1] }}</span>
         </label>
         <span class="yok-transfer__count">{{ rightCheckedEnabledKeys.length }}/{{ rightOptions.length }}</span>
       </header>
@@ -213,7 +221,7 @@ function moveLeft() {
         class="yok-transfer__search yok-focus-ring"
         type="search"
         :disabled="disabled"
-        :placeholder="`Search ${titles[1]}`"
+        :placeholder="yokConfig.t('transfer.search', { title: resolvedTitles[1] })"
       />
 
       <div v-if="filteredRightOptions.length" class="yok-transfer__list" role="listbox" aria-multiselectable="true">
@@ -239,7 +247,7 @@ function moveLeft() {
           </span>
         </label>
       </div>
-      <div v-else class="yok-transfer__empty" role="status">{{ emptyText }}</div>
+      <div v-else class="yok-transfer__empty" role="status">{{ resolvedEmptyText }}</div>
     </section>
   </div>
 </template>

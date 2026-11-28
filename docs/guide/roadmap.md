@@ -1,8 +1,8 @@
-# Roadmap
+# 路线图 Roadmap
 
 Yok UI 的路线图按“可用组件库”的成熟路径推进：先有包结构和基础组件，再补场景包、文档质量、可访问性和发布工程。
 
-## Current status
+## 当前状态 Current status
 
 | Area | Status | Notes |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Yok UI 的路线图按“可用组件库”的成熟路径推进：先有包结�
 | Brand | Ready | 首屏、功能网格、个人卡片、Logo Cloud |
 | Docs | In progress | 已有 Guide、Packages、Components、Blocks |
 
-## Next milestones
+## 下一里程碑 Next milestones
 
 | Milestone | Focus |
 | --- | --- |
@@ -23,7 +23,7 @@ Yok UI 的路线图按“可用组件库”的成熟路径推进：先有包结�
 | `0.5` Developer experience | CLI scaffold、typed component metadata、changelog |
 | `1.0` Stable release | 可访问性审计、视觉回归、发布文档、版本策略 |
 
-## Component backlog
+## 组件待办 Component backlog
 
 | Package | Candidates |
 | --- | --- |
@@ -31,7 +31,7 @@ Yok UI 的路线图按“可用组件库”的成熟路径推进：先有包结�
 | Admin | ReviewQueue、AuditLogPanel |
 | Brand | ShowcaseCard、PricingSection、Timeline、Gallery |
 
-## Release principles
+## 发布原则 Release principles
 
 - 每个组件必须有文档页、API 表和至少一个测试。
 - 场景包必须复用 Core，不复制基础控件。

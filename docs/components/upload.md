@@ -9,12 +9,12 @@ const uploadCodeSetup = [
   '    size: 128000,',
   "    status: 'error',",
   "    reason: 'accept',",
-  "    message: 'Only ZIP or TGZ packages can be published.'",
+  "    message: '仅支持发布 ZIP 或 TGZ 格式的软件包。'",
   '  }',
   ']',
   "const requestFiles = [",
-  "  { id: 'one', name: 'release-package.zip', size: 860000, status: 'uploading', progress: 72, message: 'Uploading' },",
-  "  { id: 'two', name: 'release-notes.tmp', size: 12000, status: 'error', message: 'Temporary files are blocked before upload.' }",
+  "  { id: 'one', name: 'release-package.zip', size: 860000, status: 'uploading', progress: 72, message: '上传中' },",
+  "  { id: 'two', name: 'release-notes.tmp', size: 12000, status: 'error', message: '上传前会拦截临时文件。' }",
   ']',
   "const galleryFiles = [",
   '  {',
@@ -37,12 +37,12 @@ const uploadCodeSetup = [
   '',
   'const checkUploadFile = (file: File) => {',
   "  if (file.name.endsWith('.tmp')) {",
-  "    return 'Temporary files are blocked before upload.'",
+  "    return '上传前会拦截临时文件。'",
   '  }',
   '}',
   'const uploadToStorage = async ({ onProgress }: { onProgress: (progress: number) => void }) => {',
   '  onProgress(72)',
-  "  return { message: 'Uploaded in demo', response: { id: 'demo-upload' } }",
+  "  return { message: '演示上传已完成', response: { id: 'demo-upload' } }",
   '}',
   'const handleDrop = () => {}',
   'const handleExceed = () => {}',
@@ -52,31 +52,31 @@ const uploadCodeSetup = [
 ].join('\n')
 
 const basicCode = `<YUpload
-  label="Upload component assets"
-  description="Choose screenshots, icons, or design notes."
+  label="上传组件素材"
+  description="选择截图、图标或设计说明。"
   accept=".png,.jpg,.pdf"
   multiple
   :max-files="3"
 />`
 const dragCode = `<YUpload
-  label="Drop release package"
-  description="Drag a package archive into the area, or click to choose it."
+  label="拖拽发布包"
+  description="将软件包拖入此区域，或点击选择文件。"
   accept=".zip,.tgz"
   drag
-  drop-label="Drop package here"
+  drop-label="将发布包拖到此处"
   @drop="handleDrop"
   @exceed="handleExceed"
 />`
 const listCode = `<YUpload
-  label="Release files"
+  label="发布文件"
   :model-value="[
     { id: 'one', name: 'yok-ui-core.zip', size: 2480000, status: 'success' },
     { id: 'two', name: 'docs-preview.png', size: 820000, status: 'uploading', progress: 68 }
   ]"
 />`
 const pictureCode = `<YUpload
-  label="Design gallery"
-  description="Preview, download, reorder, or clear uploaded images."
+  label="设计图库"
+  description="可预览、下载、排序或清空已上传图片。"
   list-type="picture"
   previewable
   downloadable
@@ -88,8 +88,8 @@ const pictureCode = `<YUpload
   @reorder="saveOrder"
 />`
 const requestCode = `<YUpload
-  label="Upload release package"
-  description="Use a replaceable request handler for signed upload APIs."
+  label="上传发布包"
+  description="使用可替换的请求处理器接入签名上传接口。"
   accept=".zip,.tgz"
   :max-files="1"
   :max-size="1048576"
@@ -100,12 +100,12 @@ const requestCode = `<YUpload
 />`
 const validationCode = `<YUpload
   id="release-upload"
-  label="Publish package"
-  description="Attach one production package before release."
+  label="发布软件包"
+  description="发布前请附加一个生产软件包。"
   accept=".zip,.tgz"
   :max-files="1"
   invalid
-  error="Upload a valid package before publishing."
+  error="发布前请上传有效的软件包。"
   :rejected-files="rejectedFiles"
 />`
 const rejectedFiles = [
@@ -115,12 +115,12 @@ const rejectedFiles = [
     size: 128000,
     status: 'error',
     reason: 'accept',
-    message: 'Only ZIP or TGZ packages can be published.'
+    message: '仅支持发布 ZIP 或 TGZ 格式的软件包。'
   }
 ]
 const requestFiles = [
-  { id: 'one', name: 'release-package.zip', size: 860000, status: 'uploading', progress: 72, message: 'Uploading' },
-  { id: 'two', name: 'release-notes.tmp', size: 12000, status: 'error', message: 'Temporary files are blocked before upload.' }
+  { id: 'one', name: 'release-package.zip', size: 860000, status: 'uploading', progress: 72, message: '上传中' },
+  { id: 'two', name: 'release-notes.tmp', size: 12000, status: 'error', message: '上传前会拦截临时文件。' }
 ]
 const galleryFiles = [
   {
@@ -142,93 +142,93 @@ const galleryFiles = [
 ]
 const checkUploadFile = (file: File) => {
   if (file.name.endsWith('.tmp')) {
-    return 'Temporary files are blocked before upload.'
+    return '上传前会拦截临时文件。'
   }
 }
 const uploadToStorage = async ({ onProgress }: { onProgress: (progress: number) => void }) => {
   onProgress(72)
-  return { message: 'Uploaded in demo', response: { id: 'demo-upload' } }
+  return { message: '演示上传已完成', response: { id: 'demo-upload' } }
 }
 </script>
 
-# Upload
+# 上传 Upload
 
 Upload 用于文件选择、文件列表展示、上传状态呈现和可替换请求生命周期。
 
 它对齐主流组件库的受控上传模型：默认只收集文件并展示状态；当需要接入真实上传时，可通过 `beforeUpload`、`customRequest`、`autoUpload`、进度回写、取消和重试接管业务请求。
 
-::: tip TIP
+::: tip 提示 TIP
 `YUpload` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## File chooser {#upload-file-chooser}
+## 文件 File chooser {#upload-file-chooser}
 
 <DocDemo
-  title="File chooser"
+  title="文件 File chooser"
   description="业务侧可以接入自己的上传服务，并通过 modelValue 更新进度和状态。"
   :code="basicCode"
   :setup="uploadCodeSetup"
   :usage="['native file input', 'multiple', 'maxFiles']"
 >
   <YUpload
-    label="Upload component assets"
-    description="Choose screenshots, icons, or design notes for the package."
+    label="上传组件素材"
+    description="为软件包选择截图、图标或设计说明。"
     accept=".png,.jpg,.pdf"
     multiple
     :max-files="3"
   />
 </DocDemo>
 
-## Drag upload {#upload-drag-upload}
+## 拖拽 Drag upload {#upload-drag-upload}
 
 <DocDemo
-  title="Drag upload"
+  title="拖拽 Drag upload"
   description="drag 开启后，投放区域会接收拖拽文件，并继续复用 accept、multiple 和 maxFiles 规则。"
   :code="dragCode"
   :setup="uploadCodeSetup"
   :usage="['drag', 'drop', 'accept', 'exceed']"
 >
   <YUpload
-    label="Drop release package"
-    description="Drag a package archive into the area, or click to choose it."
+    label="拖拽发布包"
+    description="将软件包拖入此区域，或点击选择文件。"
     accept=".zip,.tgz"
     drag
-    drop-label="Drop package here"
+    drop-label="将发布包拖到此处"
   />
 </DocDemo>
 
-## Controlled file list {#upload-controlled-file-list}
+## 受控模式 Controlled file list {#upload-controlled-file-list}
 
 <DocDemo
-  title="Controlled file list"
+  title="受控模式 Controlled file list"
   description="受控列表适合展示来自业务上传服务的状态。"
   :code="listCode"
   :setup="uploadCodeSetup"
   :usage="['controlled list', 'progress', 'status']"
 >
   <YUpload
-    label="Release files"
-    description="A controlled list can show upload status from your own service."
+    label="发布文件"
+    description="受控列表可以展示业务上传服务返回的状态。"
     :model-value="[
-      { id: 'one', name: 'yok-ui-core.zip', size: 2480000, status: 'success', message: 'Ready' },
+      { id: 'one', name: 'yok-ui-core.zip', size: 2480000, status: 'success', message: '已就绪' },
       { id: 'two', name: 'docs-preview.png', size: 820000, status: 'uploading', progress: 68 },
-      { id: 'three', name: 'token-report.csv', size: 42000, status: 'error', message: 'Needs review' }
+      { id: 'three', name: 'token-report.csv', size: 42000, status: 'error', message: '需要复核' }
     ]"
   />
 </DocDemo>
 
-## Picture list actions {#upload-picture-list-actions}
+## 图片列表 Picture list actions {#upload-picture-list-actions}
 
 <DocDemo
-  title="Picture list actions"
+  title="图片列表 Picture list actions"
   description="图片列表提供缩略图、预览、下载、排序和清空，适合素材库、附件预览和发布审核场景。"
   :code="pictureCode"
   :setup="uploadCodeSetup"
   :usage="['listType', 'previewable', 'downloadable', 'sortable', 'clearable']"
 >
   <YUpload
-    label="Design gallery"
-    description="Preview, download, reorder, or clear uploaded images."
+    label="设计图库"
+    description="可预览、下载、排序或清空已上传图片。"
     list-type="picture"
     previewable
     downloadable
@@ -238,18 +238,18 @@ Upload 用于文件选择、文件列表展示、上传状态呈现和可替换�
   />
 </DocDemo>
 
-## Request lifecycle {#upload-request-lifecycle}
+## 请求流程 Request lifecycle {#upload-request-lifecycle}
 
 <DocDemo
-  title="Request lifecycle"
+  title="请求流程 Request lifecycle"
   description="customRequest 接入签名上传或业务 API；beforeUpload、maxSize 和事件回写负责请求前后状态。"
   :code="requestCode"
   :setup="uploadCodeSetup"
   :usage="['autoUpload', 'beforeUpload', 'customRequest', 'progress', 'abort']"
 >
   <YUpload
-    label="Upload release package"
-    description="Use a replaceable request handler for signed upload APIs."
+    label="上传发布包"
+    description="使用可替换的请求处理器接入签名上传接口。"
     accept=".zip,.tgz"
     :max-files="1"
     :max-size="1048576"
@@ -260,10 +260,10 @@ Upload 用于文件选择、文件列表展示、上传状态呈现和可替换�
   />
 </DocDemo>
 
-## Rejected files and validation {#upload-rejected-files-and-validation}
+## 拒绝与校验 Rejected files and validation {#upload-rejected-files-and-validation}
 
 <DocDemo
-  title="Rejected files and validation"
+  title="拒绝与校验 Rejected files and validation"
   description="拒绝队列独立于正常 modelValue，适合展示 accept、maxFiles、服务端校验或表单提交失败。"
   :code="validationCode"
   :setup="uploadCodeSetup"
@@ -271,17 +271,17 @@ Upload 用于文件选择、文件列表展示、上传状态呈现和可替换�
 >
   <YUpload
     id="release-upload"
-    label="Publish package"
-    description="Attach one production package before release."
+    label="发布软件包"
+    description="发布前请附加一个生产软件包。"
     accept=".zip,.tgz"
     :max-files="1"
     invalid
-    error="Upload a valid package before publishing."
+    error="发布前请上传有效的软件包。"
     :rejected-files="rejectedFiles"
   />
 </DocDemo>
 
-## Usage notes {#upload-usage-notes}
+## 使用说明 Usage notes {#upload-usage-notes}
 
 - Upload 默认只负责文件选择和文件列表 UI；传入 `customRequest` 后可接入任意对象存储、签名上传或后端上传服务。
 - `modelValue` 应由业务上传流程控制，文件状态可以是 `ready`、`uploading`、`success` 或 `error`。
@@ -297,7 +297,7 @@ Upload 用于文件选择、文件列表展示、上传状态呈现和可替换�
 - `accept` 会同时用于文件选择和拖拽过滤，拖入不匹配文件会触发 `reject`。
 - 真实上传时建议在业务层继续处理重试策略、鉴权、服务端大小校验、MIME 类型校验和病毒扫描。
 
-## Live workflow {#upload-live-workflow}
+## 交互流程 Live workflow {#upload-live-workflow}
 
 - “拒绝类型”场景用于检查 `accept` 过滤后的错误队列是否保留文件名、失败原因和可继续操作的上传区。
 - “请求生命周期”场景用于检查 `auto-upload`、`customRequest`、`beforeUpload`、进度、取消和失败重试的源码链路。
@@ -306,14 +306,14 @@ Upload 用于文件选择、文件列表展示、上传状态呈现和可替换�
 - “禁用态”场景用于检查审核锁定时选择按钮、移除按钮和拖拽区域是否一起进入不可操作状态。
 - “键盘路径”场景用于检查键盘用户能聚焦选择按钮，并通过空状态文本理解 Enter 会打开原生文件选择器。
 
-## Upload API {#upload-api}
+## 接口说明 Upload API {#upload-api}
 
 <ComponentApiSection name="YUpload" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 使用原生 `input type="file"` 作为底层文件选择控件。
 - 拖拽模式仍保留可点击按钮，键盘用户可以继续通过原生文件选择器操作。
 - 错误提示和拒绝文件列表会以 `role="alert"` 呈现，并和文件 input 建立描述关系。
 - 文件数量摘要使用 `aria-live="polite"`。
-- 移除按钮包含文件名，例如 `Remove docs-preview.png`。
+- 移除按钮包含文件名，例如 `移除 docs-preview.png`。

@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { YBadge, YButton, YCheckbox, YInput, YTextarea } from '@yok-ui/core'
 import type { YSavedViewItem } from './YSavedViews.vue'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YSavedViewManager'
@@ -51,16 +52,16 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   defaultValue: '',
-  title: 'Manage saved views',
-  description: 'Rename, pin, duplicate, delete and choose the default view.',
-  ariaLabel: 'Manage saved views',
-  createText: 'Create view',
-  saveText: 'Save changes',
-  duplicateText: 'Duplicate',
-  deleteText: 'Delete',
-  defaultText: 'Set default',
-  currentText: 'Current',
-  emptyText: 'No saved views to manage'
+  title: undefined,
+  description: undefined,
+  ariaLabel: undefined,
+  createText: undefined,
+  saveText: undefined,
+  duplicateText: undefined,
+  deleteText: undefined,
+  defaultText: undefined,
+  currentText: undefined,
+  emptyText: undefined
 })
 
 const emit = defineEmits<{
@@ -79,6 +80,17 @@ const emit = defineEmits<{
 }>()
 
 const activeItem = computed(() => props.items.find((item) => item.value === props.modelValue))
+const { adminText, commonText } = useAdminLocale()
+const resolvedTitle = computed(() => adminText(props.title, '管理已保存视图'))
+const resolvedDescription = computed(() => adminText(props.description, '重命名、置顶、复制、删除并选择默认视图。'))
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '管理已保存视图'))
+const resolvedCreateText = computed(() => adminText(props.createText, '创建视图'))
+const resolvedSaveText = computed(() => commonText(props.saveText, 'common.save'))
+const resolvedDuplicateText = computed(() => adminText(props.duplicateText, '复制'))
+const resolvedDeleteText = computed(() => commonText(props.deleteText, 'common.delete'))
+const resolvedDefaultText = computed(() => adminText(props.defaultText, '设为默认'))
+const resolvedCurrentText = computed(() => adminText(props.currentText, '当前'))
+const resolvedEmptyText = computed(() => adminText(props.emptyText, '暂无可管理的已保存视图'))
 
 function updateItem(item: YSavedViewItem, patch: Partial<YSavedViewItem>) {
   const nextItems = props.items.map((current) => current.value === item.value ? { ...current, ...patch } : current)
@@ -133,7 +145,7 @@ function duplicateItem(item: YSavedViewItem) {
 
   const copy: YSavedViewItem = {
     ...item,
-    label: `${item.label} copy`,
+    label: `${item.label} 副本`,
     value: createCopyValue(item),
     pinned: false,
     disabled: false
@@ -178,24 +190,24 @@ function saveChanges() {
 </script>
 
 <template>
-  <section class="yok-saved-view-manager" :aria-label="ariaLabel">
+  <section class="yok-saved-view-manager" :aria-label="resolvedAriaLabel">
     <header class="yok-saved-view-manager__header">
       <div class="yok-saved-view-manager__copy">
-        <h3>{{ title }}</h3>
-        <p v-if="description">{{ description }}</p>
+        <h3>{{ resolvedTitle }}</h3>
+        <p v-if="resolvedDescription">{{ resolvedDescription }}</p>
       </div>
       <div class="yok-saved-view-manager__header-actions">
         <YButton class="yok-saved-view-manager__create" type="button" variant="secondary" @click="$emit('create')">
-          {{ createText }}
+          {{ resolvedCreateText }}
         </YButton>
         <YButton class="yok-saved-view-manager__save" type="button" variant="primary" @click="saveChanges">
-          {{ saveText }}
+          {{ resolvedSaveText }}
         </YButton>
       </div>
     </header>
 
     <p v-if="activeItem" class="yok-saved-view-manager__summary" role="status">
-      {{ currentText }}: {{ activeItem.label }}
+      {{ resolvedCurrentText }}：{{ activeItem.label }}
     </p>
 
     <div v-if="items.length" class="yok-saved-view-manager__list">
@@ -223,20 +235,20 @@ function saveChanges() {
             <YBadge v-if="typeof item.count === 'number'" :value="item.count" />
           </button>
           <span v-if="item.value === defaultValue" class="yok-saved-view-manager__default-badge">
-            Default
+            默认
           </span>
         </div>
 
         <div class="yok-saved-view-manager__editor">
           <YInput
             :model-value="item.label"
-            label="View name"
+            label="视图名称"
             :disabled="item.disabled"
             @update:model-value="renameItem(item, $event)"
           />
           <YTextarea
             :model-value="item.description ?? ''"
-            label="Description"
+            label="描述"
             :rows="2"
             :disabled="item.disabled"
             @update:model-value="updateDescription(item, $event)"
@@ -246,7 +258,7 @@ function saveChanges() {
         <div class="yok-saved-view-manager__row-actions">
           <YCheckbox
             :model-value="Boolean(item.pinned)"
-            label="Pinned"
+            label="置顶"
             :disabled="item.disabled"
             @update:model-value="updatePinned(item, $event)"
           />
@@ -256,7 +268,7 @@ function saveChanges() {
             :disabled="item.disabled || item.value === defaultValue"
             @click="setDefault(item)"
           >
-            {{ defaultText }}
+            {{ resolvedDefaultText }}
           </button>
           <button
             class="yok-saved-view-manager__duplicate yok-focus-ring"
@@ -264,7 +276,7 @@ function saveChanges() {
             :disabled="item.disabled"
             @click="duplicateItem(item)"
           >
-            {{ duplicateText }}
+            {{ resolvedDuplicateText }}
           </button>
           <button
             class="yok-saved-view-manager__delete yok-focus-ring"
@@ -272,13 +284,13 @@ function saveChanges() {
             :disabled="item.disabled"
             @click="deleteItem(item)"
           >
-            {{ deleteText }}
+            {{ resolvedDeleteText }}
           </button>
         </div>
       </article>
     </div>
 
-    <p v-else class="yok-saved-view-manager__empty" role="status">{{ emptyText }}</p>
+    <p v-else class="yok-saved-view-manager__empty" role="status">{{ resolvedEmptyText }}</p>
   </section>
 </template>
 

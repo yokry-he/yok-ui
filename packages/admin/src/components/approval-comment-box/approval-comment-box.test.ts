@@ -30,10 +30,10 @@ describe('YApprovalCommentBox', () => {
       }
     })
 
-    expect(wrapper.attributes('aria-label')).toBe('Approval comment')
+    expect(wrapper.attributes('aria-label')).toBe('审批意见')
     expect(wrapper.text()).toContain('Review comment')
     expect(wrapper.text()).toContain('Explain the decision before submitting.')
-    expect(wrapper.text()).toContain('Request changes')
+    expect(wrapper.text()).toContain('要求修改')
     expect(wrapper.text()).toContain('补充键盘说明')
     expect(wrapper.text()).toContain('audit-notes.md')
     expect(wrapper.text()).toContain('26 / 120')
@@ -97,8 +97,8 @@ describe('YApprovalCommentBox', () => {
     await wrapper.get('.yok-approval-comment-box__submit').trigger('click')
 
     expect(wrapper.emitted('submit')).toBeUndefined()
-    expect(wrapper.emitted('invalid')?.[0]).toEqual(['Comment is required.'])
-    expect(wrapper.text()).toContain('Comment is required.')
+    expect(wrapper.emitted('invalid')?.[0]).toEqual(['请输入审批意见。'])
+    expect(wrapper.text()).toContain('请输入审批意见。')
   })
 
   it('disables controls while disabled or loading and emits cancel', async () => {

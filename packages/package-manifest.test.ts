@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 const workspaceRoot = resolve(__dirname, '..')
 
-const packageNames = ['core', 'product', 'admin', 'brand', 'hooks', 'icons', 'themes', 'resolver'] as const
+const packageNames = ['core', 'product', 'admin', 'brand', 'hooks', 'icons', 'themes', 'resolver', 'i18n'] as const
 
 interface PackageManifest {
   name: string
@@ -54,6 +54,39 @@ function exportTarget(exportValue: unknown) {
   return ''
 }
 
+function resolveExportTarget(manifest: PackageManifest, exportPath: string) {
+  const requestPath = `./${exportPath}`
+  const exactTarget = exportTarget(manifest.exports?.[requestPath])
+
+  if (exactTarget) {
+    return exactTarget
+  }
+
+  for (const [exportPattern, exportValue] of Object.entries(manifest.exports ?? {})) {
+    const wildcardIndex = exportPattern.indexOf('*')
+
+    if (wildcardIndex < 0 || exportPattern.indexOf('*', wildcardIndex + 1) >= 0) {
+      continue
+    }
+
+    const prefix = exportPattern.slice(0, wildcardIndex)
+    const suffix = exportPattern.slice(wildcardIndex + 1)
+
+    if (!requestPath.startsWith(prefix) || !requestPath.endsWith(suffix)) {
+      continue
+    }
+
+    const wildcardValue = requestPath.slice(prefix.length, requestPath.length - suffix.length)
+    const target = exportTarget(exportValue)
+
+    if (target.includes('*')) {
+      return target.replace('*', wildcardValue)
+    }
+  }
+
+  return ''
+}
+
 describe('package manifests', () => {
   it('keeps every publishable package documented and packable', () => {
     packageNames.forEach((packageName) => {
@@ -65,6 +98,8 @@ describe('package manifests', () => {
       expect(manifest.files, `${manifest.name} should whitelist published files`).toContain('dist')
       expect(manifest.files, `${manifest.name} should publish README.md`).toContain('README.md')
       expect(existsSync(resolve(packageDir, 'README.md')), `${manifest.name} should include README.md`).toBe(true)
+      expect(manifest.files, `${manifest.name} should publish LICENSE`).toContain('LICENSE')
+      expect(existsSync(resolve(packageDir, 'LICENSE')), `${manifest.name} should include LICENSE`).toBe(true)
       expect(manifest.main).toBe('./dist/index.js')
       expect(manifest.module).toBe('./dist/index.js')
       expect(manifest.types).toBe('./dist/index.d.ts')
@@ -79,6 +114,11 @@ describe('package manifests', () => {
         const target = exportTarget(exportValue)
 
         expect(target, `${manifest.name} ${exportPath} should resolve to an importable file`).toBeTruthy()
+
+        if (target.includes('*')) {
+          return
+        }
+
         expect(
           existsSync(resolve(packageDir, target)),
           `${manifest.name} export ${exportPath} should point to ${target}`
@@ -94,6 +134,11 @@ describe('package manifests', () => {
       expect(manifest.exports?.['./style.css'], `${manifest.name} should expose ./style.css`).toBe('./dist/index.css')
       expect(manifest.sideEffects, `${manifest.name} should preserve CSS in bundlers`).toContain('**/*.css')
     })
+
+    const { manifest: coreManifest } = readPackageManifest('core')
+
+    expect(coreManifest.exports?.['./styles/base.css']).toBe('./dist/styles/base.css')
+    expect(coreManifest.files).not.toContain('src/styles/base.css')
 
     const { packageDir, manifest } = readPackageManifest('themes')
     const themeExports = [
@@ -117,6 +162,39 @@ describe('package manifests', () => {
       expect(target, `${manifest.name} should export ${exportPath}`).toBeTruthy()
       expect(existsSync(resolve(packageDir, target)), `${exportPath} should point to an existing CSS file`).toBe(true)
       expect(normalize(dirname(target)).replace(/^\.\//, '')).toBe('src/themes')
+    })
+  })
+
+  it('exposes independently importable component subpaths', () => {
+    ;(['core', 'product', 'admin', 'brand'] as const).forEach((packageName) => {
+      const { packageDir, manifest } = readPackageManifest(packageName)
+      const componentExport = manifest.exports?.['./*'] as { types?: string; import?: string } | undefined
+
+      expect(componentExport?.types).toBe('./dist/components/*/index.d.ts')
+      expect(componentExport?.import).toBe('./dist/components/*/index.js')
+      expect(manifest.exports?.['./*/style.css']).toBe('./dist/components/*/style.css')
+
+      const componentDirectory = resolve(packageDir, 'src/components')
+      readdirSync(componentDirectory).forEach((componentName) => {
+        const sourceEntry = resolve(componentDirectory, componentName, 'index.ts')
+
+        if (!existsSync(sourceEntry)) {
+          return
+        }
+
+        expect(
+          existsSync(resolve(packageDir, componentExport!.types!.replace('*', componentName))),
+          `${manifest.name}/${componentName} should expose generated types`
+        ).toBe(true)
+        expect(
+          existsSync(resolve(packageDir, componentExport!.import!.replace('*', componentName))),
+          `${manifest.name}/${componentName} should expose generated JavaScript`
+        ).toBe(true)
+        expect(
+          existsSync(resolve(packageDir, `dist/components/${componentName}/style.css`)),
+          `${manifest.name}/${componentName}/style.css should expose generated CSS`
+        ).toBe(true)
+      })
     })
   })
 
@@ -151,10 +229,12 @@ describe('package manifests', () => {
       const manifest = packageByName[packageName]
 
       expect(manifest, `${importPath} should reference a known Yok UI package`).toBeTruthy()
-      expect(
-        manifest.exports?.[`./${exportPath}`],
-        `${importPath} should be exposed through ${packageName} exports`
-      ).toBeTruthy()
+      const target = resolveExportTarget(manifest, exportPath)
+
+      expect(target, `${importPath} should be exposed through ${packageName} exports`).toBeTruthy()
+
+      const packageDir = resolve(workspaceRoot, 'packages', packageSlug)
+      expect(existsSync(resolve(packageDir, target)), `${importPath} should resolve to ${target}`).toBe(true)
     })
   })
 

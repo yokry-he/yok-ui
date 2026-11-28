@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useYokConfig } from '../config-provider'
 import {
   getSliderPercent,
   normalizeSliderRangeValue,
@@ -55,6 +56,8 @@ const emit = defineEmits<{
   change: [value: YSliderValue]
 }>()
 
+const yokConfig = useYokConfig()
+const resolvedLabel = computed(() => props.label || yokConfig.t('slider.ariaLabel'))
 const normalizedValue = computed(() => normalizeSliderValue({
   value: Array.isArray(props.modelValue) ? props.modelValue[1] ?? props.max : props.modelValue,
   min: props.min,
@@ -192,7 +195,7 @@ function commitValue(event: Event, thumb?: 'start' | 'end') {
           :max="max"
           :step="step"
           :disabled="disabled"
-          :aria-label="`${label || 'Slider'} minimum`"
+          :aria-label="yokConfig.t('slider.minimum', { label: resolvedLabel })"
           :aria-invalid="error ? 'true' : 'false'"
           :aria-valuemin="min"
           :aria-valuemax="max"
@@ -209,7 +212,7 @@ function commitValue(event: Event, thumb?: 'start' | 'end') {
           :max="max"
           :step="step"
           :disabled="disabled"
-          :aria-label="`${label || 'Slider'} maximum`"
+          :aria-label="yokConfig.t('slider.maximum', { label: resolvedLabel })"
           :aria-invalid="error ? 'true' : 'false'"
           :aria-valuemin="min"
           :aria-valuemax="max"

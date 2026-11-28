@@ -63,6 +63,7 @@ export {
   builtinYokLocales,
   createDefaultYokConfig,
   createYokConfigContext,
+  createYokPreferences,
   enUS,
   isYokFontPreset,
   jaJP,
@@ -70,12 +71,16 @@ export {
   resolveYokLocale,
   translateYokLocale,
   useYokConfig,
+  useYokPreferences,
   YConfigProvider,
   yokConfigInjectionKey,
+  yokPreferencesInjectionKey,
   zhCN
 } from './components/config-provider'
 export type {
   YokButtonConfig,
+  YokColorMode,
+  YokPreferenceMode,
   YokConfigContext,
   YokConfigDensity,
   YokConfigDirection,
@@ -89,7 +94,10 @@ export type {
   YokLocaleDirection,
   YokLocaleInput,
   YokLocaleMessages,
-  YokLocaleParams
+  YokLocaleParams,
+  YokPreferences,
+  YokPreferencesOptions,
+  YokPreferencesStorage
 } from './components/config-provider'
 export { YDatePicker, YDatePickerPanel, YDateRangePicker } from './components/date-picker'
 export type {

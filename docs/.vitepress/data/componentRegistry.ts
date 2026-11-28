@@ -52,47 +52,47 @@ export const componentFamilies: Array<{
 }> = [
   {
     id: 'basic',
-    title: 'Basic',
+    title: '基础组件 Basic',
     description: '基础动作、布局容器和轻量状态展示。'
   },
   {
     id: 'form',
-    title: 'Form',
+    title: '表单组件 Form',
     description: '常见输入控件，覆盖产品和后台表单的基础能力。'
   },
   {
     id: 'feedback',
-    title: 'Feedback',
+    title: '反馈组件 Feedback',
     description: '提示、空状态、徽标和轻量反馈。'
   },
   {
     id: 'overlay',
-    title: 'Overlay & Navigation',
+    title: '弹层与导航 Overlay & Navigation',
     description: '弹层、菜单、分页和内容切换。'
   },
   {
     id: 'data',
-    title: 'Data Display',
+    title: '数据展示 Data Display',
     description: '结构化数据和内容展示。'
   },
   {
     id: 'productivity',
-    title: 'Productivity',
+    title: '效率工具 Productivity',
     description: '个人产品、效率工具和开发者体验。'
   },
   {
     id: 'admin',
-    title: 'Admin',
+    title: '后台组件 Admin',
     description: '后台页面的标题、指标、筛选和工具栏。'
   },
   {
     id: 'brand',
-    title: 'Brand',
+    title: '品牌展示 Brand',
     description: '个人主页、作品集和产品官网展示。'
   },
   {
     id: 'theme',
-    title: 'Theme',
+    title: '主题 Theme',
     description: '主题容器、主题切换和 token 工具。'
   }
 ]
@@ -100,7 +100,7 @@ export const componentFamilies: Array<{
 export const components: ComponentMeta[] = [
   {
     name: 'YThemeProvider',
-    title: 'Theme Provider',
+    title: '主题提供器 Theme Provider',
     packageName: '@yok-ui/core',
     family: 'theme',
     status: 'Stable',
@@ -111,7 +111,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YConfigProvider',
-    title: 'Config Provider',
+    title: '全局配置 Config Provider',
     packageName: '@yok-ui/core',
     family: 'theme',
     status: 'Stable',
@@ -122,7 +122,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YButton',
-    title: 'Button',
+    title: '按钮 Button',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -133,7 +133,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YButtonGroup',
-    title: 'Button Group',
+    title: '按钮组 Button Group',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -144,7 +144,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YIconButton',
-    title: 'Icon Button',
+    title: '图标按钮 Icon Button',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -155,7 +155,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YIcon',
-    title: 'Icon',
+    title: '图标 Icon',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -166,7 +166,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YAvatar',
-    title: 'Avatar',
+    title: '头像 Avatar',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Stable',
@@ -177,7 +177,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YAvatarGroup',
-    title: 'Avatar Group',
+    title: '头像组 Avatar Group',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Stable',
@@ -188,7 +188,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCalendar',
-    title: 'Calendar',
+    title: '日历 Calendar',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -199,7 +199,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCarousel',
-    title: 'Carousel',
+    title: '走马灯 Carousel',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -210,7 +210,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YInput',
-    title: 'Input',
+    title: '输入框 Input',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Stable',
@@ -221,7 +221,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YInputOtp',
-    title: 'Input OTP',
+    title: '验证码输入 Input OTP',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -232,7 +232,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YInputTag',
-    title: 'Input Tag',
+    title: '标签输入 Input Tag',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -243,7 +243,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YAutocomplete',
-    title: 'Autocomplete',
+    title: '自动补全 Autocomplete',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -254,7 +254,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YMention',
-    title: 'Mention',
+    title: '提及 Mention',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -265,7 +265,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YLink',
-    title: 'Link',
+    title: '链接 Link',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -276,7 +276,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YText',
-    title: 'Text',
+    title: '文本 Text',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -287,7 +287,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YInputNumber',
-    title: 'Input Number',
+    title: '数字输入框 Input Number',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -298,7 +298,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSlider',
-    title: 'Slider',
+    title: '滑块 Slider',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -309,7 +309,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YRate',
-    title: 'Rate',
+    title: '评分 Rate',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -320,7 +320,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YColorPicker',
-    title: 'Color Picker',
+    title: '颜色选择器 Color Picker',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -331,7 +331,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YColorPickerPanel',
-    title: 'Color Picker Panel',
+    title: '颜色选择面板 Color Picker Panel',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -342,7 +342,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDatePicker',
-    title: 'Date Picker',
+    title: '日期选择器 Date Picker',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -353,7 +353,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDatePickerPanel',
-    title: 'Date Picker Panel',
+    title: '日期选择面板 Date Picker Panel',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -364,7 +364,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDateRangePicker',
-    title: 'Date Range Picker',
+    title: '日期范围选择器 Date Range Picker',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -375,7 +375,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDateTimePicker',
-    title: 'Date Time Picker',
+    title: '日期时间选择器 Date Time Picker',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -386,7 +386,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTimePicker',
-    title: 'Time Picker',
+    title: '时间选择器 Time Picker',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -397,7 +397,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTimeSelect',
-    title: 'Time Select',
+    title: '时间选择 Time Select',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -408,7 +408,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCascader',
-    title: 'Cascader',
+    title: '级联选择器 Cascader',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -419,7 +419,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCascaderPanel',
-    title: 'Cascader Panel',
+    title: '级联选择面板 Cascader Panel',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -430,7 +430,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTextarea',
-    title: 'Textarea',
+    title: '文本域 Textarea',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Stable',
@@ -441,7 +441,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSelect',
-    title: 'Select',
+    title: '选择器 Select',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Stable',
@@ -452,7 +452,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YVirtualizedSelect',
-    title: 'Virtualized Select',
+    title: '虚拟化选择器 Virtualized Select',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -463,7 +463,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTreeSelect',
-    title: 'Tree Select',
+    title: '树形选择 Tree Select',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -474,7 +474,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YForm',
-    title: 'Form',
+    title: '表单 Form',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -485,7 +485,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YFormItem',
-    title: 'Form Item',
+    title: '表单项 Form Item',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Stable',
@@ -496,7 +496,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YFormSummary',
-    title: 'Form Summary',
+    title: '表单摘要 Form Summary',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Stable',
@@ -507,7 +507,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCheckbox',
-    title: 'Checkbox',
+    title: '多选框 Checkbox',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Stable',
@@ -518,7 +518,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YRadioGroup',
-    title: 'Radio Group',
+    title: '单选框组 Radio Group',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Stable',
@@ -529,7 +529,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSwitch',
-    title: 'Switch',
+    title: '开关 Switch',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Stable',
@@ -540,7 +540,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YUpload',
-    title: 'Upload',
+    title: '上传 Upload',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -551,7 +551,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTransfer',
-    title: 'Transfer',
+    title: '穿梭框 Transfer',
     packageName: '@yok-ui/core',
     family: 'form',
     status: 'Beta',
@@ -562,7 +562,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTabs',
-    title: 'Tabs',
+    title: '标签页 Tabs',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Stable',
@@ -573,7 +573,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YPagination',
-    title: 'Pagination',
+    title: '分页 Pagination',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Stable',
@@ -584,7 +584,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YBreadcrumb',
-    title: 'Breadcrumb',
+    title: '面包屑 Breadcrumb',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Stable',
@@ -595,7 +595,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YMenu',
-    title: 'Menu',
+    title: '菜单 Menu',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -606,7 +606,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YBacktop',
-    title: 'Backtop',
+    title: '回到顶部 Backtop',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Stable',
@@ -617,7 +617,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YFloatButton',
-    title: 'Float Button',
+    title: '悬浮按钮 Float Button',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -628,7 +628,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YFloatButtonGroup',
-    title: 'Float Button Group',
+    title: '悬浮按钮组 Float Button Group',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -639,7 +639,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YAffix',
-    title: 'Affix',
+    title: '固钉 Affix',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -650,7 +650,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YAnchor',
-    title: 'Anchor',
+    title: '锚点 Anchor',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -661,7 +661,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSteps',
-    title: 'Steps',
+    title: '步骤条 Steps',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Stable',
@@ -672,7 +672,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTour',
-    title: 'Tour',
+    title: '漫游式引导 Tour',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -683,7 +683,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YModal',
-    title: 'Modal',
+    title: '弹窗 Modal',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -694,7 +694,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDrawer',
-    title: 'Drawer',
+    title: '抽屉 Drawer',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -705,7 +705,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDropdown',
-    title: 'Dropdown',
+    title: '下拉菜单 Dropdown',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -716,7 +716,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YPopover',
-    title: 'Popover',
+    title: '气泡卡片 Popover',
     packageName: '@yok-ui/core',
     family: 'overlay',
     status: 'Beta',
@@ -727,7 +727,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YPopconfirm',
-    title: 'Popconfirm',
+    title: '气泡确认框 Popconfirm',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Stable',
@@ -738,7 +738,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YMessage',
-    title: 'Message',
+    title: '消息提示 Message',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Stable',
@@ -749,7 +749,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YMessageBox',
-    title: 'Message Box',
+    title: '消息框 Message Box',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Beta',
@@ -760,7 +760,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YNotification',
-    title: 'Notification',
+    title: '通知 Notification',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Beta',
@@ -771,7 +771,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YAlert',
-    title: 'Alert',
+    title: '警告提示 Alert',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Stable',
@@ -782,7 +782,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTable',
-    title: 'Table',
+    title: '表格 Table',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Stable',
@@ -793,7 +793,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YVirtualTable',
-    title: 'Virtual Table',
+    title: '虚拟化表格 Virtual Table',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -804,7 +804,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YList',
-    title: 'List',
+    title: '列表 List',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -815,7 +815,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDescriptions',
-    title: 'Descriptions',
+    title: '描述列表 Descriptions',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -826,7 +826,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YImage',
-    title: 'Image',
+    title: '图片 Image',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -837,7 +837,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YQRCode',
-    title: 'QRCode',
+    title: '二维码 QRCode',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -848,7 +848,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSegmented',
-    title: 'Segmented',
+    title: '分段控制器 Segmented',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -859,7 +859,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YStatistic',
-    title: 'Statistic',
+    title: '统计数值 Statistic',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -870,7 +870,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCountdown',
-    title: 'Countdown',
+    title: '倒计时 Countdown',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -881,7 +881,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTimeline',
-    title: 'Timeline',
+    title: '时间线 Timeline',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -892,7 +892,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YVirtualList',
-    title: 'Virtual List',
+    title: '虚拟列表 Virtual List',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -903,7 +903,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTree',
-    title: 'Tree',
+    title: '树 Tree',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -914,7 +914,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YVirtualTree',
-    title: 'Virtual Tree',
+    title: '虚拟化树 Virtual Tree',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Beta',
@@ -925,7 +925,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCollapse',
-    title: 'Collapse',
+    title: '折叠面板 Collapse',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Stable',
@@ -936,7 +936,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCard',
-    title: 'Card',
+    title: '卡片 Card',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Stable',
@@ -947,7 +947,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YWatermark',
-    title: 'Watermark',
+    title: '水印 Watermark',
     packageName: '@yok-ui/core',
     family: 'data',
     status: 'Stable',
@@ -958,7 +958,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDivider',
-    title: 'Divider',
+    title: '分割线 Divider',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -969,7 +969,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YLayout',
-    title: 'Layout',
+    title: '布局 Layout',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Beta',
@@ -980,7 +980,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YFlex',
-    title: 'Flex',
+    title: '弹性布局 Flex',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -991,7 +991,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YRow',
-    title: 'Row',
+    title: '行 Row',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -1002,7 +1002,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCol',
-    title: 'Col',
+    title: '列 Col',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -1013,18 +1013,18 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSplitter',
-    title: 'Splitter',
+    title: '分隔面板 Splitter',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Beta',
     docs: '/components/splitter',
     description: '可拖拽调整的分割面板，用于文档、后台和编辑器式工作区。',
     since: '0.8.0',
-    accessibility: 'verified'
+    accessibility: 'documented'
   },
   {
     name: 'YSpace',
-    title: 'Space',
+    title: '间距 Space',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -1035,7 +1035,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YScrollbar',
-    title: 'Scrollbar',
+    title: '滚动条 Scrollbar',
     packageName: '@yok-ui/core',
     family: 'basic',
     status: 'Stable',
@@ -1046,7 +1046,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTooltip',
-    title: 'Tooltip',
+    title: '文字提示 Tooltip',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Beta',
@@ -1057,7 +1057,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSkeleton',
-    title: 'Skeleton',
+    title: '骨架屏 Skeleton',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Stable',
@@ -1068,7 +1068,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YLoading',
-    title: 'Loading',
+    title: '加载 Loading',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Beta',
@@ -1079,7 +1079,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YProgress',
-    title: 'Progress',
+    title: '进度条 Progress',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Stable',
@@ -1090,7 +1090,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YResult',
-    title: 'Result',
+    title: '结果 Result',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Beta',
@@ -1101,7 +1101,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YTag',
-    title: 'Tag',
+    title: '标签 Tag',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Stable',
@@ -1112,7 +1112,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCheckTag',
-    title: 'Check Tag',
+    title: '可选标签 Check Tag',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Beta',
@@ -1123,7 +1123,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YBadge',
-    title: 'Badge',
+    title: '徽标 Badge',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Stable',
@@ -1134,7 +1134,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YEmpty',
-    title: 'Empty',
+    title: '空状态 Empty',
     packageName: '@yok-ui/core',
     family: 'feedback',
     status: 'Stable',
@@ -1145,7 +1145,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCommandPalette',
-    title: 'Command Palette',
+    title: '命令面板 Command Palette',
     packageName: '@yok-ui/product',
     family: 'productivity',
     status: 'Beta',
@@ -1156,7 +1156,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCopyButton',
-    title: 'Copy Button',
+    title: '复制按钮 Copy Button',
     packageName: '@yok-ui/product',
     family: 'productivity',
     status: 'Stable',
@@ -1167,7 +1167,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCodeBlock',
-    title: 'Code Block',
+    title: '代码块 Code Block',
     packageName: '@yok-ui/product',
     family: 'productivity',
     status: 'Stable',
@@ -1178,7 +1178,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YThemeSwitcher',
-    title: 'Theme Switcher',
+    title: '主题切换 Theme Switcher',
     packageName: '@yok-ui/product',
     family: 'theme',
     status: 'Stable',
@@ -1189,7 +1189,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YPageHeader',
-    title: 'Page Header',
+    title: '页头 Page Header',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Stable',
@@ -1200,7 +1200,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YMetricCard',
-    title: 'Metric Card',
+    title: '指标卡 Metric Card',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Stable',
@@ -1211,7 +1211,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSearchPanel',
-    title: 'Search Panel',
+    title: '搜索面板 Search Panel',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1222,7 +1222,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSearchForm',
-    title: 'Search Form',
+    title: '搜索表单 Search Form',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1233,7 +1233,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YCrudLayout',
-    title: 'CRUD Layout',
+    title: '增删改查布局 CRUD Layout',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1244,7 +1244,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YFilterTabs',
-    title: 'Filter Tabs',
+    title: '筛选标签页 Filter Tabs',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1255,7 +1255,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDataTable',
-    title: 'Data Table',
+    title: '数据表格 Data Table',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1266,7 +1266,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDataView',
-    title: 'Data View',
+    title: '数据视图 Data View',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1277,7 +1277,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YResourcePage',
-    title: 'Resource Page',
+    title: '资源页面 Resource Page',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1288,7 +1288,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSchemaForm',
-    title: 'Schema Form',
+    title: '结构化表单 Schema Form',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1299,7 +1299,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YApprovalCommentBox',
-    title: 'Approval Comment Box',
+    title: '审批意见框 Approval Comment Box',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1310,7 +1310,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YFieldArray',
-    title: 'Field Array',
+    title: '字段数组 Field Array',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1321,7 +1321,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YBulkActionBar',
-    title: 'Bulk Action Bar',
+    title: '批量操作栏 Bulk Action Bar',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1332,7 +1332,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YBulkActionMenu',
-    title: 'Bulk Action Menu',
+    title: '批量操作菜单 Bulk Action Menu',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1343,7 +1343,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YStatusTimeline',
-    title: 'Status Timeline',
+    title: '状态时间线 Status Timeline',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1354,7 +1354,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YReviewWorkflow',
-    title: 'Review Workflow',
+    title: '审核工作流 Review Workflow',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1365,7 +1365,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSavedViews',
-    title: 'Saved Views',
+    title: '已保存视图 Saved Views',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1376,7 +1376,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YSavedViewManager',
-    title: 'Saved View Manager',
+    title: '视图管理器 Saved View Manager',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Beta',
@@ -1387,7 +1387,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YDataToolbar',
-    title: 'Data Toolbar',
+    title: '数据工具栏 Data Toolbar',
     packageName: '@yok-ui/admin',
     family: 'admin',
     status: 'Stable',
@@ -1398,7 +1398,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YBrandHero',
-    title: 'Brand Hero',
+    title: '品牌首屏 Brand Hero',
     packageName: '@yok-ui/brand',
     family: 'brand',
     status: 'Stable',
@@ -1409,7 +1409,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YFeatureGrid',
-    title: 'Feature Grid',
+    title: '功能网格 Feature Grid',
     packageName: '@yok-ui/brand',
     family: 'brand',
     status: 'Stable',
@@ -1420,7 +1420,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YProfileCard',
-    title: 'Profile Card',
+    title: '个人资料卡 Profile Card',
     packageName: '@yok-ui/brand',
     family: 'brand',
     status: 'Stable',
@@ -1431,7 +1431,7 @@ export const components: ComponentMeta[] = [
   },
   {
     name: 'YLogoCloud',
-    title: 'Logo Cloud',
+    title: '标志墙 Logo Cloud',
     packageName: '@yok-ui/brand',
     family: 'brand',
     status: 'Stable',
@@ -1678,8 +1678,8 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'closeLabel',
         type: 'string',
-        defaultValue: "'Close alert'",
-        description: '关闭按钮可访问名称。'
+        defaultValue: '语言包',
+        description: '关闭按钮可访问名称；未传时使用当前语言包。'
       },
       {
         name: 'closeText',
@@ -1955,17 +1955,17 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'modelValue', type: 'string', defaultValue: "''", description: '当前输入文本，支持 v-model；可以是任意自由文本，不要求存在于 options。' },
       { name: 'options', type: 'YAutocompleteOption[]', description: '建议项列表，组件会按 label 和 value 进行本地过滤。', required: true },
       { name: 'label', type: 'string', defaultValue: "''", description: '输入框上方标签，同时作为建议列表的可访问名称来源。' },
-      { name: 'placeholder', type: 'string', defaultValue: "'Type to search'", description: '占位文本。' },
+      { name: 'placeholder', type: 'string', defaultValue: '语言包', description: '占位文本；未传入时使用当前语言包的 autocomplete.placeholder。' },
       { name: 'error', type: 'string', defaultValue: "''", description: '错误提示，同时会把输入框标记为 aria-invalid。' },
       { name: 'invalid', type: 'boolean', defaultValue: 'false', description: '外部表单校验传入的无效状态。' },
       { name: 'ariaDescribedby', type: 'string', defaultValue: "''", description: '传给内部 input 的 aria-describedby，通常来自 YFormItem 的 messageId。' },
       { name: 'disabled', type: 'boolean', defaultValue: 'false', description: '禁用输入和建议选择。' },
       { name: 'clearable', type: 'boolean', defaultValue: 'false', description: '有值且未禁用时显示清空按钮。' },
       { name: 'loading', type: 'boolean', defaultValue: 'false', description: '展示异步建议加载状态；适合远程搜索场景。' },
-      { name: 'loadingText', type: 'string', defaultValue: "'Loading suggestions'", description: '加载状态文案。' },
+      { name: 'loadingText', type: 'string', defaultValue: '语言包', description: '加载状态文案；未传入时使用当前语言包的 autocomplete.loading。' },
       { name: 'remoteMethod', type: 'YAutocompleteRemoteMethod', description: '远程建议方法；输入变化后调用，可同步或异步返回建议项。' },
-      { name: 'remoteErrorText', type: 'string', defaultValue: "'Failed to load suggestions'", description: '远程建议加载失败时展示的状态文案。' },
-      { name: 'emptyText', type: 'string', defaultValue: "'No suggestions'", description: '没有匹配建议时的空状态文案。' },
+      { name: 'remoteErrorText', type: 'string', defaultValue: '语言包', description: '远程建议加载失败时展示的状态文案；未传入时使用当前语言包。' },
+      { name: 'emptyText', type: 'string', defaultValue: '语言包', description: '没有匹配建议时的空状态文案；未传入时使用当前语言包。' },
       { name: 'size', type: 'YAutocompleteSize', defaultValue: 'ConfigProvider size', description: '输入框尺寸；未传入时把 ConfigProvider 的 sm/md/lg 映射为 small/medium/large。' }
     ],
     events: [
@@ -1990,7 +1990,7 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'modelValue', type: 'string', defaultValue: "''", description: '当前多行文本，支持 v-model。' },
       { name: 'options', type: 'YMentionOption[]', description: '提及建议列表；组件会按 label 和 value 过滤当前 token。', required: true },
       { name: 'label', type: 'string', defaultValue: "''", description: '输入框上方标签，同时作为建议列表的可访问名称来源。' },
-      { name: 'placeholder', type: 'string', defaultValue: "'Type @ to mention'", description: '占位文本。' },
+      { name: 'placeholder', type: 'string', defaultValue: '语言包', description: '占位文本；未传入时使用当前语言包的 mention.placeholder。' },
       { name: 'prefix', type: 'string | string[]', defaultValue: "'@'", description: '触发提及建议的前缀，支持 @、# 等多前缀。' },
       { name: 'rows', type: 'number', defaultValue: '3', description: 'textarea 行数。' },
       { name: 'error', type: 'string', defaultValue: "''", description: '错误提示，同时会把 textarea 标记为 aria-invalid。' },
@@ -1999,10 +1999,10 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'disabled', type: 'boolean', defaultValue: 'false', description: '禁用输入和建议选择。' },
       { name: 'clearable', type: 'boolean', defaultValue: 'false', description: '有值且未禁用时显示清空按钮。' },
       { name: 'loading', type: 'boolean', defaultValue: 'false', description: '展示异步建议加载状态；适合远程成员搜索。' },
-      { name: 'loadingText', type: 'string', defaultValue: "'Loading mentions'", description: '加载状态文案。' },
+      { name: 'loadingText', type: 'string', defaultValue: '语言包', description: '加载状态文案；未传入时使用当前语言包的 mention.loading。' },
       { name: 'remoteMethod', type: 'YMentionRemoteMethod', description: '远程提及建议方法；参数包含当前 token 和触发前缀，可同步或异步返回建议项。' },
-      { name: 'remoteErrorText', type: 'string', defaultValue: "'Failed to load mentions'", description: '远程提及加载失败时展示的状态文案。' },
-      { name: 'emptyText', type: 'string', defaultValue: "'No mentions'", description: '没有匹配建议时的空状态文案。' },
+      { name: 'remoteErrorText', type: 'string', defaultValue: '语言包', description: '远程提及加载失败时展示的状态文案；未传入时使用当前语言包。' },
+      { name: 'emptyText', type: 'string', defaultValue: '语言包', description: '没有匹配建议时的空状态文案；未传入时使用当前语言包。' },
       { name: 'size', type: 'YMentionSize', defaultValue: 'ConfigProvider size', description: '输入框尺寸；未传入时把 ConfigProvider 的 sm/md/lg 映射为 small/medium/large。' }
     ],
     events: [
@@ -2077,8 +2077,8 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'label',
         type: 'string',
-        defaultValue: "'Progress'",
-        description: '视觉标题和进度条 aria-label。'
+        defaultValue: '语言包',
+        description: '视觉标题和进度条 aria-label；未传入时使用当前语言包。'
       },
       {
         name: 'tone',
@@ -2368,7 +2368,7 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'modelValue', type: 'YSelectValue', defaultValue: "''", description: '当前值，支持 v-model；多选模式下使用 string[]。' },
       { name: 'options', type: 'YSelectOption[]', description: '选项列表。', required: true },
       { name: 'label', type: 'string', defaultValue: "''", description: '标签文本。' },
-      { name: 'placeholder', type: 'string', defaultValue: "'Select an option'", description: '占位项文本。' },
+      { name: 'placeholder', type: 'string', defaultValue: '语言包', description: '占位项文本；未传入时使用当前语言包的 select.placeholder。' },
       { name: 'error', type: 'string', defaultValue: "''", description: '错误提示。' },
       { name: 'invalid', type: 'boolean', defaultValue: 'false', description: '外部表单校验传入的无效状态，会同步到 aria-invalid。' },
       { name: 'ariaDescribedby', type: 'string', defaultValue: "''", description: '传给 combobox 的 aria-describedby，通常来自 YFormItem 的 messageId。' },
@@ -2384,12 +2384,12 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'virtualItemHeight', type: 'number', defaultValue: '36', description: '虚拟滚动计算使用的单个选项高度，需与实际选项高度保持一致。' },
       { name: 'virtualOverscan', type: 'number', defaultValue: '4', description: '虚拟滚动视口外额外渲染的选项数量，用于降低快速滚动时的空白感。' },
       { name: 'loading', type: 'boolean', defaultValue: 'false', description: '是否展示异步加载状态；开启时暂停渲染可选项。' },
-      { name: 'loadingText', type: 'string', defaultValue: "'Loading options'", description: '异步加载状态下展示给用户和辅助技术的状态文案。' },
+      { name: 'loadingText', type: 'string', defaultValue: '语言包', description: '异步加载状态下展示给用户和辅助技术的状态文案；未传入时使用当前语言包。' },
       { name: 'remoteMethod', type: 'YSelectRemoteMethod', description: '远程搜索方法；输入搜索词后调用，可同步或异步返回选项。' },
-      { name: 'remoteErrorText', type: 'string', defaultValue: "'Failed to load options'", description: '远程搜索失败时展示的状态文案。' },
-      { name: 'searchPlaceholder', type: 'string', defaultValue: "'Search options'", description: '可搜索模式下搜索框的占位和可访问名称。' },
-      { name: 'emptyText', type: 'string', defaultValue: "'No matching options'", description: '过滤后没有匹配项时的空状态文案。' },
-      { name: 'size', type: 'YSelectSize', defaultValue: 'ConfigProvider size', description: '选择器尺寸；未传入时把 ConfigProvider 的 sm/md/lg 映射为 small/medium/large。' }
+      { name: 'remoteErrorText', type: 'string', defaultValue: '语言包', description: '远程搜索失败时展示的状态文案；未传入时使用当前语言包。' },
+      { name: 'searchPlaceholder', type: 'string', defaultValue: '语言包', description: '可搜索模式下搜索框的占位和可访问名称；未传入时使用当前语言包。' },
+      { name: 'emptyText', type: 'string', defaultValue: '语言包', description: '过滤后没有匹配项时的空状态文案；未传入时使用当前语言包。' },
+      { name: 'size', type: 'YSelectSize', defaultValue: 'ConfigProvider 尺寸', description: '选择器尺寸；未传入时把 ConfigProvider 的 sm/md/lg 映射为 small/medium/large。' }
     ],
     events: [
       { name: 'update:modelValue', type: 'YSelectValue', description: '选中值变化，支持 v-model。' },
@@ -2413,7 +2413,7 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'options', type: 'YSelectOption[]', description: '选项列表，适合千级以上数据。', required: true },
       { name: 'label', type: 'string', defaultValue: "''", description: '标签文本。' },
       { name: 'ariaLabel', type: 'string', defaultValue: "''", description: '无可见 label 时传给 combobox 的可访问名称。' },
-      { name: 'placeholder', type: 'string', defaultValue: "'Select an option'", description: '占位项文本。' },
+      { name: 'placeholder', type: 'string', defaultValue: '语言包', description: '占位项文本；未传入时使用当前语言包的 select.placeholder。' },
       { name: 'error', type: 'string', defaultValue: "''", description: '错误提示。' },
       { name: 'invalid', type: 'boolean', defaultValue: 'false', description: '外部表单校验传入的无效状态，会同步到 aria-invalid。' },
       { name: 'ariaDescribedby', type: 'string', defaultValue: "''", description: '传给 combobox 的 aria-describedby，通常来自 YFormItem 的 messageId。' },
@@ -2424,12 +2424,12 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'maxCollapseTags', type: 'number', defaultValue: '1', description: '开启 collapseTags 后保留展示的标签数量。' },
       { name: 'filterable', type: 'boolean', defaultValue: 'false', description: '是否在下拉面板内展示搜索框并按 label 过滤选项。' },
       { name: 'loading', type: 'boolean', defaultValue: 'false', description: '是否展示异步加载状态；开启时暂停渲染可选项。' },
-      { name: 'loadingText', type: 'string', defaultValue: "'Loading options'", description: '异步加载状态文案。' },
+      { name: 'loadingText', type: 'string', defaultValue: '语言包', description: '异步加载状态文案；未传入时使用当前语言包。' },
       { name: 'remoteMethod', type: 'YSelectRemoteMethod', description: '远程搜索方法；输入搜索词后调用，可同步或异步返回选项。' },
-      { name: 'remoteErrorText', type: 'string', defaultValue: "'Failed to load options'", description: '远程搜索失败时展示的状态文案。' },
-      { name: 'searchPlaceholder', type: 'string', defaultValue: "'Search options'", description: '可搜索模式下搜索框的占位和可访问名称。' },
-      { name: 'emptyText', type: 'string', defaultValue: "'No matching options'", description: '过滤后没有匹配项时的空状态文案。' },
-      { name: 'size', type: 'YSelectSize', defaultValue: 'ConfigProvider size', description: '选择器尺寸。' },
+      { name: 'remoteErrorText', type: 'string', defaultValue: '语言包', description: '远程搜索失败时展示的状态文案；未传入时使用当前语言包。' },
+      { name: 'searchPlaceholder', type: 'string', defaultValue: '语言包', description: '可搜索模式下搜索框的占位和可访问名称；未传入时使用当前语言包。' },
+      { name: 'emptyText', type: 'string', defaultValue: '语言包', description: '过滤后没有匹配项时的空状态文案；未传入时使用当前语言包。' },
+      { name: 'size', type: 'YSelectSize', defaultValue: 'ConfigProvider 尺寸', description: '选择器尺寸。' },
       { name: 'height', type: 'number', defaultValue: '240', description: '虚拟滚动 listbox 的可视高度，单位为 px。' },
       { name: 'itemHeight', type: 'number', defaultValue: '36', description: '虚拟滚动计算使用的单个选项高度。' },
       { name: 'overscan', type: 'number', defaultValue: '4', description: '虚拟滚动视口外额外渲染的选项数量。' }
@@ -2455,7 +2455,7 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'modelValue', type: 'YTreeSelectValue', defaultValue: "''", description: '当前值，支持 v-model；多选模式下使用 string[]。' },
       { name: 'nodes', type: 'YTreeSelectNode[]', description: '树节点数据，沿用 key、label、disabled、children 结构。', required: true },
       { name: 'label', type: 'string', defaultValue: "''", description: '标签文本。' },
-      { name: 'placeholder', type: 'string', defaultValue: "'Select a node'", description: '无选中值时的占位文本。' },
+      { name: 'placeholder', type: 'string', defaultValue: '语言包', description: '无选中值时的占位文本；未传入时使用当前语言包的 treeSelect.placeholder。' },
       { name: 'error', type: 'string', defaultValue: "''", description: '错误提示。' },
       { name: 'invalid', type: 'boolean', defaultValue: 'false', description: '外部表单校验传入的无效状态，会同步到 aria-invalid。' },
       { name: 'ariaDescribedby', type: 'string', defaultValue: "''", description: '传给 combobox 的 aria-describedby，通常来自 YFormItem 的 messageId。' },
@@ -2468,9 +2468,9 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'checkStrictly', type: 'boolean', defaultValue: 'false', description: '是否允许选择任意层级；关闭时非叶子节点仅作为展开折叠入口。' },
       { name: 'expandedKeys', type: 'string[]', description: '受控展开节点 key。' },
       { name: 'defaultExpandedKeys', type: 'string[]', defaultValue: '[]', description: '非受控初始展开节点 key。' },
-      { name: 'emptyText', type: 'string', defaultValue: "'No matching nodes'", description: '过滤后没有匹配节点时的空状态文案。' },
-      { name: 'searchPlaceholder', type: 'string', defaultValue: "'Search nodes'", description: '可搜索模式下搜索框的占位和可访问名称。' },
-      { name: 'treeAriaLabel', type: 'string', defaultValue: "`${label || 'Tree select'} options`", description: '弹层内 tree 区域的可访问名称。' },
+      { name: 'emptyText', type: 'string', defaultValue: '语言包', description: '过滤后没有匹配节点时的空状态文案；未传入时使用当前语言包。' },
+      { name: 'searchPlaceholder', type: 'string', defaultValue: '语言包', description: '可搜索模式下搜索框的占位和可访问名称；未传入时使用当前语言包。' },
+      { name: 'treeAriaLabel', type: 'string', defaultValue: '语言包', description: '弹层内 tree 区域的可访问名称；未传入时由当前语言包和 label 共同生成。' },
       { name: 'size', type: 'YTreeSelectSize', defaultValue: 'ConfigProvider size', description: '选择器尺寸；未传入时把 ConfigProvider 的 sm/md/lg 映射为 small/medium/large。' }
     ],
     events: [
@@ -2566,7 +2566,7 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'open', type: 'boolean', description: '是否显示抽屉。', required: true },
       { name: 'title', type: 'string', description: '抽屉标题。', required: true },
       { name: 'description', type: 'string', defaultValue: "''", description: '说明文本。' },
-      { name: 'placement', type: "'left' | 'right'", defaultValue: "'right'", description: '出现位置。' },
+      { name: 'placement', type: "'left' | 'right' | 'bottom'", defaultValue: "'right'", description: '抽屉出现的位置；手机上的短表单可使用底部抽屉。' },
       { name: 'closeOnOverlay', type: 'boolean', defaultValue: 'true', description: '点击遮罩是否请求关闭。' },
       { name: 'closeOnEscape', type: 'boolean', defaultValue: 'true', description: '按 Escape 是否请求关闭。' }
     ],
@@ -2653,7 +2653,7 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'title', type: 'string', defaultValue: "''", description: '标题。' },
       { name: 'closable', type: 'boolean', defaultValue: 'false', description: '是否显示关闭按钮。' },
       { name: 'role', type: "'status' | 'alert'", defaultValue: "'status'", description: '状态播报语义。' },
-      { name: 'closeLabel', type: 'string', defaultValue: "'Close message'", description: '关闭按钮可访问名称。' }
+      { name: 'closeLabel', type: 'string', defaultValue: '语言包', description: '关闭按钮可访问名称；未传时使用当前语言包。' }
     ],
     events: [
       { name: 'close', type: 'void', description: '点击关闭按钮。' }
@@ -2673,13 +2673,13 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'message', type: 'string', defaultValue: "''", description: '正文说明。' },
       { name: 'tone', type: "'info' | 'success' | 'warning' | 'danger'", defaultValue: "'info'", description: '语义类型，影响图标点和默认 alertdialog 策略。' },
       { name: 'variant', type: "'alert' | 'confirm' | 'prompt'", defaultValue: "'alert'", description: '弹窗类型：通知确认、双按钮确认或输入确认。' },
-      { name: 'confirmText', type: 'string', defaultValue: "'OK'", description: '确认按钮文案。' },
-      { name: 'cancelText', type: 'string', defaultValue: "'Cancel'", description: '取消按钮文案。' },
+      { name: 'confirmText', type: 'string', defaultValue: '语言包', description: '确认按钮文案；未传时使用当前语言包。' },
+      { name: 'cancelText', type: 'string', defaultValue: '语言包', description: '取消按钮文案；未传时使用当前语言包。' },
       { name: 'showCancel', type: 'boolean', defaultValue: 'variant !== alert', description: '是否显示取消按钮。' },
       { name: 'closeOnOverlay', type: 'boolean', defaultValue: 'alert: true, confirm/prompt: false', description: '点击遮罩是否关闭。' },
       { name: 'closeOnEscape', type: 'boolean', defaultValue: 'true', description: '按 Escape 是否关闭。' },
       { name: 'promptValue', type: 'string', defaultValue: "''", description: 'prompt 输入值，支持 update:promptValue。' },
-      { name: 'promptLabel', type: 'string', defaultValue: "'Input'", description: 'prompt 输入框标签。' },
+      { name: 'promptLabel', type: 'string', defaultValue: '语言包', description: 'prompt 输入框标签；未传时使用当前语言包。' },
       { name: 'promptPlaceholder', type: 'string', defaultValue: "''", description: 'prompt 输入占位。' },
       { name: 'promptError', type: 'string', defaultValue: "''", description: 'prompt 错误信息。' },
       { name: 'loading', type: 'boolean', defaultValue: 'false', description: '确认处理中状态，禁用关闭和按钮操作。' }
@@ -2703,7 +2703,7 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'title', type: 'string', defaultValue: "''", description: '通知标题。' },
       { name: 'closable', type: 'boolean', defaultValue: 'true', description: '是否显示关闭按钮。' },
       { name: 'role', type: "'status' | 'alert'", defaultValue: "'status'", description: '状态播报语义；警告和危险通知建议使用 alert。' },
-      { name: 'closeLabel', type: 'string', defaultValue: "'Close notification'", description: '关闭按钮可访问名称。' }
+      { name: 'closeLabel', type: 'string', defaultValue: '语言包', description: '关闭按钮可访问名称；未传时使用当前语言包。' }
     ],
     events: [
       { name: 'close', type: 'void', description: '点击关闭按钮。' }
@@ -2722,18 +2722,18 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'id', type: 'string', defaultValue: "''", description: '上传区域 ID，用于稳定关联 label、description、error 和拒绝列表。' },
       { name: 'modelValue', type: 'YUploadFile[]', defaultValue: '[]', description: '当前文件列表。' },
       { name: 'rejectedFiles', type: 'YUploadRejectedFile[]', defaultValue: '[]', description: '受控拒绝文件列表，用于展示业务校验、服务端拒绝或预填错误。' },
-      { name: 'label', type: 'string', defaultValue: "'Upload files'", description: '区域标题。' },
+      { name: 'label', type: 'string', defaultValue: '语言包', description: '区域标题；未传入时使用当前语言包。' },
       { name: 'description', type: 'string', defaultValue: "''", description: '辅助说明。' },
       { name: 'ariaDescribedby', type: 'string', defaultValue: "''", description: '外部说明元素 ID，会和组件内部说明、错误、拒绝列表一起关联。' },
-      { name: 'buttonLabel', type: 'string', defaultValue: "'Choose files'", description: '选择文件按钮文案。' },
+      { name: 'buttonLabel', type: 'string', defaultValue: '语言包', description: '选择文件按钮文案；未传入时使用当前语言包。' },
       { name: 'accept', type: 'string', defaultValue: "''", description: '原生文件类型限制。' },
       { name: 'multiple', type: 'boolean', defaultValue: 'false', description: '是否支持多选。' },
       { name: 'disabled', type: 'boolean', defaultValue: 'false', description: '是否禁用选择、拖拽和移除操作。' },
       { name: 'drag', type: 'boolean', defaultValue: 'false', description: '是否启用拖拽投放区域。' },
       { name: 'maxFiles', type: 'number', defaultValue: '0', description: '最大文件数，0 表示不限制。' },
       { name: 'maxSize', type: 'number', defaultValue: '0', description: '单个文件最大体积，单位为字节，0 表示不限制。' },
-      { name: 'emptyText', type: 'string', defaultValue: "'No files selected yet'", description: '空状态提示文案。' },
-      { name: 'dropLabel', type: 'string', defaultValue: "'Drop files here or click to choose'", description: '拖拽区域提示文案。' },
+      { name: 'emptyText', type: 'string', defaultValue: '语言包', description: '空状态提示文案；未传入时使用当前语言包。' },
+      { name: 'dropLabel', type: 'string', defaultValue: '语言包', description: '拖拽区域提示文案；未传入时使用当前语言包。' },
       { name: 'invalid', type: 'boolean', defaultValue: 'false', description: '是否进入表单校验错误态。' },
       { name: 'error', type: 'string', defaultValue: "''", description: '错误提示，会以 alert 方式关联到文件选择控件。' },
       { name: 'autoUpload', type: 'boolean', defaultValue: 'false', description: '选择文件后是否自动调用 customRequest。' },
@@ -4644,8 +4644,8 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'emptyText',
         type: 'string',
-        defaultValue: "'No data yet'",
-        description: '空状态文案。'
+        defaultValue: '语言包',
+        description: '空状态文案；未传入时使用当前语言包。'
       },
       {
         name: 'loading',
@@ -4656,8 +4656,8 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'loadingText',
         type: 'string',
-        defaultValue: "'Loading data...'",
-        description: '加载状态提示文案。'
+        defaultValue: '语言包',
+        description: '加载状态提示文案；未传入时使用当前语言包。'
       },
       {
         name: 'caption',
@@ -4961,9 +4961,9 @@ export const componentApis: Record<string, ComponentApi> = {
       { name: 'height', type: 'number', defaultValue: '360', description: '虚拟滚动视口高度，单位 px。' },
       { name: 'rowHeight', type: 'number', defaultValue: '48', description: '固定行高，单位 px；虚拟滚动计算依赖它保持稳定。' },
       { name: 'overscan', type: 'number', defaultValue: '6', description: '视口上下额外渲染行数，降低快速滚动空白感。' },
-      { name: 'emptyText', type: 'string', defaultValue: "'No data yet'", description: '空状态文案。' },
+      { name: 'emptyText', type: 'string', defaultValue: '语言包', description: '空状态文案；未传入时使用当前语言包。' },
       { name: 'loading', type: 'boolean', defaultValue: 'false', description: '是否显示加载状态。' },
-      { name: 'loadingText', type: 'string', defaultValue: "'Loading data...'", description: '加载状态提示。' },
+      { name: 'loadingText', type: 'string', defaultValue: '语言包', description: '加载状态提示；未传入时使用当前语言包。' },
       { name: 'caption', type: 'string', defaultValue: "''", description: '原生 caption 文案。' },
       { name: 'summary', type: 'string', defaultValue: "''", description: '底部状态摘要；未传入时展示行数。' },
       { name: 'striped', type: 'boolean', defaultValue: 'false', description: '是否显示条纹行。' },
@@ -5603,8 +5603,8 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'ariaLabel',
         type: 'string',
-        defaultValue: "'Result'",
-        description: '外层 section 的可访问名称。'
+        defaultValue: '语言包',
+        description: '外层 section 的可访问名称；未传时使用当前语言包。'
       }
     ],
     slots: [
@@ -5947,8 +5947,8 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'label',
         type: 'string',
-        defaultValue: "''",
-        description: '评分组标签。'
+        defaultValue: '语言包',
+        description: '评分组标签；未传入时使用当前语言包提供可访问名称。'
       },
       {
         name: 'allowHalf',
@@ -6826,8 +6826,8 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'placeholder',
         type: 'string',
-        defaultValue: "'Select time'",
-        description: '占位文本。'
+        defaultValue: '语言包',
+        description: '占位文本；未传入时使用当前语言包的 timePicker.placeholder。'
       },
       {
         name: 'disabled',
@@ -7080,8 +7080,8 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'placeholder',
         type: 'string',
-        defaultValue: "'Select option'",
-        description: '占位文本。'
+        defaultValue: '语言包',
+        description: '占位文本；未传入时使用当前语言包的 cascader.placeholder。'
       },
       {
         name: 'disabled',
@@ -7253,14 +7253,14 @@ export const componentApis: Record<string, ComponentApi> = {
       {
         name: 'ariaLabel',
         type: 'string',
-        defaultValue: "'Cascader panel'",
-        description: '常驻面板的可访问名称。'
+        defaultValue: '语言包',
+        description: '常驻面板的可访问名称；未传入时使用当前语言包的 cascader.panel。'
       },
       {
         name: 'emptyText',
         type: 'string',
-        defaultValue: "'No options'",
-        description: '无选项时展示的空态文案。'
+        defaultValue: '语言包',
+        description: '无选项时展示的空态文案；未传入时使用当前语言包的 cascader.empty。'
       }
     ],
     events: [
@@ -8210,7 +8210,7 @@ export const componentApis: Record<string, ComponentApi> = {
     props: [
       { name: 'items', type: 'YBreadcrumbItem[]', description: '面包屑路径列表。', required: true },
       { name: 'separator', type: 'string', defaultValue: "'/'", description: '路径分隔符。' },
-      { name: 'ariaLabel', type: 'string', defaultValue: "'Breadcrumb'", description: '导航区域可访问名称。' }
+      { name: 'ariaLabel', type: 'string', defaultValue: '随组件语言', description: '导航区域可访问名称。' }
     ],
     events: [
       { name: 'select', type: 'YBreadcrumbItem', description: '点击可访问路径项时触发。' }
@@ -8543,7 +8543,7 @@ export const componentApis: Record<string, ComponentApi> = {
   },
   YTag: {
     props: [
-      { name: 'tone', type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", defaultValue: "'neutral'", description: '标签语义色。' }
+      { name: 'tone', type: "'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info'", defaultValue: "'neutral'", description: '标签色调，brand 使用当前主题的强调文字与背景。' }
     ],
     slots: [
       { name: 'default', type: 'VNode', description: '标签内容。' }

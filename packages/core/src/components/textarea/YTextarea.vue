@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useYokConfig, type YokConfigSize } from '../config-provider'
 
 defineOptions({
@@ -37,28 +37,33 @@ const yokConfig = useYokConfig()
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const resolvedDensity = computed(() => yokConfig.density.value)
 
-defineEmits<{
+const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
+const uid = useId()
+const fieldId = computed(() => props.id || uid)
+const value = computed({
+  get: () => props.modelValue,
+  set: (next: string) => emit('update:modelValue', next)
+})
 </script>
 
 <template>
-  <label class="yok-textarea" :class="[`yok-textarea--${resolvedSize}`, `yok-textarea--${resolvedDensity}`]">
-    <span v-if="label" class="yok-textarea__label">{{ label }}</span>
+  <div class="yok-textarea" :class="[`yok-textarea--${resolvedSize}`, `yok-textarea--${resolvedDensity}`]">
+    <label v-if="label" :for="fieldId" class="yok-textarea__label">{{ label }}</label>
     <textarea
-      :id="id || undefined"
+      :id="fieldId"
       class="yok-textarea__control yok-focus-ring"
-      :value="modelValue"
+      v-model="value"
       :placeholder="placeholder"
       :rows="rows"
       :disabled="disabled"
       :aria-invalid="error || invalid ? 'true' : 'false'"
-      :aria-describedby="ariaDescribedby || undefined"
-      @input="$emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
+      :aria-describedby="[ariaDescribedby, (error || helper) && uid + '-hint'].filter(Boolean).join(' ') || undefined"
     />
-    <span v-if="error" class="yok-textarea__error">{{ error }}</span>
-    <span v-else-if="helper" class="yok-textarea__helper">{{ helper }}</span>
-  </label>
+    <span v-if="error" :id="uid + '-hint'" class="yok-textarea__error">{{ error }}</span>
+    <span v-else-if="helper" :id="uid + '-hint'" class="yok-textarea__helper">{{ helper }}</span>
+  </div>
 </template>
 
 <style scoped>
@@ -74,6 +79,8 @@ defineEmits<{
 }
 
 .yok-textarea__control {
+  box-sizing: border-box;
+  min-width: 0;
   width: 100%;
   resize: vertical;
   border: 1px solid var(--yok-color-border);
@@ -99,10 +106,6 @@ defineEmits<{
   min-height: 112px;
   font-size: 15px;
   padding: var(--yok-space-4);
-}
-
-.yok-textarea--compact {
-  gap: var(--yok-space-1);
 }
 
 .yok-textarea--compact.yok-textarea--sm .yok-textarea__control {

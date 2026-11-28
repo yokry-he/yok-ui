@@ -40,7 +40,7 @@ describe('DocDemo', () => {
     expect(wrapper.find('[data-demo-action="source-file"]').exists()).toBe(false)
     expect(wrapper.get('[data-demo-action="copy"] .doc-demo__tool-glyph').attributes('data-icon')).toBe('copy')
     expect(wrapper.get('[data-demo-action="copy"] .doc-demo__tool-glyph').text()).toBe('')
-    expect(wrapper.get('[data-demo-action="copy"] .doc-demo__tool-text').text()).toBe('Copy code')
+    expect(wrapper.get('[data-demo-action="copy"] .doc-demo__tool-text').text()).toBe('复制代码')
     expect(wrapper.get('[data-demo-action="toggle-source"] .doc-demo__tool-glyph').attributes('data-icon')).toBe('code')
     expect(wrapper.get('[data-demo-action="toggle-source"] .doc-demo__tool-glyph').text()).toBe('')
     expect(wrapper.get('[data-demo-action="toggle-source"]').attributes('aria-label')).toBe('查看源代码')
@@ -129,11 +129,11 @@ describe('DocDemo', () => {
     expect(wrapper.get('.doc-demo__code > .doc-demo__source-bar').attributes('data-source-placement')).toBe('code-top-right')
     expect(wrapper.get('.doc-demo__source-meta').attributes('data-source-language')).toBe('TS')
     expect(wrapper.get('.doc-demo__source-meta').attributes('data-source-lines')).toBe('10')
-    expect(wrapper.get('.doc-demo__source-meta').attributes('aria-label')).toBe('Vue SFC source, TS, 10 lines')
+    expect(wrapper.get('.doc-demo__source-meta').attributes('aria-label')).toBe('Vue SFC 源代码，TS，共 10 行')
     expect(wrapper.get('.doc-demo__source-meta').text()).toContain('SFC')
     expect(wrapper.get('.doc-demo__source-meta').text()).toContain('/')
     expect(wrapper.get('.doc-demo__source-meta').text()).toContain('TS')
-    expect(wrapper.get('.doc-demo__source-meta').text()).toContain('10 lines')
+    expect(wrapper.get('.doc-demo__source-meta').text()).toContain('10 行')
     expect(wrapper.get('.doc-demo__code').text()).toContain('<script setup lang="ts">')
     expect(wrapper.get('.doc-demo__code').text()).toContain("import { ref } from 'vue'")
     expect(wrapper.get('.doc-demo__code').text()).toContain('<template>')
@@ -251,8 +251,8 @@ describe('DocDemo', () => {
       'element-plus-compact'
     )
     expect(sourceToolbar.findAll('.doc-demo__tool-text').map((item) => item.text())).toEqual([
-      'Copy code',
-      'Toggle source'
+      '复制代码',
+      '切换源代码'
     ])
     expect(sourceToolbar.findAll('.doc-demo__source-state--inline')).toHaveLength(1)
   })

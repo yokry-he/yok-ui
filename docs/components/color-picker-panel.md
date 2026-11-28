@@ -60,20 +60,20 @@ const validationCode = [
 ].join('\n')
 </script>
 
-# Color Picker Panel
+# 颜色选择面板 Color Picker Panel
 
 Color Picker Panel 是可直接嵌入页面、抽屉、主题实验室和后台配置页的颜色选择面板。它不创建弹层，适合用户需要持续查看并调整颜色 token 的工作流。
 
 它参考主流组件库里独立 panel 的组织方式，把原生色板、HEX 文本输入、预设色和错误状态放在一个稳定面板内，便于组合到主题系统、表单和设计 token 编辑器。
 
-::: tip TIP
+::: tip 提示 TIP
 `YColorPickerPanel` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Embedded theme color {#color-picker-panel-embedded-theme-color}
+## 嵌入式 Embedded theme color {#color-picker-panel-embedded-theme-color}
 
 <DocDemo
-  title="Embedded theme color"
+  title="嵌入式 Embedded theme color"
   description="面板适合放在主题配置页中，用户可以持续看到当前色值和预设色。"
   :code="basicCode"
   :setup="panelSetup"
@@ -83,10 +83,10 @@ Color Picker Panel 是可直接嵌入页面、抽屉、主题实验室和后台�
   <p class="demo-note">Theme: {{ themeColor }}</p>
 </DocDemo>
 
-## Brand presets {#color-picker-panel-brand-presets}
+## 品牌预设 Brand presets {#color-picker-panel-brand-presets}
 
 <DocDemo
-  title="Brand presets"
+  title="品牌预设 Brand presets"
   description="预设色应来自品牌 token，避免关键配置产生不可维护的自由颜色。"
   :code="presetCode"
   :setup="panelSetup"
@@ -96,10 +96,10 @@ Color Picker Panel 是可直接嵌入页面、抽屉、主题实验室和后台�
   <p class="demo-note">Brand token: {{ brandColor }}</p>
 </DocDemo>
 
-## Alpha token {#color-picker-panel-alpha-token}
+## 透明度 Alpha token {#color-picker-panel-alpha-token}
 
 <DocDemo
-  title="Alpha token"
+  title="透明度 Alpha token"
   description="开启 showAlpha 后，面板允许 4 位或 8 位 HEXA，适合遮罩、浮层和图表透明色。"
   :code="alphaCode"
   :setup="panelSetup"
@@ -109,10 +109,10 @@ Color Picker Panel 是可直接嵌入页面、抽屉、主题实验室和后台�
   <p class="demo-note">Overlay token: {{ overlayColor }}</p>
 </DocDemo>
 
-## Panel validation {#color-picker-panel-panel-validation}
+## 面板校验 Panel validation {#color-picker-panel-panel-validation}
 
 <DocDemo
-  title="Panel validation"
+  title="面板校验 Panel validation"
   description="嵌入式面板也应接入表单校验，帮助文本和错误信息会同时关联原生色板和 HEX 输入。"
   :code="validationCode"
   :setup="panelSetup"
@@ -131,7 +131,7 @@ Color Picker Panel 是可直接嵌入页面、抽屉、主题实验室和后台�
   <p id="brand-panel-color-help" class="demo-note">Choose one approved brand token before publishing.</p>
 </DocDemo>
 
-## Usage notes {#color-picker-panel-usage-notes}
+## 使用说明 Usage notes {#color-picker-panel-usage-notes}
 
 - 需要在表单里紧凑选择颜色时用 `YColorPicker`；需要在主题页面、抽屉或配置页里持续编辑颜色时用 `YColorPickerPanel`。
 - `modelValue` 默认使用 `#RRGGBB`，开启 `showAlpha` 后可提交 `#RRGGBBAA`。
@@ -139,11 +139,11 @@ Color Picker Panel 是可直接嵌入页面、抽屉、主题实验室和后台�
 - `presets` 应来自设计 token 或品牌配置，避免主题系统产生不可维护的颜色。
 - 面板使用 `role="group"`，有可见 label 时通过 `aria-labelledby` 命名；无可见 label 时应传 `ariaLabel`。
 
-## Color Picker Panel API {#color-picker-panel-api}
+## 接口说明 Color Picker Panel API {#color-picker-panel-api}
 
 <ComponentApiSection name="YColorPickerPanel" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 面板根节点使用 `role="group"` 表达一组相关控件。
 - 原生色板和 HEX 文本输入都会同步 `aria-invalid` 和 `aria-describedby`。

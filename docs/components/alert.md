@@ -3,47 +3,49 @@
 const basicSetup = `import { YAlert, YButton } from '@yok-ui/core'`
 
 const basicCode = `<template>
-  <YAlert tone="success" variant="soft" title="Theme saved">
-    Light and Clean themes are ready for preview.
+  <YAlert tone="success" variant="soft" title="主题已保存">
+    清爽与纯净主题已经可以预览。
   </YAlert>
-  <YAlert tone="warning" variant="outline" title="Roadmap note" closable close-text="Got it" banner>
-    Admin package components are planned for the next phase.
+  <YAlert tone="warning" variant="outline" title="发布提醒" closable close-text="知道了" banner>
+    后台组件包已经进入发布验证，请先核对变更记录。
     <template #action>
-      <YButton size="sm" variant="ghost">View roadmap</YButton>
+      <YButton size="sm" variant="ghost">查看变更</YButton>
     </template>
   </YAlert>
 </template>`
 </script>
 
-# Alert
+# 警告提示 Alert
 
 Alert 用于展示页面级或区块级反馈，例如保存成功、配置缺失、风险提醒。它比 Toast 更稳定，比 Modal 更轻。
 
-::: tip TIP
+::: tip 提示 TIP
 `YAlert` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Semantic alerts {#alert-semantic-alerts}
+## 语义化 Semantic alerts {#alert-semantic-alerts}
 
 <DocDemo
-  title="Semantic alerts"
+  title="语义化 Semantic alerts"
   description="使用 tone 表达信息语义；closable 只用于用户可以临时忽略的提示。"
   :code="basicCode"
   :setup="basicSetup"
   :usage="['tone', 'variant', 'closable', 'closeText', 'action slot']"
 >
   <div class="demo-stack">
-    <YAlert tone="success" variant="soft" title="Theme saved">Light and Clean themes are ready for preview.</YAlert>
-    <YAlert tone="warning" variant="outline" title="Roadmap note" closable close-text="Got it" banner>
-      Admin package components are planned for the next phase.
+    <YAlert tone="success" variant="soft" title="主题已保存">清爽与纯净主题已经可以预览。</YAlert>
+    <YAlert tone="warning" variant="outline" title="发布提醒" closable close-text="知道了" banner>
+      后台组件包已经进入发布验证，请先核对变更记录。
       <template #action>
-        <YButton size="sm" variant="ghost">View roadmap</YButton>
+        <YButton size="sm" variant="ghost">查看变更</YButton>
       </template>
     </YAlert>
   </div>
 </DocDemo>
 
-## Usage notes {#alert-usage-notes}
+## 使用说明 Usage notes {#alert-usage-notes}
+
+图标与正文之间留有 8px 间距。隐藏图标时正文从左侧内边距开始；操作区会随可用宽度换行。关闭后如需继续操作，由调用方将焦点移到下一步。
 
 - Alert 适合页面级或区块级持久反馈，不会自动消失；短暂操作反馈优先使用 Message。
 - 成功、提示和公告类反馈使用 `role="status"`，不要打断当前阅读。
@@ -54,11 +56,11 @@ Alert 用于展示页面级或区块级反馈，例如保存成功、配置缺�
 - `showIcon=false` 适合移动端短提示或已有强视觉上下文的区域。
 - 移动端提示要保持短标题和短正文，避免关闭按钮被长文本挤压。
 
-## Alert API {#alert-api}
+## 接口说明 Alert API {#alert-api}
 
 <ComponentApiSection name="YAlert" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - Alert 使用 `role="status"` 表达非阻塞反馈。
 - 错误摘要或阻断性反馈可以使用 `role="alert"`，让读屏更及时播报。

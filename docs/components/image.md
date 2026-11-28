@@ -26,18 +26,18 @@ const controlledCode = [
 ].join('\n')
 </script>
 
-# Image
+# 图片 Image
 
 Image 用于图片展示、加载占位、失败兜底和轻量预览。它吸收 Element Plus Image 的 `fit`、placeholder、error、lazy、preview 思路，也保留 Ant Design Image 的受控预览使用方式。
 
-::: tip TIP
+::: tip 提示 TIP
 `YImage` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Preview image {#image-preview-image}
+## 图片预览 Preview image {#image-preview-image}
 
 <DocDemo
-  title="Preview image"
+  title="图片预览 Preview image"
   description="内容图片必须提供 alt，并用稳定宽高避免图片加载前后布局跳动。"
   :code="basicCode"
   :setup="imageSetup"
@@ -46,10 +46,10 @@ Image 用于图片展示、加载占位、失败兜底和轻量预览。它吸�
   <YImage src="/logo.svg" alt="Yok UI logo" fit="contain" width="220px" height="140px" preview />
 </DocDemo>
 
-## Controlled preview {#image-controlled-preview}
+## 受控模式 Controlled preview {#image-controlled-preview}
 
 <DocDemo
-  title="Controlled preview"
+  title="受控模式 Controlled preview"
   description="需要同步相册、审核状态或埋点时，使用 v-model:preview-open 控制预览层。"
   :code="controlledCode"
   :setup="imageSetup"
@@ -67,7 +67,7 @@ Image 用于图片展示、加载占位、失败兜底和轻量预览。它吸�
   <p class="demo-note">Preview open: {{ previewOpen ? 'yes' : 'no' }}</p>
 </DocDemo>
 
-## Usage notes {#image-usage-notes}
+## 使用说明 Usage notes {#image-usage-notes}
 
 - 内容图片必须提供 `alt`；纯装饰图片应由业务层决定是否隐藏给辅助技术。
 - 列表图片优先使用 `lazy` 和 `placeholder`，避免首屏被远程图片阻塞。
@@ -75,11 +75,11 @@ Image 用于图片展示、加载占位、失败兜底和轻量预览。它吸�
 - 需要预览时使用 `preview`；外部需要同步相册、埋点或审核状态时使用 `previewOpen` 和 `update:previewOpen`。
 - `width`、`height` 和 `fit` 应一起使用，避免图片加载前后造成布局跳动。
 
-## Image API {#image-api}
+## 接口说明 Image API {#image-api}
 
 <ComponentApiSection name="YImage" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 可预览图片使用按钮语义进入焦点路径，屏幕阅读器能听到预览操作名称。
 - 预览层使用 `role="dialog"` 和 `aria-modal="true"`，支持点击遮罩或按 Escape 关闭。

@@ -1,6 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
+import YConfigProvider from '../config-provider/YConfigProvider.vue'
 import YModal from './YModal.vue'
 
 enableAutoUnmount(afterEach)
@@ -25,6 +26,7 @@ describe('YModal', () => {
     const dialog = document.body.querySelector('[role="dialog"]')
 
     expect(dialog?.getAttribute('aria-modal')).toBe('true')
+    expect(document.body.querySelector('[data-modal-close]')?.getAttribute('aria-label')).toBe('关闭弹窗')
     expect(document.body.textContent).toContain('Create component')
     expect(document.body.textContent).toContain('Modal content')
 
@@ -100,6 +102,37 @@ describe('YModal', () => {
 
     expect(first.emitted('close')).toBeUndefined()
     expect(second.emitted('close')).toHaveLength(1)
+  })
+
+  it('uses the ConfigProvider z-index as the overlay stack base', async () => {
+    const wrapper = mount(YConfigProvider, {
+      props: {
+        zIndex: 4800
+      },
+      slots: {
+        default: () => h(YModal, {
+          open: true,
+          title: 'Provider modal'
+        })
+      }
+    })
+
+    await nextTick()
+
+    const portal = wrapper.get('.yok-config-provider__portal')
+
+    expect(portal.find('.yok-modal').exists()).toBe(true)
+    expect(Number(portal.get<HTMLElement>('.yok-modal').element.style.zIndex)).toBeGreaterThan(5800)
+  })
+
+  it('未显式设置基线时，浮层样式与堆栈使用主题的 modal 层级', async () => {
+    const wrapper = mount(YConfigProvider, {
+      props: { themeFamily: 'aurora', themeOverrides: { primitive: { zIndex: { modal: 7100 } } } },
+      slots: { default: () => h(YModal, { open: true, title: '主题层级' }) }
+    })
+    await nextTick()
+    expect((wrapper.element as HTMLElement).style.getPropertyValue('--yok-primitive-z-index-modal')).toBe('7100')
+    expect(Number(wrapper.get<HTMLElement>('.yok-modal').element.style.zIndex)).toBe(7101)
   })
 
   it('keeps keyboard focus inside the modal while tabbing', async () => {

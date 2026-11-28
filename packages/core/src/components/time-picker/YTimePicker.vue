@@ -39,7 +39,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
   ariaLabel: '',
   ariaDescribedby: '',
-  placeholder: 'Select time',
+  placeholder: '',
   disabled: false,
   clearable: true,
   minuteStep: 1,
@@ -65,6 +65,7 @@ const panelRef = ref<HTMLDivElement | null>(null)
 const parsedValue = computed(() => parseTimeValue(props.modelValue))
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const resolvedDensity = computed(() => yokConfig.density.value)
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('timePicker.placeholder'))
 const activeHour = ref(parsedValue.value?.hour ?? 9)
 const activeMinute = ref(parsedValue.value?.minute ?? 0)
 
@@ -79,7 +80,8 @@ const activeOption = computed(() => createTimeOption(activeHour.value, activeMin
 const { floatingStyles } = useFloatingLayer(controlRef, panelRef, {
   open,
   placement: computed(() => 'bottom-start'),
-  offset: 8
+  offset: 8,
+  fitAvailableHeight: true
 })
 
 watch(() => props.modelValue, (value) => {
@@ -128,16 +130,16 @@ function openPanel() {
   focusActiveMinute()
 }
 
-function closePanel() {
+function closePanel(restoreFocus = true) {
   open.value = false
-  inputRef.value?.focus()
+  if (restoreFocus) inputRef.value?.focus()
 }
 
 const { layerStyle } = useDismissableLayer({
   open,
   reference: controlRef,
   floating: panelRef,
-  onDismiss: closePanel
+  onDismiss: event => closePanel(event.type === 'keydown')
 })
 
 function togglePanel() {
@@ -259,7 +261,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
         type="text"
         readonly
         :value="modelValue"
-        :placeholder="placeholder"
+        :placeholder="resolvedPlaceholder"
         :disabled="disabled"
         :aria-label="ariaLabel || undefined"
         :aria-describedby="describedBy"
@@ -274,7 +276,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
         class="yok-time-picker__trigger yok-focus-ring"
         type="button"
         :disabled="disabled"
-        :aria-label="open ? 'Close time picker' : 'Open time picker'"
+        :aria-label="open ? yokConfig.t('timePicker.close') : yokConfig.t('timePicker.open')"
         @click="togglePanel"
       >
         <YInternalIcon name="clock" />
@@ -284,7 +286,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
         class="yok-time-picker__clear yok-focus-ring"
         type="button"
         :disabled="disabled"
-        aria-label="Clear time"
+        :aria-label="yokConfig.t('timePicker.clear')"
         @click="clearValue"
       >
         <YInternalIcon name="close" />
@@ -299,12 +301,12 @@ function handlePanelKeydown(event: KeyboardEvent) {
         ref="panelRef"
         class="yok-time-picker__panel"
         role="dialog"
-        aria-label="Choose time"
+        :aria-label="yokConfig.t('timePicker.choose')"
         :style="[floatingStyles, layerStyle]"
         @keydown="handlePanelKeydown"
       >
         <div class="yok-time-picker__columns">
-          <div class="yok-time-picker__column" role="listbox" aria-label="Hours">
+          <div class="yok-time-picker__column" role="listbox" :aria-label="yokConfig.t('timePicker.hours')">
             <button
               v-for="hour in hourOptions"
               :key="hour"
@@ -318,7 +320,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
               {{ String(hour).padStart(2, '0') }}
             </button>
           </div>
-          <div class="yok-time-picker__column" role="listbox" aria-label="Minutes">
+          <div class="yok-time-picker__column" role="listbox" :aria-label="yokConfig.t('timePicker.minutes')">
             <button
               v-for="minute in minuteOptions"
               :key="minute"
@@ -342,7 +344,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
             :disabled="activeOption.disabled"
             @click="commitTime()"
           >
-            Set time
+            {{ yokConfig.t('timePicker.confirm') }}
           </button>
         </div>
       </div>
@@ -352,7 +354,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
 
 <style scoped>
 .yok-time-picker {
-  --yok-time-picker-input-min-height: 38px;
+  --yok-time-picker-input-min-height: var(--yok-semantic-control-min-height, 38px);
   --yok-time-picker-input-font-size: 14px;
   --yok-time-picker-action-size: 30px;
   --yok-time-picker-action-inset: 4px;
@@ -383,7 +385,6 @@ function handlePanelKeydown(event: KeyboardEvent) {
 }
 
 .yok-time-picker--compact.yok-time-picker--md {
-  --yok-time-picker-input-min-height: 34px;
   --yok-time-picker-action-size: 26px;
   --yok-time-picker-input-padding-end: 64px;
 }
@@ -462,6 +463,9 @@ function handlePanelKeydown(event: KeyboardEvent) {
 }
 
 .yok-time-picker__panel {
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  overflow-y: auto;
   z-index: var(--yok-zIndex-floating, 1000);
   display: grid;
   width: min(280px, calc(100vw - 32px));

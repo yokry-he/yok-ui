@@ -1,8 +1,8 @@
-# Design System
+# 设计系统 Design System
 
 Yok UI 的设计系统目标不是做厚重的企业蓝，而是把“清爽可爱”沉淀成稳定、可维护、可扩展的工程语言。
 
-## Token layers
+## 令牌层级 Token layers
 
 <div class="docs-card-grid">
   <section class="docs-card">
@@ -23,7 +23,7 @@ Yok UI 的设计系统目标不是做厚重的企业蓝，而是把“清爽可�
   </section>
 </div>
 
-## Component quality bar
+## 组件质量标准 Component quality bar
 
 <div class="docs-table-wrap">
   <table>

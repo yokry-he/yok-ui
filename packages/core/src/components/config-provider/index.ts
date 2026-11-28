@@ -22,6 +22,18 @@ export {
 } from './fonts'
 export type { YokFontInput, YokFontPreset, YokFontPresetName } from './fonts'
 export {
+  createYokPreferences,
+  useYokPreferences,
+  yokPreferencesInjectionKey
+} from './preferences'
+export type {
+  YokColorMode,
+  YokPreferenceMode,
+  YokPreferences,
+  YokPreferencesOptions,
+  YokPreferencesStorage
+} from './preferences'
+export {
   builtinYokLocales,
   enUS,
   jaJP,

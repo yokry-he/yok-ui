@@ -25,6 +25,7 @@ describe('YDrawer', () => {
     const dialog = document.body.querySelector('[role="dialog"]')
 
     expect(dialog?.getAttribute('aria-modal')).toBe('true')
+    expect(document.body.querySelector('[data-drawer-close]')?.getAttribute('aria-label')).toBe('关闭抽屉')
     expect(document.body.textContent).toContain('Settings')
     expect(document.body.textContent).toContain('Drawer content')
 
@@ -32,6 +33,18 @@ describe('YDrawer', () => {
     await nextTick()
 
     expect(wrapper.emitted('close')).toHaveLength(1)
+  })
+
+  it('accepts a stable dialog id for aria-controls relationships', () => {
+    mount(YDrawer, {
+      props: {
+        id: 'appearance-settings-drawer',
+        open: true,
+        title: '外观设置'
+      }
+    })
+
+    expect(document.body.querySelector('[role="dialog"]')?.id).toBe('appearance-settings-drawer')
   })
 
   it('does not render when closed', () => {

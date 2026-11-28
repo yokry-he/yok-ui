@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YAlert'
@@ -30,7 +31,7 @@ const props = withDefaults(defineProps<Props>(), {
   title: '',
   closable: false,
   role: 'status',
-  closeLabel: 'Close alert',
+  closeLabel: '',
   closeText: '',
   icon: '',
   showIcon: true,
@@ -43,6 +44,8 @@ defineEmits<{
   close: []
 }>()
 
+const yokConfig = useYokConfig()
+
 const toneIconNames = {
   info: 'info',
   success: 'check',
@@ -51,6 +54,7 @@ const toneIconNames = {
 } as const
 
 const resolvedIconName = computed(() => toneIconNames[props.tone])
+const resolvedCloseLabel = computed(() => props.closeLabel || yokConfig.t('alert.close'))
 const liveMode = computed(() => props.role === 'alert' ? 'assertive' : 'polite')
 const alertClasses = computed(() => [
   `yok-alert--${props.tone}`,
@@ -76,20 +80,18 @@ const alertClasses = computed(() => [
         <YInternalIcon v-else :name="resolvedIconName" />
       </slot>
     </span>
-    <div class="yok-alert__content">
-      <strong v-if="title">{{ title }}</strong>
-      <p v-if="$slots.default">
-        <slot />
-      </p>
-    </div>
-    <div v-if="$slots.action" class="yok-alert__action">
-      <slot name="action" />
+    <div class="yok-alert__body">
+      <div class="yok-alert__content">
+        <strong v-if="title" class="yok-alert__title">{{ title }}</strong>
+        <div v-if="$slots.default" class="yok-alert__description"><slot /></div>
+      </div>
+      <div v-if="$slots.action" class="yok-alert__action"><slot name="action" /></div>
     </div>
     <button
       v-if="closable"
       class="yok-alert__close yok-focus-ring"
       type="button"
-      :aria-label="closeLabel"
+      :aria-label="resolvedCloseLabel"
       @click="$emit('close')"
     >
       <template v-if="closeText">{{ closeText }}</template>
@@ -100,9 +102,9 @@ const alertClasses = computed(() => [
 
 <style scoped>
 .yok-alert {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
-  gap: var(--yok-space-3);
+  display: flex;
+  min-width: 0;
+  gap: 8px;
   align-items: flex-start;
   border: 1px solid var(--yok-color-border);
   border-radius: var(--yok-radius-lg);
@@ -115,7 +117,7 @@ const alertClasses = computed(() => [
   display: inline-grid;
   width: 24px;
   height: 24px;
-  margin-top: 1px;
+  flex: none;
   place-items: center;
   border-radius: 999px;
   background: color-mix(in srgb, currentColor 12%, transparent);
@@ -124,23 +126,36 @@ const alertClasses = computed(() => [
   line-height: 1;
 }
 
-.yok-alert__content {
+.yok-alert__body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
 }
 
-.yok-alert__content strong,
-.yok-alert__content p {
+.yok-alert__content {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--yok-color-text);
+}
+
+.yok-alert__title,
+.yok-alert__description {
   margin: 0;
 }
 
-.yok-alert__content strong {
-  display: block;
-  margin-bottom: var(--yok-space-1);
+.yok-alert__title {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
   font-size: 14px;
   line-height: 1.4;
 }
 
-.yok-alert__content p {
+.yok-alert__description {
   color: var(--yok-color-textMuted);
   line-height: 1.6;
 }
@@ -194,7 +209,7 @@ const alertClasses = computed(() => [
 
 .yok-alert--solid {
   border-color: transparent;
-  background: currentColor;
+  background: color-mix(in srgb, currentColor 24%, var(--yok-color-text));
 }
 
 .yok-alert--solid .yok-alert__icon,
@@ -204,12 +219,11 @@ const alertClasses = computed(() => [
   color: var(--yok-color-surface);
 }
 
-.yok-alert--solid .yok-alert__content p {
-  color: color-mix(in srgb, var(--yok-color-surface) 76%, transparent);
+.yok-alert--solid .yok-alert__description {
+  color: var(--yok-color-surface);
 }
 
 .yok-alert--sm {
-  gap: var(--yok-space-2);
   padding: var(--yok-space-3);
 }
 
@@ -219,13 +233,12 @@ const alertClasses = computed(() => [
   font-size: 12px;
 }
 
-.yok-alert--sm .yok-alert__content strong,
-.yok-alert--sm .yok-alert__content p {
+.yok-alert--sm .yok-alert__title,
+.yok-alert--sm .yok-alert__description {
   font-size: 13px;
 }
 
 .yok-alert--lg {
-  gap: var(--yok-space-4);
   padding: var(--yok-space-5);
 }
 
@@ -235,7 +248,7 @@ const alertClasses = computed(() => [
   font-size: 15px;
 }
 
-.yok-alert--lg .yok-alert__content strong {
+.yok-alert--lg .yok-alert__title {
   font-size: 16px;
 }
 
@@ -245,14 +258,7 @@ const alertClasses = computed(() => [
   border-radius: 0;
 }
 
-@media (max-width: 520px) {
-  .yok-alert {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .yok-alert__action {
-    grid-column: 2 / -1;
-    justify-content: flex-start;
-  }
+@media (pointer: coarse) {
+  .yok-alert__close { min-width: 44px; min-height: 44px; }
 }
 </style>

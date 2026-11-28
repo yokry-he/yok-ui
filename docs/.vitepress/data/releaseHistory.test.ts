@@ -9,7 +9,7 @@ describe('releaseHistory', () => {
     const latest = history.entries[0]
 
     expect(latest.version).toBe(workflow.targetVersion)
-    expect(latest.status).toBe('release-candidate')
+    expect(latest.status).toBe('published')
     expect(latest.packageSections).toHaveLength(workflow.releasePackages.length)
     expect(latest.packageSections.reduce((total, section) => total + section.items.length, 0)).toBe(workflow.candidateCount)
     expect(latest.evidenceLinks.map((link) => link.href)).toEqual(expect.arrayContaining([

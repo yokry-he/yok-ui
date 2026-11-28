@@ -155,17 +155,17 @@ const adminPreviewCode = [
 ].join('\n')
 </script>
 
-# @yok-ui/admin
+# 后台组件包 @yok-ui/admin
 
 Admin 包服务后台管理、资源列表、数据概览和配置页。它复用 `@yok-ui/core` 的基础组件，提供更贴近业务页面的组合组件。
 
-## Install
+## 安装 Install
 
 ```bash
 pnpm add @yok-ui/admin @yok-ui/core @yok-ui/themes
 ```
 
-## Import
+## 导入 Import
 
 完整引入：
 
@@ -190,14 +190,14 @@ import '@yok-ui/admin/style.css'
 import { YApprovalCommentBox, YBulkActionBar, YPageHeader, YMetricCard, YReviewWorkflow, YSearchForm, YSearchPanel, YCrudLayout, YFilterTabs, YDataTable, YSavedViews, YStatusTimeline } from '@yok-ui/admin'
 ```
 
-## Components
+## 组件清单 Components
 
 <PackageComponents package-name="@yok-ui/admin" />
 
-## Preview
+## 预览 Preview
 
 <DocDemo
-  title="Admin inventory workflow"
+  title="后台清单流程 Admin inventory workflow"
   description="组合指标卡、搜索表单、筛选标签、数据表、批量操作、保存视图和审核流程，形成完整后台资源列表页。"
   :code="adminPreviewCode"
   :setup="adminPreviewSetup"

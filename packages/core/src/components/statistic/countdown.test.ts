@@ -7,6 +7,17 @@ describe('YCountdown', () => {
     vi.useRealTimers()
   })
 
+  it('默认使用中文倒计时可访问名称', () => {
+    const wrapper = mount(YCountdown, {
+      props: {
+        value: Date.now() + 1000,
+        running: false
+      }
+    })
+
+    expect(wrapper.attributes('aria-label')).toBe('倒计时')
+  })
+
   it('renders a live countdown with timer semantics and emits change and finish', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-07-01T10:00:00.000Z'))

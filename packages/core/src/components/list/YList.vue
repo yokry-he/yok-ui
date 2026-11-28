@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YList'
@@ -42,15 +43,17 @@ const props = withDefaults(defineProps<Props>(), {
   bordered: false,
   split: true,
   loading: false,
-  emptyText: 'No items yet',
+  emptyText: '',
   size: 'md',
   layout: 'horizontal',
   columns: 1,
   ariaLabel: ''
 })
 
+const yokConfig = useYokConfig()
 const normalizedColumns = computed(() => Math.max(1, Math.min(4, props.columns)))
-const accessibleName = computed(() => props.ariaLabel || props.title || 'List')
+const accessibleName = computed(() => props.ariaLabel || props.title || yokConfig.t('list.ariaLabel'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('list.empty'))
 const isGrid = computed(() => normalizedColumns.value > 1)
 
 function getItemKey(item: YListItem, index: number) {
@@ -98,7 +101,7 @@ function getItemTitle(item: YListItem) {
     <div v-if="loading" class="yok-list__loading" role="status" aria-live="polite">
       <span class="yok-list__skeleton yok-list__skeleton--title" />
       <span class="yok-list__skeleton yok-list__skeleton--description" />
-      <span class="yok-list__loading-text">Loading list</span>
+      <span class="yok-list__loading-text">{{ yokConfig.t('list.loading') }}</span>
     </div>
 
     <ul v-else-if="items.length" class="yok-list__items">
@@ -139,7 +142,7 @@ function getItemTitle(item: YListItem) {
     </ul>
 
     <p v-else class="yok-list__empty" role="status">
-      <slot name="empty">{{ emptyText }}</slot>
+      <slot name="empty">{{ resolvedEmptyText }}</slot>
     </p>
 
     <footer v-if="$slots.footer" class="yok-list__footer">

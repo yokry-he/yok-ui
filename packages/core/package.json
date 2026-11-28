@@ -1,6 +1,6 @@
 {
   "name": "@yok-ui/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Fresh, cute and production-minded Vue 3 core components for Yok UI.",
   "type": "module",
   "license": "MIT",
@@ -29,8 +29,8 @@
   ],
   "files": [
     "dist",
-    "src/styles/base.css",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -41,7 +41,12 @@
       "import": "./dist/index.js"
     },
     "./style.css": "./dist/index.css",
-    "./styles/base.css": "./src/styles/base.css"
+    "./styles/base.css": "./dist/styles/base.css",
+    "./*/style.css": "./dist/components/*/style.css",
+    "./*": {
+      "types": "./dist/components/*/index.d.ts",
+      "import": "./dist/components/*/index.js"
+    }
   },
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly --outDir dist --skipLibCheck",

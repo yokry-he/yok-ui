@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YTree from './YTree.vue'
 import {
   canDropTreeNode,
@@ -70,6 +71,23 @@ describe('tree helpers', () => {
 })
 
 describe('YTree', () => {
+  it('默认使用中文树操作可访问文案', () => {
+    const wrapper = mount(YConfigProvider, {
+      slots: {
+        default: () => h(YTree, {
+          nodes,
+          defaultExpandedKeys: ['core'],
+          checkable: true
+        })
+      }
+    })
+
+    expect(wrapper.get('[role="tree"]').attributes('aria-label')).toBe('树形控件')
+    expect(wrapper.get('[aria-label="折叠 Core"]').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="展开 Product"]').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="勾选 Core"]').exists()).toBe(true)
+  })
+
   it('renders a semantic tree and selected node', () => {
     const wrapper = mount(YTree, {
       props: {
@@ -85,8 +103,8 @@ describe('YTree', () => {
 
     expect(tree.attributes('aria-label')).toBe('Component tree')
     expect(treeItems.map((item) => item.text())).toEqual(['Core', 'Button', 'Tree', 'Product'])
-    expect(wrapper.get('[aria-label="Collapse Core"] svg').exists()).toBe(true)
-    expect(wrapper.get('[aria-label="Expand Product"] svg').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="折叠 Core"] svg').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="展开 Product"] svg').exists()).toBe(true)
     expect(wrapper.get('[aria-selected="true"]').text()).toContain('Button')
     expect(wrapper.get('[aria-level="2"]').text()).toContain('Button')
   })
@@ -99,7 +117,7 @@ describe('YTree', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Expand Product"]').trigger('click')
+    await wrapper.get('[aria-label="展开 Product"]').trigger('click')
 
     expect(wrapper.findAll('[role="treeitem"]').map((item) => item.text())).toContain('Command Palette')
     expect(wrapper.emitted('toggle')?.[0]).toEqual([{ node: nodes[1], key: 'product', expanded: true }])
@@ -134,9 +152,9 @@ describe('YTree', () => {
       }
     })
 
-    expect(wrapper.get('[aria-label="Check Core"]').attributes('aria-checked')).toBe('mixed')
+    expect(wrapper.get('[aria-label="勾选 Core"]').attributes('aria-checked')).toBe('mixed')
 
-    await wrapper.get('[aria-label="Check Core"]').trigger('click')
+    await wrapper.get('[aria-label="勾选 Core"]').trigger('click')
 
     expect(wrapper.emitted('update:checkedKeys')?.[0]).toEqual([['button', 'core', 'tree']])
     expect(wrapper.emitted('check')?.[0]).toEqual([{
@@ -158,10 +176,10 @@ describe('YTree', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Check Core"]').trigger('click')
+    await wrapper.get('[aria-label="勾选 Core"]').trigger('click')
 
     expect(wrapper.emitted('update:checkedKeys')?.[0]).toEqual([['core']])
-    expect(wrapper.get('[aria-label="Check Button"]').attributes('aria-checked')).toBe('false')
+    expect(wrapper.get('[aria-label="勾选 Button"]').attributes('aria-checked')).toBe('false')
   })
 
   it('supports controlled expanded keys', async () => {
@@ -172,7 +190,7 @@ describe('YTree', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Expand Core"]').trigger('click')
+    await wrapper.get('[aria-label="展开 Core"]').trigger('click')
 
     expect(wrapper.emitted('update:expandedKeys')?.[0]).toEqual([['core']])
     expect(wrapper.findAll('[role="treeitem"]').map((item) => item.text())).toEqual(['Core', 'Product'])
@@ -372,7 +390,7 @@ describe('YTree', () => {
 
     expect(tree.classes()).toContain('yok-tree__list--virtualized')
     expect(tree.attributes('data-virtualized')).toBe('true')
-    expect(tree.attributes('aria-setsize')).toBe('40')
+    expect(wrapper.get('[role="treeitem"]').attributes('aria-setsize')).toBe('40')
     expect(wrapper.findAll('[role="treeitem"]').map((item) => item.text())).toEqual([
       'Node 1',
       'Node 2',
@@ -411,7 +429,7 @@ describe('YTree', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Expand Remote folder"]').trigger('click')
+    await wrapper.get('[aria-label="展开 Remote folder"]').trigger('click')
 
     expect(load).toHaveBeenCalledWith({ key: 'remote', label: 'Remote folder' })
     expect(wrapper.get('[role="status"]').text()).toBe('Loading Remote folder')
@@ -424,7 +442,7 @@ describe('YTree', () => {
       'Remote folder',
       'Remote child'
     ])
-    expect(wrapper.get('[aria-label="Collapse Remote folder"] svg').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="折叠 Remote folder"] svg').exists()).toBe(true)
     expect(wrapper.emitted('load')?.[0]).toEqual([{
       node: { key: 'remote', label: 'Remote folder' },
       key: 'remote',
@@ -445,7 +463,7 @@ describe('YTree', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Expand Remote folder"]').trigger('click')
+    await wrapper.get('[aria-label="展开 Remote folder"]').trigger('click')
     await flushPromises()
     await nextTick()
 
@@ -456,8 +474,8 @@ describe('YTree', () => {
       error: loadError
     }])
 
-    await wrapper.get('[aria-label="Collapse Remote folder"]').trigger('click')
-    await wrapper.get('[aria-label="Expand Remote folder"]').trigger('click')
+    await wrapper.get('[aria-label="折叠 Remote folder"]').trigger('click')
+    await wrapper.get('[aria-label="展开 Remote folder"]').trigger('click')
     await flushPromises()
     await nextTick()
 
@@ -466,7 +484,7 @@ describe('YTree', () => {
       'Remote folder',
       'Retry child'
     ])
-    expect(wrapper.get('[aria-label="Collapse Remote folder"] svg').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="折叠 Remote folder"] svg').exists()).toBe(true)
   })
 
   it('exposes reloadNode to refresh loaded lazy children', async () => {
@@ -481,7 +499,7 @@ describe('YTree', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Expand Remote folder"]').trigger('click')
+    await wrapper.get('[aria-label="展开 Remote folder"]').trigger('click')
     await flushPromises()
     await nextTick()
 
@@ -489,7 +507,7 @@ describe('YTree', () => {
       'Remote folder',
       'Remote child A'
     ])
-    expect(wrapper.get('[aria-label="Collapse Remote folder"] svg').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="折叠 Remote folder"] svg').exists()).toBe(true)
 
     await expect(wrapper.vm.reloadNode('remote')).resolves.toBe(true)
     await flushPromises()
@@ -501,5 +519,14 @@ describe('YTree', () => {
       'Remote child B'
     ])
     await expect(wrapper.vm.reloadNode('missing')).resolves.toBe(false)
+  })
+
+  it('按同级节点报告位置与总数', () => {
+    const wrapper = mount(YTree, { props: {
+      nodes: [{ key: 'a', label: '资料', children: [{ key: 'b', label: '设计' }] }, { key: 'c', label: '归档' }],
+      defaultExpandedKeys: ['a']
+    } })
+    expect(wrapper.findAll('[role="treeitem"]').map(item => [item.attributes('aria-posinset'), item.attributes('aria-setsize')]))
+      .toEqual([['1', '2'], ['1', '1'], ['2', '2']])
   })
 })

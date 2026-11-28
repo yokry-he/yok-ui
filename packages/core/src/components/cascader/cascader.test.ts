@@ -83,6 +83,24 @@ describe('cascader helpers', () => {
 })
 
 describe('YCascader', () => {
+  it('uses the active locale for its default controls and panel labels', async () => {
+    const wrapper = mount(YCascader, {
+      props: {
+        options,
+        modelValue: []
+      }
+    })
+
+    expect(wrapper.get('input').attributes('placeholder')).toBe('请选择级联选项')
+    expect(wrapper.get('.yok-cascader__trigger').attributes('aria-label')).toBe('打开级联选择器')
+
+    await wrapper.get('input').trigger('click')
+
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('选择级联选项')
+    expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('第 1 级')
+    expect(wrapper.get('.yok-cascader__trigger').attributes('aria-label')).toBe('关闭级联选择器')
+  })
+
   it('renders selected path and opens columns', async () => {
     const wrapper = mount(YCascader, {
       props: {
@@ -96,7 +114,7 @@ describe('YCascader', () => {
 
     await wrapper.get('input').trigger('click')
 
-    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('Choose option')
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('选择级联选项')
     expect(wrapper.get('[role="dialog"]').attributes('style')).toContain('position: fixed')
     expect(wrapper.findAll('[role="listbox"]')).toHaveLength(3)
     expect(wrapper.findAll('[role="option"]').map((item) => item.text())).toContain('Shanghai')
@@ -152,7 +170,7 @@ describe('YCascader', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Clear selection"]').trigger('click')
+    await wrapper.get('[aria-label="清空选择"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[]])
     expect(wrapper.emitted('clear')).toHaveLength(1)
@@ -234,13 +252,13 @@ describe('YCascader', () => {
       attachTo: document.body
     })
 
-    await wrapper.get('[aria-label="Open cascader"]').trigger('click')
+    await wrapper.get('[aria-label="打开级联选择器"]').trigger('click')
     expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
 
-    await wrapper.get('[aria-label="Close cascader"]').trigger('click')
+    await wrapper.get('[aria-label="关闭级联选择器"]').trigger('click')
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
 
-    await wrapper.get('[aria-label="Open cascader"]').trigger('click')
+    await wrapper.get('[aria-label="打开级联选择器"]').trigger('click')
     document.body.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
     await nextTick()
 
@@ -312,7 +330,7 @@ describe('YCascader', () => {
       { value: 'remote', label: 'Remote package' },
       [{ value: 'remote', label: 'Remote package' }]
     )
-    expect(wrapper.get('[role="status"]').text()).toBe('Loading Remote package')
+    expect(wrapper.get('[role="status"]').text()).toBe('正在加载 Remote package')
 
     resolveChildren?.([{ value: 'button', label: 'Button', isLeaf: true }])
     await flushPromises()
@@ -350,7 +368,7 @@ describe('YCascader', () => {
     await flushPromises()
     await nextTick()
 
-    expect(wrapper.get('[role="alert"]').text()).toBe('Failed to load Remote package')
+    expect(wrapper.get('[role="alert"]').text()).toBe('Remote package 加载失败')
     expect(wrapper.emitted('loadError')?.[0]).toEqual([{
       option: { value: 'remote', label: 'Remote package' },
       path: [{ value: 'remote', label: 'Remote package' }],

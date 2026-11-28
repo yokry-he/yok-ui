@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useYokConfig } from '../config-provider'
+
 defineOptions({
   name: 'YBreadcrumb'
 })
@@ -16,22 +19,24 @@ interface Props {
   ariaLabel?: string
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   separator: '/',
-  ariaLabel: 'Breadcrumb'
+  ariaLabel: ''
 })
 
 const emit = defineEmits<{
   select: [item: YBreadcrumbItem]
 }>()
 
-function isCurrent(item: YBreadcrumbItem, index: number, items: YBreadcrumbItem[]) {
-  return item.current || index === items.length - 1
-}
+const yokConfig = useYokConfig()
+const currentIndex = computed(() => {
+  const explicit = props.items.findIndex(item => item.current)
+  return explicit >= 0 ? explicit : props.items.length - 1
+})
 </script>
 
 <template>
-  <nav class="yok-breadcrumb" :aria-label="ariaLabel">
+  <nav class="yok-breadcrumb" :aria-label="ariaLabel || yokConfig.t('breadcrumb.navigation')">
     <ol class="yok-breadcrumb__list">
       <li
         v-for="(item, index) in items"
@@ -39,7 +44,7 @@ function isCurrent(item: YBreadcrumbItem, index: number, items: YBreadcrumbItem[
         class="yok-breadcrumb__item"
       >
         <a
-          v-if="item.href && !item.disabled && !isCurrent(item, index, items)"
+          v-if="item.href && !item.disabled && index !== currentIndex"
           class="yok-breadcrumb__link yok-focus-ring"
           :href="item.href"
           @click="emit('select', item)"
@@ -50,10 +55,10 @@ function isCurrent(item: YBreadcrumbItem, index: number, items: YBreadcrumbItem[
           v-else
           class="yok-breadcrumb__text"
           :class="{
-            'yok-breadcrumb__text--current': isCurrent(item, index, items),
+            'yok-breadcrumb__text--current': index === currentIndex,
             'yok-breadcrumb__text--disabled': item.disabled
           }"
-          :aria-current="isCurrent(item, index, items) ? 'page' : undefined"
+          :aria-current="index === currentIndex ? 'page' : undefined"
           :aria-disabled="item.disabled ? 'true' : undefined"
         >
           {{ item.label }}
@@ -99,6 +104,8 @@ function isCurrent(item: YBreadcrumbItem, index: number, items: YBreadcrumbItem[
 .yok-breadcrumb__text {
   display: inline-flex;
   min-height: 28px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   border-radius: var(--yok-radius-sm);
   color: inherit;
@@ -115,8 +122,8 @@ function isCurrent(item: YBreadcrumbItem, index: number, items: YBreadcrumbItem[
 }
 
 .yok-breadcrumb__link:hover {
-  background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
 }
 
 .yok-breadcrumb__text--current {

@@ -17,18 +17,18 @@ const basicCode = [
 ].join('\n')
 </script>
 
-# Profile Card
+# 个人资料卡 Profile Card
 
 Profile Card 用于个人品牌、团队成员或作者介绍，适合个人主页和作品集页面。
 
-::: tip TIP
+::: tip 提示 TIP
 `YProfileCard` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Author profile {#profile-card-author-profile}
+## 作者 Author profile {#profile-card-author-profile}
 
 <DocDemo
-  title="Author profile"
+  title="作者 Author profile"
   description="个人资料卡用明确姓名、角色、简介和短标签建立身份，不依赖头像单独传达信息。"
   :code="basicCode"
   :setup="profileCardSetup"
@@ -42,11 +42,11 @@ Profile Card 用于个人品牌、团队成员或作者介绍，适合个人主�
   />
 </DocDemo>
 
-## Profile Card API {#profile-card-api}
+## 接口说明 Profile Card API {#profile-card-api}
 
 <ComponentApiSection name="YProfileCard" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - `name` 和 `role` 使用文本输出，卡片不依赖头像传达身份。
 - `avatarText` 只作为视觉缩写，完整姓名仍应由 `name` 提供。

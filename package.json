@@ -14,10 +14,14 @@
     "docs:a11y": "vitest run docs/.vitepress/data/interactionContracts.test.ts docs/.vitepress/data/accessibilityEvidence.test.ts docs/.vitepress/data/docsA11yAuditTargets.test.ts docs/.vitepress/data/docsA11yRuntimeAudit.test.ts",
     "docs:a11y:runtime": "node scripts/docs-a11y-runtime.mjs",
     "docs:dev": "pnpm --filter @yok-ui/docs dev",
-    "docs:build": "pnpm --filter @yok-ui/docs build"
+    "docs:build": "pnpm --filter @yok-ui/docs build",
+    "theme:baseline": "node scripts/theme-token-contract.mjs --write-baseline",
+    "theme:contract": "node scripts/theme-token-contract.mjs",
+    "theme:verify": "vitest run packages/themes/src/v2 scripts/theme-token-contract.test.ts && pnpm theme:contract && pnpm --filter @yok-ui/themes typecheck"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/compiler-sfc": "^3.5.38",
     "@vue/test-utils": "^2.4.6",
     "happy-dom": "^17.4.7",
     "typescript": "^5.8.3",
@@ -25,6 +29,7 @@
     "vitepress": "^1.6.3",
     "vitest": "^3.2.4",
     "vue": "^3.5.16",
+    "vue-i18n": "^11.4.7",
     "vue-tsc": "^2.2.10"
   }
 }

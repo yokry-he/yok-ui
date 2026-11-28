@@ -9,6 +9,26 @@ const largeOptions = Array.from({ length: 1000 }, (_, index) => ({
 }))
 
 describe('YVirtualizedSelect', () => {
+  it('inherits Chinese built-in text from the base Select by default', async () => {
+    const wrapper = mount(YVirtualizedSelect, {
+      props: {
+        modelValue: '',
+        options: [],
+        filterable: true
+      },
+      attachTo: document.body
+    })
+
+    expect(wrapper.get('[role="combobox"]').text()).toContain('请选择')
+
+    await wrapper.get('[role="combobox"]').trigger('click')
+
+    expect(wrapper.get('[role="searchbox"]').attributes('placeholder')).toBe('搜索选项')
+    expect(wrapper.get('[role="status"]').text()).toBe('无匹配选项')
+
+    wrapper.unmount()
+  })
+
   it('renders a virtualized listbox by default for large option sets', async () => {
     const wrapper = mount(YVirtualizedSelect, {
       props: {

@@ -53,7 +53,7 @@ describe('ComponentPageToc', () => {
     await collectHeadings()
 
     expect(wrapper.find('.component-page-toc').exists()).toBe(true)
-    expect(wrapper.text()).toContain('CONTENTS')
+    expect(wrapper.text()).toContain('本页目录')
     expect(wrapper.find('a[href="#when-to-use"]').text()).toBe('When to use')
     expect(wrapper.find('a[href="#api"]').text()).toBe('API')
     expect(wrapper.find('a[href="#api-props"]').text()).toBe('Props')
@@ -78,7 +78,7 @@ describe('ComponentPageToc', () => {
 
     await collectHeadings()
 
-    expect(wrapper.text()).toContain('CONTENTS')
+    expect(wrapper.text()).toContain('本页目录')
     expect(wrapper.find('a[href="#basic-usage"]').text()).toBe('基础用法')
     expect(wrapper.find('a[href="#options-attributes"]').text()).toBe('Options 属性')
     expect(wrapper.find('a[href="#api-select-attributes"]').text()).toBe('Select Attributes')
@@ -91,7 +91,7 @@ describe('ComponentPageToc', () => {
     const wrapper = mount(ComponentPageToc)
 
     expect(wrapper.find('.component-page-toc').exists()).toBe(true)
-    expect(wrapper.text()).toContain('CONTENTS')
+    expect(wrapper.text()).toContain('本页目录')
     expect(wrapper.find('.component-page-toc__section-list').exists()).toBe(false)
     expect(wrapper.text()).not.toContain('Live example')
     expect(wrapper.text()).not.toContain('API data center')
@@ -115,6 +115,35 @@ describe('ComponentPageToc', () => {
     expect(nextWrapper.find('a[href="#table-api"]').exists()).toBe(false)
     expect(nextWrapper.find('a[href="#tag-api"]').exists()).toBe(true)
     expect(nextWrapper.find('a[href="#badge-props"]').classes()).toContain('component-page-toc__section-link--nested')
+  })
+
+  it('marks the section nearest the sticky header while scrolling', async () => {
+    renderPageHeadings([
+      '<h2 id="basic-usage">基础用法</h2>',
+      '<h2 id="api">API</h2>'
+    ])
+    const basicHeading = document.getElementById('basic-usage')!
+    const apiHeading = document.getElementById('api')!
+    let basicTop = -240
+    let apiTop = 96
+
+    basicHeading.getBoundingClientRect = () => ({ top: basicTop } as DOMRect)
+    apiHeading.getBoundingClientRect = () => ({ top: apiTop } as DOMRect)
+
+    const wrapper = mount(ComponentPageToc)
+    await collectHeadings()
+    window.dispatchEvent(new Event('scroll'))
+    await collectHeadings()
+
+    expect(wrapper.find('a[href="#api"]').attributes('aria-current')).toBe('location')
+    expect(wrapper.find('a[href="#api"]').classes()).toContain('is-active')
+
+    basicTop = 120
+    apiTop = 480
+    window.dispatchEvent(new Event('scroll'))
+    await collectHeadings()
+
+    expect(wrapper.find('a[href="#basic-usage"]').attributes('aria-current')).toBe('location')
   })
 
   it('does not render outside component pages', () => {

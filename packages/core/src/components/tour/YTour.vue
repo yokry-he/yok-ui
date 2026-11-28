@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, toRef, watch } from 'vue'
 import { useOverlayA11y } from '../../composables/useOverlayA11y'
+import { useYokTeleportTarget } from '../../composables/useTeleportTarget'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YTour'
@@ -33,10 +35,10 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   current: 0,
   closeOnEscape: true,
-  nextText: 'Next',
-  prevText: 'Previous',
-  finishText: 'Finish',
-  skipText: 'Skip'
+  nextText: '',
+  prevText: '',
+  finishText: '',
+  skipText: ''
 })
 
 const emit = defineEmits<{
@@ -47,7 +49,9 @@ const emit = defineEmits<{
   change: [index: number, step: YTourStep]
 }>()
 
+const yokConfig = useYokConfig()
 const dialogRef = ref<HTMLElement | null>(null)
+const teleportTarget = useYokTeleportTarget()
 const activeTarget = ref<HTMLElement | null>(null)
 const spotlightStyle = ref<Record<string, string>>({})
 let syncFrame = 0
@@ -60,9 +64,13 @@ const activeIndex = computed(() => {
   return Math.min(Math.max(props.current, 0), props.steps.length - 1)
 })
 
+const resolvedNextText = computed(() => props.nextText || yokConfig.t('tour.next'))
+const resolvedPrevText = computed(() => props.prevText || yokConfig.t('tour.previous'))
+const resolvedFinishText = computed(() => props.finishText || yokConfig.t('tour.finish'))
+const resolvedSkipText = computed(() => props.skipText || yokConfig.t('tour.skip'))
 const activeStep = computed<YTourStep>(() => props.steps[activeIndex.value] ?? {
-  title: 'No tour steps',
-  description: 'Add at least one tour step to guide users through this workflow.',
+  title: yokConfig.t('tour.emptyTitle'),
+  description: yokConfig.t('tour.emptyDescription'),
   placement: 'center'
 })
 
@@ -214,7 +222,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport :to="teleportTarget ?? 'body'" :disabled="!teleportTarget">
     <Transition name="yok-tour-layer">
       <div v-if="open" class="yok-tour" :style="layerStyle">
         <div class="yok-tour__overlay" aria-hidden="true" />
@@ -230,7 +238,7 @@ onBeforeUnmount(() => {
         >
           <header class="yok-tour__header">
             <span class="yok-tour__progress">{{ progressText }}</span>
-            <button class="yok-tour__close yok-focus-ring" type="button" :aria-label="skipText" @click="requestClose">
+            <button class="yok-tour__close yok-focus-ring" type="button" :aria-label="resolvedSkipText" @click="requestClose">
               <YInternalIcon name="close" />
             </button>
           </header>
@@ -246,7 +254,7 @@ onBeforeUnmount(() => {
               :disabled="isFirst || !steps.length"
               @click="goPrevious"
             >
-              {{ activeStep.prevText ?? prevText }}
+              {{ activeStep.prevText ?? resolvedPrevText }}
             </button>
             <button
               v-if="steps.length"
@@ -256,7 +264,7 @@ onBeforeUnmount(() => {
               :data-tour-finish="isLast ? '' : undefined"
               @click="goNext"
             >
-              {{ isLast ? finishText : activeStep.nextText ?? nextText }}
+              {{ isLast ? resolvedFinishText : activeStep.nextText ?? resolvedNextText }}
             </button>
             <button
               v-else
@@ -264,7 +272,7 @@ onBeforeUnmount(() => {
               type="button"
               @click="requestClose"
             >
-              {{ skipText }}
+              {{ resolvedSkipText }}
             </button>
           </footer>
         </section>

@@ -20,6 +20,7 @@ export default defineConfig({
       '@yok-ui/product': packageSource('product'),
       '@yok-ui/hooks': packageSource('hooks'),
       '@yok-ui/icons': packageSource('icons'),
+      '@yok-ui/i18n': packageSource('i18n'),
       '@yok-ui/admin': packageSource('admin'),
       '@yok-ui/brand': packageSource('brand')
     }

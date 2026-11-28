@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { useYokConfig, type YokConfigSize } from '../config-provider'
 
 defineOptions({
@@ -48,6 +48,9 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const yokConfig = useYokConfig()
+const generatedId = useId()
+const controlId = computed(() => props.id || generatedId)
+const inputRef = ref<HTMLInputElement>()
 const passwordVisible = ref(false)
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const hasInvalidState = computed(() => Boolean(props.error || props.invalid))
@@ -55,10 +58,15 @@ const currentLength = computed(() => props.modelValue.length)
 const showClearButton = computed(() => props.clearable && !props.disabled && props.modelValue.length > 0)
 const showPasswordButton = computed(() => props.type === 'password' && props.showPassword && !props.disabled)
 const resolvedInputType = computed(() => showPasswordButton.value && passwordVisible.value ? 'text' : props.type)
-const describedby = computed(() => props.ariaDescribedby || undefined)
+const describedby = computed(() => [props.ariaDescribedby, props.error ? controlId.value + '-error' : ''].filter(Boolean).join(' ') || undefined)
 const hasAffix = computed(() => Boolean(props.prefixText || props.suffixText || props.showCount || showClearButton.value || showPasswordButton.value))
 const inputAriaLabel = computed(() => props.ariaLabel || (!props.id ? props.label : '') || undefined)
-const passwordToggleLabel = computed(() => passwordVisible.value ? 'Hide password' : 'Show password')
+const passwordToggleLabel = computed(() => yokConfig.t(
+  passwordVisible.value ? 'input.hidePassword' : 'input.showPassword'
+))
+const passwordToggleText = computed(() => yokConfig.t(
+  passwordVisible.value ? 'input.hidePasswordText' : 'input.showPasswordText'
+))
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]
@@ -68,9 +76,11 @@ const emit = defineEmits<{
   blur: [event: FocusEvent]
 }>()
 
-function updateValue(event: Event) {
-  emit('update:modelValue', (event.target as HTMLInputElement).value)
-}
+// 使用原生 v-model 的组合输入处理，候选词确认后再通知筛选和校验逻辑。
+const value = computed({
+  get: () => props.modelValue,
+  set: (next: string) => emit('update:modelValue', next)
+})
 
 function commitValue(event: Event) {
   emit('change', (event.target as HTMLInputElement).value)
@@ -80,6 +90,7 @@ function clearValue() {
   emit('update:modelValue', '')
   emit('change', '')
   emit('clear')
+  inputRef.value?.focus()
 }
 
 function togglePasswordVisibility() {
@@ -89,14 +100,15 @@ function togglePasswordVisibility() {
 
 <template>
   <div class="yok-input" :class="`yok-input--${resolvedSize}`">
-    <label v-if="label" class="yok-input__label" :for="id || undefined">{{ label }}</label>
+    <label v-if="label" class="yok-input__label" :for="controlId">{{ label }}</label>
     <span class="yok-input__field" :class="{ 'yok-input__field--invalid': hasInvalidState, 'yok-input__field--affix': hasAffix }">
       <span v-if="prefixText" class="yok-input__prefix" aria-hidden="true">{{ prefixText }}</span>
       <input
-        :id="id || undefined"
+        ref="inputRef"
+        :id="controlId"
         class="yok-input__control yok-focus-ring"
         :type="resolvedInputType"
-        :value="modelValue"
+        v-model="value"
         :placeholder="placeholder"
         :maxlength="maxlength"
         :autocomplete="autocomplete || undefined"
@@ -104,7 +116,6 @@ function togglePasswordVisibility() {
         :aria-label="inputAriaLabel"
         :aria-invalid="hasInvalidState ? 'true' : 'false'"
         :aria-describedby="describedby"
-        @input="updateValue"
         @change="commitValue"
         @focus="$emit('focus', $event)"
         @blur="$emit('blur', $event)"
@@ -120,20 +131,20 @@ function togglePasswordVisibility() {
         :aria-pressed="passwordVisible ? 'true' : 'false'"
         @click="togglePasswordVisibility"
       >
-        {{ passwordVisible ? 'Hide' : 'Show' }}
+        {{ passwordToggleText }}
       </button>
       <button
         v-if="showClearButton"
         class="yok-input__clear yok-focus-ring"
         type="button"
-        aria-label="Clear input"
+        :aria-label="yokConfig.t('input.clear')"
         @click="clearValue"
       >
         x
       </button>
       <span v-if="suffixText" class="yok-input__suffix" aria-hidden="true">{{ suffixText }}</span>
     </span>
-    <span v-if="error" class="yok-input__error" role="alert">{{ error }}</span>
+    <span v-if="error" :id="controlId + '-error'" class="yok-input__error" role="alert">{{ error }}</span>
   </div>
 </template>
 
@@ -150,19 +161,20 @@ function togglePasswordVisibility() {
 }
 
 .yok-input__field {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  display: flex;
   align-items: center;
   width: 100%;
   border: 1px solid var(--yok-color-border);
-  border-radius: var(--yok-radius-md);
-  background: var(--yok-color-surface);
+  border-radius: var(--yok-semantic-control-radius, var(--yok-radius-md));
+  background-color: var(--yok-color-surface);
   color: var(--yok-color-text);
   overflow: hidden;
+  background-image: var(--yok-semantic-surface-image, none);
 }
 
 .yok-input__field:focus-within {
-  outline: 2px solid color-mix(in srgb, var(--yok-color-primary) 35%, transparent);
+  box-shadow: var(--yok-semantic-focus-halo, none);
+  outline: var(--yok-semantic-focus-ring-width, 2px) solid var(--yok-semantic-focus-ring-color, var(--yok-color-primary));
   outline-offset: 2px;
 }
 
@@ -171,6 +183,7 @@ function togglePasswordVisibility() {
 }
 
 .yok-input__control {
+  flex: 1 1 0%;
   min-width: 0;
   width: 100%;
   border: 0;
@@ -204,6 +217,7 @@ function togglePasswordVisibility() {
 
 .yok-input__clear,
 .yok-input__password-toggle {
+  flex: none;
   width: 24px;
   height: 24px;
   border: 0;
@@ -231,7 +245,7 @@ function togglePasswordVisibility() {
 .yok-input__clear:hover,
 .yok-input__password-toggle:hover {
   background: color-mix(in srgb, var(--yok-color-primary) 10%, transparent);
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-text-link, var(--yok-color-primary));
 }
 
 .yok-input--sm .yok-input__field {
@@ -239,14 +253,16 @@ function togglePasswordVisibility() {
 }
 
 .yok-input--sm .yok-input__control {
+  flex: 1 1 0%;
   font-size: 13px;
 }
 
 .yok-input--md .yok-input__field {
-  min-height: 38px;
+  min-height: var(--yok-semantic-control-min-height, 38px);
 }
 
 .yok-input--md .yok-input__control {
+  flex: 1 1 0%;
   font-size: 14px;
 }
 
@@ -255,6 +271,7 @@ function togglePasswordVisibility() {
 }
 
 .yok-input--lg .yok-input__control {
+  flex: 1 1 0%;
   font-size: 15px;
 }
 

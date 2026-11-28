@@ -137,3 +137,16 @@ describe('YTabs', () => {
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
 })
+
+it('动态禁用选中项时保留可用的键盘入口，Delete 请求关闭当前页签', async () => {
+  const tabs = [{ label: '概览', value: 'a' }, { label: '草稿', value: 'b', closable: true }]
+  const wrapper = mount(YTabs, { props: { tabs, modelValue: 'a' } })
+  await wrapper.setProps({ tabs: [{ ...tabs[0], disabled: true }, tabs[1]] })
+  const active = wrapper.get('[data-tab-value="b"]')
+  expect(active.attributes('tabindex')).toBe('0')
+  expect(active.attributes('aria-selected')).toBe('true')
+  await active.trigger('keydown', { key: 'Delete' })
+  expect(wrapper.emitted('close')).toEqual([['b']])
+  expect(active.find('button').exists()).toBe(false)
+  wrapper.unmount()
+})

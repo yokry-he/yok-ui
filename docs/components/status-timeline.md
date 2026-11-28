@@ -89,18 +89,18 @@ const compactCode = [
 ].join('\n')
 </script>
 
-# Status Timeline
+# 状态时间线 Status Timeline
 
 Status Timeline 用于后台流程记录、审核节点、发布状态和订单处理。它参考主流组件库的 Timeline / Steps / Activity Log 模式，但更偏“业务状态流”，适合放在 `YCrudLayout` 的侧栏、详情页或审核抽屉里。
 
-::: tip TIP
+::: tip 提示 TIP
 `YStatusTimeline` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Release workflow {#status-timeline-release-workflow}
+## 发布流程 Release workflow {#status-timeline-release-workflow}
 
 <DocDemo
-  title="Release workflow"
+  title="发布流程 Release workflow"
   description="业务状态流适合审核节点、发布状态和订单处理，当前节点通过 aria-current 暴露。"
   :code="workflowCode"
   :setup="statusTimelineSetup"
@@ -117,10 +117,10 @@ Status Timeline 用于后台流程记录、审核节点、发布状态和订单�
   </YStatusTimeline>
 </DocDemo>
 
-## Compact reverse {#status-timeline-compact-reverse}
+## 紧凑模式 Compact reverse {#status-timeline-compact-reverse}
 
 <DocDemo
-  title="Compact reverse"
+  title="紧凑模式 Compact reverse"
   description="倒序适合审计日志和最新状态优先的侧栏，小尺寸适合详情页抽屉。"
   :code="compactCode"
   :setup="statusTimelineSetup"
@@ -135,11 +135,11 @@ Status Timeline 用于后台流程记录、审核节点、发布状态和订单�
   />
 </DocDemo>
 
-## Status Timeline API {#status-timeline-api}
+## 接口说明 Status Timeline API {#status-timeline-api}
 
 <ComponentApiSection name="YStatusTimeline" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 外层使用具名 `section`，内部使用 `ol` / `li` 保留有序流程语义。
 - 当前节点通过 `aria-current="step"` 暴露给辅助技术。

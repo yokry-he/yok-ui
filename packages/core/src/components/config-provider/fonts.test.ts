@@ -8,6 +8,18 @@ describe('Yok UI font runtime', () => {
     expect(builtinYokFonts.mono.family).toContain('ui-monospace')
   })
 
+  it('uses Chinese-first metadata while preserving the English preset name', () => {
+    expect(builtinYokFonts.system).toMatchObject({
+      label: '系统字体',
+      labelEn: 'System'
+    })
+    expect(builtinYokFonts.rounded).toMatchObject({
+      label: '圆润字体',
+      labelEn: 'Rounded'
+    })
+    expect(Object.values(builtinYokFonts).every((font) => /[\u4e00-\u9fff]/.test(font.description))).toBe(true)
+  })
+
   it('resolves preset names and preserves custom CSS stacks', () => {
     expect(resolveYokFontFamily('system')).toBe(builtinYokFonts.system.family)
     expect(resolveYokFontFamily('"Noto Sans SC", sans-serif')).toBe('"Noto Sans SC", sans-serif')

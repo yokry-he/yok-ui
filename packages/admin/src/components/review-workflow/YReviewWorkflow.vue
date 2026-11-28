@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { YButton, YTag } from '@yok-ui/core'
 import YStatusTimeline from '../status-timeline/YStatusTimeline.vue'
 import type { YStatusTimelineTone } from '../status-timeline/YStatusTimeline.vue'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YReviewWorkflow'
@@ -46,17 +47,17 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   activeValue: '',
-  title: 'Review workflow',
+  title: undefined,
   description: '',
   status: '',
   reviewer: '',
   dueText: '',
-  approveText: 'Approve',
-  rejectText: 'Reject',
-  requestChangesText: 'Request changes',
+  approveText: undefined,
+  rejectText: undefined,
+  requestChangesText: undefined,
   disabled: false,
   loading: false,
-  ariaLabel: 'Review workflow'
+  ariaLabel: undefined
 })
 
 const emit = defineEmits<{
@@ -67,7 +68,13 @@ const emit = defineEmits<{
 }>()
 
 const activeStep = computed(() => props.items.find((item) => item.value === props.activeValue))
-const statusText = computed(() => props.status || activeStep.value?.status || activeStep.value?.title || 'Pending')
+const { adminText } = useAdminLocale()
+const resolvedTitle = computed(() => adminText(props.title, '审核流程'))
+const resolvedApproveText = computed(() => adminText(props.approveText, '批准'))
+const resolvedRejectText = computed(() => adminText(props.rejectText, '拒绝'))
+const resolvedRequestChangesText = computed(() => adminText(props.requestChangesText, '要求修改'))
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '审核流程'))
+const statusText = computed(() => props.status || activeStep.value?.status || activeStep.value?.title || '待处理')
 const statusTone = computed<YReviewWorkflowTone>(() => activeStep.value?.tone || 'info')
 
 function createPayload(action: YReviewWorkflowAction): YReviewWorkflowPayload {
@@ -97,11 +104,11 @@ function handleAction(action: YReviewWorkflowAction) {
 </script>
 
 <template>
-  <section class="yok-review-workflow" :aria-label="ariaLabel" :aria-busy="loading ? 'true' : 'false'">
+  <section class="yok-review-workflow" :aria-label="resolvedAriaLabel" :aria-busy="loading ? 'true' : 'false'">
     <header class="yok-review-workflow__header">
       <div class="yok-review-workflow__copy">
         <div class="yok-review-workflow__title-row">
-          <h3>{{ title }}</h3>
+          <h3>{{ resolvedTitle }}</h3>
           <YTag :tone="statusTone">{{ statusText }}</YTag>
         </div>
         <p v-if="description">{{ description }}</p>
@@ -118,7 +125,7 @@ function handleAction(action: YReviewWorkflowAction) {
       size="sm"
       :items="items"
       :active-value="activeValue"
-      aria-label="Review workflow steps"
+      aria-label="审核流程步骤"
     >
       <template v-if="$slots.stepActions" #actions="slotProps">
         <slot name="stepActions" v-bind="slotProps" />
@@ -137,7 +144,7 @@ function handleAction(action: YReviewWorkflowAction) {
           :disabled="disabled"
           @click="handleAction('approve')"
         >
-          {{ approveText }}
+          {{ resolvedApproveText }}
         </YButton>
         <YButton
           type="button"
@@ -145,7 +152,7 @@ function handleAction(action: YReviewWorkflowAction) {
           :disabled="disabled || loading"
           @click="handleAction('requestChanges')"
         >
-          {{ requestChangesText }}
+          {{ resolvedRequestChangesText }}
         </YButton>
         <button
           type="button"
@@ -153,7 +160,7 @@ function handleAction(action: YReviewWorkflowAction) {
           :disabled="disabled || loading"
           @click="handleAction('reject')"
         >
-          {{ rejectText }}
+          {{ resolvedRejectText }}
         </button>
       </slot>
     </footer>

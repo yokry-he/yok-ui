@@ -67,19 +67,19 @@ const radioFormCode = [
 ].join('\n')
 </script>
 
-# Radio Group
+# 单选框组 Radio Group
 
 Radio Group 用于从互斥选项中选择一个值。适合包类型、模式、密度、主题范围等设置。
 
-::: tip TIP
+::: tip 提示 TIP
 `YRadioGroup` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic radio group {#radio-group-basic-radio-group}
+## 基础用法 Basic radio group {#radio-group-basic-radio-group}
 
 <DocDemo
   id="radio-group-basic"
-  title="Basic radio group"
+  title="基础用法 Basic radio group"
   description="用于从互斥选项中选择一个值，适合包类型、模式和密度设置。"
   :code="radioGroupCode"
   :setup="radioGroupSetup"
@@ -87,11 +87,11 @@ Radio Group 用于从互斥选项中选择一个值。适合包类型、模式�
   <YRadioGroup v-model="value" label="Package focus" :options="options" />
 </DocDemo>
 
-## Form Validation {#radio-group-form-validation}
+## 表单校验 Form validation {#radio-group-form-validation}
 
 <DocDemo
   id="radio-group-form-validation"
-  title="Form validation"
+  title="表单校验 Form validation"
   description="与 FormItem 配合时，把 invalid 和 messageId 传给 RadioGroup，并在 change 后触发表单校验。"
   :code="radioFormCode"
   :setup="radioFormSetup"
@@ -113,13 +113,14 @@ Radio Group 用于从互斥选项中选择一个值。适合包类型、模式�
   </YForm>
 </DocDemo>
 
-## Radio Group API {#radio-group-api}
+## 接口说明 Radio Group API {#radio-group-api}
 
 <ComponentApiSection name="YRadioGroup" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 组件使用 radiogroup 语义，`label` 作为分组名称。
+- 圆环与选项标题垂直居中，说明文字另起一行。选中后，主题色圆环与实心圆点标记当前项。
 - 每个选项都保留单选按钮语义，键盘用户可用方向键在选项间移动。
 - 与 `YFormItem` 配合时，应把 `invalid` 和 `messageId` 传给 `YRadioGroup`，并在 change 后调用 `validate('change')`。
 - 禁用选项需要在视觉和语义上同时表达，不应只降低透明度。

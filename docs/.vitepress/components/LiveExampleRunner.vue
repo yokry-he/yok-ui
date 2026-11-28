@@ -11379,6 +11379,11 @@ const themeOptions = computed(() => builtinThemes)
 const selectedThemeMeta = computed(() =>
   themeOptions.value.find((theme) => theme.name === selectedTheme.value) ?? themeOptions.value[0]
 )
+const selectedThemeLabel = computed(() => {
+  const theme = selectedThemeMeta.value
+
+  return theme ? `${theme.label} ${theme.labelEn}` : selectedTheme.value
+})
 const selectedThemeTokens = computed(() => liveExampleThemeTokens[selectedTheme.value])
 const scenarioKindLabels: Record<LiveExampleScenarioKind, string> = {
   basic: '基础态',
@@ -18608,7 +18613,7 @@ const scenarioCoverageManifest = computed(() => [
   `- Package: ${activeComponentMeta.value?.packageName ?? 'Custom source'}`,
   `- Coverage: ${scenarioCoverageSummary.value.coveredCount}/${scenarioCoverageSummary.value.totalCount} kinds (${scenarioCoverageSummary.value.score}%)`,
   `- Scenarios: ${scenarioCoverageSummary.value.scenarioCount}`,
-  `- Theme: ${selectedThemeMeta.value?.label ?? selectedTheme.value}`,
+  `- Theme: ${selectedThemeLabel.value}`,
   `- Viewport: ${previewViewportLabel.value}`,
   '',
   '## Scenario coverage',
@@ -18950,7 +18955,7 @@ const syncSnapshotSummaryItems = computed(() => [
   {
     label: 'Preview',
     value: previewViewportLabel.value,
-    detail: `${selectedThemeMeta.value?.label ?? selectedTheme.value} theme`
+    detail: `${selectedThemeLabel.value} 主题`
   },
   {
     label: 'Export',
@@ -19116,7 +19121,7 @@ const scenarioTestPlanReport = computed(() => [
   `- Preset: ${activeComponentMeta.value?.title ?? presetLabels[selectedPreset.value] ?? selectedPreset.value}`,
   `- Docs: ${activeComponentMeta.value?.docs ?? 'n/a'}`,
   `- Scenario: ${activeScenario.value?.label ?? (hasScenarioSwitcher.value ? 'No scenario selected' : 'Props only')}`,
-  `- Theme: ${selectedThemeMeta.value?.label ?? selectedTheme.value}`,
+  `- Theme: ${selectedThemeLabel.value}`,
   `- Viewport: ${previewViewportLabel.value}`,
   '',
   '## Checklist',
@@ -19399,7 +19404,7 @@ function createLiveExampleSyncSnapshot() {
       : null,
     theme: {
       name: selectedTheme.value,
-      label: selectedThemeMeta.value?.label ?? selectedTheme.value
+      label: selectedThemeLabel.value
     },
     viewport: {
       value: previewViewport.value,
@@ -19453,7 +19458,7 @@ const reproductionBundle = computed(() => {
     `- Package: ${activeComponentMeta.value?.packageName ?? 'Custom source'}`,
     `- Docs: ${activeComponentMeta.value?.docs ?? 'n/a'}`,
     `- Scenario: ${scenarioLabel}`,
-    `- Theme: ${selectedThemeMeta.value?.label ?? selectedTheme.value}`,
+    `- Theme: ${selectedThemeLabel.value}`,
     `- Viewport: ${previewViewportLabel.value}`,
     `- Source link: ${liveExampleSourceUrl.value}`,
     '',
@@ -19554,7 +19559,7 @@ const interactionReplayEvidenceItems = computed<InteractionReplayEvidenceItem[]>
     key: 'context',
     label: 'Context',
     value: activeScenario.value?.label ?? (hasScenarioSwitcher.value ? 'Not selected' : 'Source first'),
-    detail: `${selectedThemeMeta.value?.label ?? selectedTheme.value} · ${previewViewportLabel.value}`,
+    detail: `${selectedThemeLabel.value} · ${previewViewportLabel.value}`,
     passed: !hasScenarioSwitcher.value || Boolean(activeScenario.value)
   },
   {
@@ -19596,7 +19601,7 @@ const interactionReplayManifest = computed(() => ({
     : null,
   theme: {
     name: selectedTheme.value,
-    label: selectedThemeMeta.value?.label ?? selectedTheme.value
+    label: selectedThemeLabel.value
   },
   viewport: {
     value: previewViewport.value,
@@ -19678,7 +19683,7 @@ const runReport = computed(() => {
     `- Docs: ${activeComponentMeta.value?.docs ?? 'n/a'}`,
     `- Status: ${liveStats.value.status}`,
     `- Scenario: ${scenarioLabel}`,
-    `- Theme: ${selectedThemeMeta.value?.label ?? selectedTheme.value}`,
+    `- Theme: ${selectedThemeLabel.value}`,
     `- Viewport: ${previewViewportLabel.value}`,
     `- Events captured: ${eventLogs.value.length}`,
     `- Validation: ${validationLabel}`,
@@ -19714,7 +19719,7 @@ const interactionReproReport = computed(() => {
     `- Package: ${activeComponentMeta.value?.packageName ?? 'Custom source'}`,
     `- Docs: ${activeComponentMeta.value?.docs ?? 'n/a'}`,
     `- Scenario: ${scenarioLabel}`,
-    `- Theme: ${selectedThemeMeta.value?.label ?? selectedTheme.value}`,
+    `- Theme: ${selectedThemeLabel.value}`,
     `- Viewport: ${previewViewportLabel.value}`,
     `- Source link: ${liveExampleSourceUrl.value}`,
     '',
@@ -20341,7 +20346,7 @@ function toggleAutoRun() {
 }
 
 function applyPreviewTheme() {
-  draftStatus.value = `主题预设已切换为 ${selectedThemeMeta.value?.label ?? selectedTheme.value}。`
+  draftStatus.value = `主题预设已切换为 ${selectedThemeLabel.value}。`
 }
 
 function syncEditorScroll(event: Event) {

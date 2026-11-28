@@ -31,11 +31,11 @@ describe('input static examples', () => {
     const titles = getDocDemoTitles(source)
 
     expect(titles).toEqual([
-      'Basic input',
-      'Clearable search and count',
-      'Password',
-      'Validation and disabled state',
-      'Form validation'
+      '基础用法 Basic input',
+      '可清空 Clearable search and count',
+      '密码输入 Password',
+      '校验 Validation and disabled state',
+      '表单校验 Form validation'
     ])
 
     titles.forEach((title) => {

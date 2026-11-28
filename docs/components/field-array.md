@@ -1,5 +1,5 @@
 ---
-title: Field Array
+title: 字段数组 Field Array
 ---
 
 <script setup lang="ts">
@@ -149,20 +149,20 @@ const headerCode = [
 ].join('\n')
 </script>
 
-# Field Array
+# 字段数组 Field Array
 
 Field Array 用于动态字段组，比如审核人、联系人、权限项、规格配置。它只负责数组项的增删和 slot payload，不强制字段结构，因此可以和 `YSchemaForm`、`YFormItem` 或业务控件自由组合。
 
 它的定位接近 Ant Design `Form.List` 和 Element Plus 动态表单项的底层能力：提供列表状态、添加删除约束、稳定行 key 和 slot payload，具体字段控件仍由业务侧决定。
 
-::: tip TIP
+::: tip 提示 TIP
 `YFieldArray` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic usage {#field-array-basic-usage}
+## 基础用法 Basic usage {#field-array-basic-usage}
 
 <DocDemo
-  title="Basic usage"
+  title="基础用法 Basic usage"
   description="通过默认插槽接收 item、update、remove 和 canRemove，自行组合行内输入控件。"
   :code="reviewerCode"
   :setup="fieldArraySetup"
@@ -198,10 +198,10 @@ Field Array 用于动态字段组，比如审核人、联系人、权限项、�
   <p class="demo-note">{{ reviewerSummary }}</p>
 </DocDemo>
 
-## Min And Max {#field-array-min-and-max}
+## 最小与最大值 Min And Max {#field-array-min-and-max}
 
 <DocDemo
-  title="Min and max"
+  title="最小与最大值 Min and max"
   description="min / max 会同步控制添加和删除能力，适合审批链、联系人、规格项这类有数量规则的字段组。"
   :code="constraintsCode"
   :setup="fieldArraySetup"
@@ -239,10 +239,10 @@ Field Array 用于动态字段组，比如审核人、联系人、权限项、�
   <p class="demo-note">{{ approverMessage }}</p>
 </DocDemo>
 
-## Custom Header {#field-array-custom-header}
+## 自定义内容 Custom Header {#field-array-custom-header}
 
 <DocDemo
-  title="Custom header"
+  title="自定义头部 Custom header"
   description="自定义 header 适合把数量、状态或说明放在字段组标题区，同时保持 add 按钮和行 key 逻辑由组件管理。"
   :code="headerCode"
   :setup="fieldArraySetup"
@@ -283,11 +283,11 @@ Field Array 用于动态字段组，比如审核人、联系人、权限项、�
   </YFieldArray>
 </DocDemo>
 
-## Field Array API {#field-array-api}
+## 接口说明 Field Array API {#field-array-api}
 
 <ComponentApiSection name="YFieldArray" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 区域会使用 `title || itemLabel` 作为 `aria-label`，便于辅助技术识别动态字段组。
 - 添加和删除操作使用真实按钮，并在达到 `min` / `max` 时禁用，避免用户执行无效操作。

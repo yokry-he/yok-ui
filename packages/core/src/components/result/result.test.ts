@@ -4,16 +4,12 @@ import YResult from './YResult.vue'
 
 describe('YResult', () => {
   it('renders default info result semantics', () => {
-    const wrapper = mount(YResult, {
-      props: {
-        ariaLabel: 'Operation result'
-      }
-    })
+    const wrapper = mount(YResult)
 
-    expect(wrapper.attributes('aria-label')).toBe('Operation result')
+    expect(wrapper.attributes('aria-label')).toBe('结果')
     expect(wrapper.classes()).toContain('yok-result--info')
-    expect(wrapper.text()).toContain('Information')
-    expect(wrapper.text()).toContain('There is something worth your attention.')
+    expect(wrapper.text()).toContain('提示信息')
+    expect(wrapper.text()).toContain('这里有一些需要你关注的信息。')
   })
 
   it('supports success status with custom title and subtitle', () => {
@@ -39,7 +35,21 @@ describe('YResult', () => {
 
     expect(wrapper.classes()).toContain('yok-result--info')
     expect(wrapper.text()).toContain('404')
-    expect(wrapper.text()).toContain('The page you are looking for does not exist.')
+    expect(wrapper.text()).toContain('你访问的页面不存在。')
+  })
+
+  it('keeps explicit labels and copy authoritative', () => {
+    const wrapper = mount(YResult, {
+      props: {
+        ariaLabel: 'Operation result',
+        title: 'Custom title',
+        subtitle: 'Custom subtitle'
+      }
+    })
+
+    expect(wrapper.attributes('aria-label')).toBe('Operation result')
+    expect(wrapper.text()).toContain('Custom title')
+    expect(wrapper.text()).toContain('Custom subtitle')
   })
 
   it('supports icon and extra slots', () => {

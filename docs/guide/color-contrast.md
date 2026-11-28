@@ -1,8 +1,8 @@
-# Color Contrast
+# 色彩对比度 Color Contrast
 
 Yok UI 的主题色既要保持清爽可爱的气质，也要能承担真实产品里的文字、按钮和状态表达。主题包现在提供自动化对比度审计，防止后续改色时破坏 WCAG AA 基线。
 
-## Automated audit
+## 自动化审计 Automated audit
 
 `@yok-ui/themes` 导出对比度工具：
 
@@ -29,7 +29,7 @@ const ratio = getContrastRatio('#ffffff', yokCandy.color.primary)
 
 </div>
 
-## Current theme choices
+## 当前主题选择 Current theme choices
 
 为了通过 AA，Yok UI 将“可爱感”和“可读性”分层处理：
 
@@ -37,7 +37,7 @@ const ratio = getContrastRatio('#ffffff', yokCandy.color.primary)
 - `primarySoft` 和 accent 色负责轻量背景、提示氛围和视觉亲和力。
 - 组件里的正文和辅助文案优先使用 `text` / `textMuted`，避免临时颜色。
 
-## Adding a new theme
+## 添加新主题 Adding a new theme
 
 新增主题时，把主题加入 `builtinThemes`、CSS 导出和 `packages/themes/src/tokens.test.ts` 的对比度矩阵。若某个颜色只用于装饰，不应进入文字或按钮前景/背景组合；若它会承载文本，就必须通过 `4.5:1`。
 
@@ -52,7 +52,7 @@ const results = auditContrastPairs([
 ])
 ```
 
-## Verification
+## 验证 Verification
 
 ```bash
 pnpm test packages/themes/src/tokens.test.ts

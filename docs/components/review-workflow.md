@@ -137,20 +137,20 @@ const asideCode = [
 ].join('\n')
 </script>
 
-# Review Workflow
+# 审核工作流 Review Workflow
 
 Review Workflow 用于审核、发布、驳回和要求修改等后台流程。它吸收主流组件库中 Steps / Timeline 的流程表达方式，但更偏向业务后台：顶部展示当前状态和负责人，中间呈现流程，底部提供决策操作。
 
 组件不直接改变流程数据，而是通过 `approve`、`requestChanges`、`reject` 和统一的 `action` 事件把决策交给业务层处理。
 
-::: tip TIP
+::: tip 提示 TIP
 `YReviewWorkflow` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Review decision flow {#review-workflow-review-decision-flow}
+## 审核 Review decision flow {#review-workflow-review-decision-flow}
 
 <DocDemo
-  title="Review decision flow"
+  title="审核 Review decision flow"
   description="审核流程把当前步骤、负责人、截止时间和决策动作放在同一上下文。"
   :code="basicCode"
   :setup="reviewWorkflowSetup"
@@ -168,10 +168,10 @@ Review Workflow 用于审核、发布、驳回和要求修改等后台流程。�
   <p class="demo-note">{{ workflowMessage }}</p>
 </DocDemo>
 
-## In CRUD Aside {#review-workflow-in-crud-aside}
+## 用于 CRUD 侧边栏 In CRUD Aside {#review-workflow-in-crud-aside}
 
 <DocDemo
-  title="CRUD aside workflow"
+  title="CRUD 侧边栏流程 CRUD aside workflow"
   description="复杂后台页可把流程上下文放在 CRUD aside，主表格负责资源扫描，侧栏负责决策。"
   :code="asideCode"
   :setup="reviewWorkflowSetup"
@@ -205,11 +205,11 @@ Review Workflow 用于审核、发布、驳回和要求修改等后台流程。�
   </YCrudLayout>
 </DocDemo>
 
-## Review Workflow API {#review-workflow-api}
+## 接口说明 Review Workflow API {#review-workflow-api}
 
 <ComponentApiSection name="YReviewWorkflow" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 外层使用具名 `section`，并在 loading 时同步 `aria-busy`。
 - 流程步骤继承 `YStatusTimeline` 的 `ol` / `li` 结构和 `aria-current="step"`。

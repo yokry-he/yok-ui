@@ -1,6 +1,6 @@
 # Yok UI
 
-Yok UI 是一个 Vue 3 个人组件库 monorepo，当前包含 `@yok-ui/core`、`@yok-ui/product`、`@yok-ui/admin`、`@yok-ui/brand`、`@yok-ui/icons`、`@yok-ui/themes`、`@yok-ui/hooks` 和 `@yok-ui/resolver` 八个公开包。
+Yok UI 是一个 Vue 3 个人组件库 monorepo，当前包含 `@yok-ui/core`、`@yok-ui/product`、`@yok-ui/admin`、`@yok-ui/brand`、`@yok-ui/icons`、`@yok-ui/themes`、`@yok-ui/hooks`、`@yok-ui/resolver` 和 `@yok-ui/i18n` 九个公开包。
 
 ## 本地开发
 
@@ -10,6 +10,8 @@ pnpm docs:dev
 ```
 
 文档站默认由 VitePress 提供，组件示例、API 表、可访问性证据和发布入口都在 `docs/` 下维护。
+
+应用需要切换全部内置主题时导入 `@yok-ui/themes/all.css`，再通过 `createYokPreferences()` 统一管理主题、系统深色模式、组件语言和字体。偏好运行时默认使用简体中文，并通过版本化本地存储恢复用户选择。
 
 ## 质量验证
 
@@ -22,7 +24,7 @@ pnpm docs:build
 pnpm release:verify
 ```
 
-`pnpm release:verify` 会构建 8 个 npm tarball，并在临时干净项目中安装验证 ESM import、类型入口和 CSS 入口。
+`pnpm release:verify` 会构建 9 个 npm tarball，并在临时干净项目中安装验证 ESM import、类型入口和 CSS 入口。
 
 ## npm 发布
 
@@ -31,7 +33,7 @@ pnpm release:verify
 本地首发命令：
 
 ```bash
-pnpm release:publish -- --version 0.1.0 --tag latest --confirm-public-release
+pnpm release:publish -- --version 0.2.0 --tag latest --confirm-public-release
 ```
 
 注意事项：
@@ -64,3 +66,7 @@ Vercel 项目根目录应选择仓库根目录。`vercel.json` 固定了构建�
 ```
 
 `.vercel/` 是本地链接状态，不应提交。首次链接和部署时需要你在浏览器中登录 Vercel 并选择正确账号或团队。
+
+## 主题工作台
+
+在本地文档站打开 `/resources/theme-lab`，可在四个家族、十二个预设中调试真实组件、审计配色、管理草稿并下载主题包。详见 [工作台与迁移指南](docs/guide/theme-migration-v2.md)。

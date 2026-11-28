@@ -47,9 +47,9 @@ interface Props {
 
 withDefaults(defineProps<Props>(), {
   rowKey: 'id',
-  emptyText: 'No data yet',
+  emptyText: '',
   loading: false,
-  loadingText: 'Loading data...',
+  loadingText: '',
   caption: '',
   summary: '',
   height: 360,

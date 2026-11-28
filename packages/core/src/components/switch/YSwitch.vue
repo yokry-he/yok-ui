@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 
 defineOptions({
   name: 'YSwitch'
@@ -40,7 +40,10 @@ const emit = defineEmits<{
 
 const hasInvalidState = computed(() => props.invalid || Boolean(props.error))
 const stateText = computed(() => props.modelValue ? props.activeText : props.inactiveText)
-const describedby = computed(() => props.ariaDescribedby || undefined)
+const switchId = useId()
+const describedby = computed(() => [
+  props.ariaDescribedby, props.description && switchId + '-description', props.error && switchId + '-error'
+].filter(Boolean).join(' ') || undefined)
 
 function toggle() {
   if (props.disabled || props.loading) {
@@ -66,6 +69,7 @@ function toggle() {
       type="button"
       role="switch"
       :aria-checked="modelValue"
+      :aria-label="label || undefined"
       :aria-invalid="hasInvalidState ? 'true' : undefined"
       :aria-describedby="describedby"
       :aria-busy="loading ? 'true' : undefined"
@@ -80,10 +84,10 @@ function toggle() {
       <span v-if="label || description || stateText" class="yok-switch__content">
         <span v-if="label" class="yok-switch__label">{{ label }}</span>
         <span v-if="stateText" class="yok-switch__state">{{ stateText }}</span>
-        <span v-if="description" class="yok-switch__description">{{ description }}</span>
+        <span v-if="description" :id="switchId + '-description'" class="yok-switch__description">{{ description }}</span>
       </span>
     </button>
-    <span v-if="error" class="yok-switch__error" role="alert">{{ error }}</span>
+    <span v-if="error" :id="switchId + '-error'" class="yok-switch__error" role="alert">{{ error }}</span>
   </span>
 </template>
 
@@ -152,7 +156,8 @@ function toggle() {
 }
 
 .yok-switch--checked .yok-switch__track {
-  background: var(--yok-color-primary);
+  background-image: var(--yok-components-button-primary-image, none);
+  background-color: var(--yok-color-primary);
 }
 
 .yok-switch--checked .yok-switch__thumb {
@@ -179,5 +184,12 @@ function toggle() {
   to {
     transform: rotate(360deg);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yok-switch__thumb, .yok-switch__track { transition: none; }
+  .yok-switch__spinner { animation: none; }
+}
+@media (pointer: coarse) {
+  .yok-switch { min-height: 44px; }
 }
 </style>

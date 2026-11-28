@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
 import { useDismissableLayer } from '../../composables/useDismissableLayer'
+import { useYokTeleportTarget, type YTeleportTarget } from '../../composables/useTeleportTarget'
 import { useFloatingLayer } from '../../composables/useFloatingLayer'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
 import { useYokConfig, type YokConfigSize } from '../config-provider'
@@ -27,6 +28,7 @@ const selectSizeByConfig: Record<YokConfigSize, YSelectSize> = {
 }
 
 interface Props {
+  teleportTo?: YTeleportTarget
   id?: string
   modelValue?: YSelectValue
   options: YSelectOption[]
@@ -61,7 +63,7 @@ const props = withDefaults(defineProps<Props>(), {
   modelValue: '',
   label: '',
   ariaLabel: '',
-  placeholder: 'Select an option',
+  placeholder: '',
   error: '',
   invalid: false,
   ariaDescribedby: '',
@@ -77,10 +79,10 @@ const props = withDefaults(defineProps<Props>(), {
   virtualItemHeight: 36,
   virtualOverscan: 4,
   loading: false,
-  loadingText: 'Loading options',
-  remoteErrorText: 'Failed to load options',
-  searchPlaceholder: 'Search options',
-  emptyText: 'No matching options'
+  loadingText: '',
+  remoteErrorText: '',
+  searchPlaceholder: '',
+  emptyText: ''
 })
 
 const emit = defineEmits<{
@@ -94,24 +96,30 @@ const emit = defineEmits<{
 
 const generatedId = useId()
 const yokConfig = useYokConfig()
+const teleportTarget = useYokTeleportTarget(() => props.teleportTo, null)
 const open = ref(false)
 const triggerRef = ref<HTMLElement | null>(null)
 const listboxRef = ref<HTMLElement | null>(null)
 const optionListboxRef = ref<HTMLElement | null>(null)
 const searchRef = ref<HTMLInputElement | null>(null)
-const optionRefs = ref<HTMLButtonElement[]>([])
-const pendingFocus = ref<'selected' | 'first' | 'last' | null>(null)
+const activeOptionIndex = ref<number | null>(null)
+const pendingActiveTarget = ref<'selected' | 'first' | 'last' | null>(null)
 const query = ref('')
 const listboxScrollTop = ref(0)
 const remoteOptions = ref<YSelectOption[]>([])
 const remoteLoading = ref(false)
-const remoteError = ref('')
+const remoteError = ref(false)
 let remoteRequestId = 0
 const createOptionIndex = -1
 
 const fieldId = computed(() => props.id || `yok-select-${generatedId}`)
 const resolvedSize = computed(() => props.size ?? selectSizeByConfig[yokConfig.size.value])
 const resolvedDensity = computed(() => yokConfig.density.value)
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('select.placeholder'))
+const resolvedLoadingText = computed(() => props.loadingText || yokConfig.t('select.loading'))
+const resolvedRemoteErrorText = computed(() => props.remoteErrorText || yokConfig.t('select.remoteError'))
+const resolvedSearchPlaceholder = computed(() => props.searchPlaceholder || yokConfig.t('select.searchPlaceholder'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('select.empty'))
 const labelId = computed(() => `${fieldId.value}-label`)
 const listboxId = computed(() => `${fieldId.value}-listbox`)
 const selectedValues = computed(() =>
@@ -127,7 +135,7 @@ const hasActiveRemoteQuery = computed(() => Boolean(props.remoteMethod && query.
 const sourceOptions = computed(() => hasActiveRemoteQuery.value ? remoteOptions.value : props.options)
 const lookupOptions = computed(() => [...props.options, ...remoteOptions.value])
 const isLoading = computed(() => props.loading || remoteLoading.value)
-const emptyStatusText = computed(() => remoteError.value || props.emptyText)
+const emptyStatusText = computed(() => remoteError.value ? resolvedRemoteErrorText.value : resolvedEmptyText.value)
 const selectedOption = computed(() =>
   props.multiple
     ? lookupOptions.value.find((option) => selectedValues.value.includes(option.value))
@@ -251,7 +259,11 @@ const listboxStyle = computed(() =>
 const hasSelection = computed(() =>
   props.multiple ? selectedValues.value.length > 0 : Boolean(selectedOption.value)
 )
-const displayText = computed(() => selectedOption.value?.label || props.placeholder)
+const displayText = computed(() => selectedOption.value?.label || resolvedPlaceholder.value)
+const collapsedSelectedLabel = computed(() => yokConfig.t(
+  collapsedSelectedCount.value === 1 ? 'select.moreSelected.one' : 'select.moreSelected.other',
+  { count: collapsedSelectedCount.value }
+))
 const hasInvalidState = computed(() => Boolean(props.error) || props.invalid)
 const describedBy = computed(() => props.ariaDescribedby || undefined)
 const enabledOptions = computed(() =>
@@ -262,19 +274,22 @@ const enabledOptions = computed(() =>
         ...(createOption.value ? [{ option: createOption.value, index: createOptionIndex }] : [])
       ]
 )
-const activeOptionId = computed(() => selectedOption.value ? `${fieldId.value}-option-${selectedOption.value.value}` : undefined)
+const activeOption = computed(() => enabledOptions.value.find(({ index }) => index === activeOptionIndex.value))
+const activeOptionId = computed(() => {
+  if (!activeOption.value) {
+    return undefined
+  }
+
+  return activeOption.value.index === createOptionIndex
+    ? `${fieldId.value}-option-create`
+    : `${fieldId.value}-option-${activeOption.value.option.value}`
+})
 const { floatingStyles } = useFloatingLayer(triggerRef, listboxRef, {
   open,
   placement: computed(() => 'bottom-start'),
   offset: 6,
   matchReferenceWidth: true
 })
-
-function setOptionRef(element: HTMLButtonElement | null, index: number) {
-  if (element) {
-    optionRefs.value[index] = element
-  }
-}
 
 function setOpen(value: boolean) {
   if (props.disabled) {
@@ -288,64 +303,99 @@ function focusTrigger() {
   void nextTick(() => triggerRef.value?.focus())
 }
 
-function focusOption(index: number) {
-  optionRefs.value[index]?.focus()
+function focusActiveHost() {
+  void nextTick(() => {
+    if (props.filterable) {
+      searchRef.value?.focus()
+      return
+    }
+
+    triggerRef.value?.focus()
+  })
 }
 
-function focusSelectedOrFirst() {
-  if (props.filterable) {
-    searchRef.value?.focus()
+function ensureActiveOptionVisible(index: number) {
+  void nextTick(() => {
+    if (canVirtualizeOptions.value && index !== createOptionIndex && optionListboxRef.value) {
+      const position = filteredOptions.value.findIndex((item) => item.index === index)
+
+      if (position >= 0) {
+        const viewport = optionListboxRef.value
+        const itemTop = position * normalizedVirtualItemHeight.value
+        const itemBottom = itemTop + normalizedVirtualItemHeight.value
+        const viewportBottom = viewport.scrollTop + normalizedVirtualHeight.value
+
+        if (itemTop < viewport.scrollTop) {
+          viewport.scrollTop = itemTop
+          listboxScrollTop.value = itemTop
+        } else if (itemBottom > viewportBottom) {
+          const nextScrollTop = itemBottom - normalizedVirtualHeight.value
+          viewport.scrollTop = nextScrollTop
+          listboxScrollTop.value = nextScrollTop
+        }
+      }
+    }
+
+    void nextTick(() => {
+      const element = activeOptionId.value ? document.getElementById(activeOptionId.value) : null
+      element?.scrollIntoView?.({ block: 'nearest' })
+    })
+  })
+}
+
+function setActiveOption(index: number | null) {
+  if (index !== null && !enabledOptions.value.some((item) => item.index === index)) {
     return
   }
 
-  const selectedIndex = sourceOptions.value.findIndex((option) => option.value === props.modelValue && !option.disabled)
+  activeOptionIndex.value = index
+  if (index !== null) {
+    const virtualOptionIsRendered = renderedOptions.value.some((item) => item.index === index)
+    if (!canVirtualizeOptions.value || !virtualOptionIsRendered) {
+      ensureActiveOptionVisible(index)
+    }
+  }
+}
 
-  if (selectedIndex >= 0) {
-    focusOption(selectedIndex)
+function activateTarget(target: 'selected' | 'first' | 'last') {
+  if (enabledOptions.value.length === 0) {
+    setActiveOption(null)
     return
   }
 
-  const firstEnabled = enabledOptions.value[0]
-  if (firstEnabled) {
-    focusOption(firstEnabled.index)
-  }
-}
-
-function focusFirst() {
-  const firstEnabled = enabledOptions.value[0]
-  if (firstEnabled) {
-    focusOption(firstEnabled.index)
-  }
-}
-
-function focusLast() {
-  const lastEnabled = enabledOptions.value[enabledOptions.value.length - 1]
-  if (lastEnabled) {
-    focusOption(lastEnabled.index)
-  }
-}
-
-function focusRelativeOption(direction: 1 | -1) {
-  const focusableOptions = enabledOptions.value
-
-  if (focusableOptions.length === 0) {
+  if (target === 'last') {
+    setActiveOption(enabledOptions.value.at(-1)?.index ?? null)
     return
   }
 
-  const activeIndex = optionRefs.value.findIndex((element) => element === document.activeElement)
-  const enabledPosition = focusableOptions.findIndex(({ index }) => index === activeIndex)
-  const nextPosition =
-    enabledPosition === -1
-      ? direction === 1
-        ? 0
-        : focusableOptions.length - 1
-      : (enabledPosition + direction + focusableOptions.length) % focusableOptions.length
+  if (target === 'selected') {
+    const selected = enabledOptions.value.find(({ option }) => isOptionSelected(option))
+    if (selected) {
+      setActiveOption(selected.index)
+      return
+    }
+  }
 
-  focusOption(focusableOptions[nextPosition].index)
+  setActiveOption(enabledOptions.value[0]?.index ?? null)
 }
 
-function openAndFocus(target: 'selected' | 'first' | 'last' = 'selected') {
-  pendingFocus.value = target
+function moveActiveOption(direction: 1 | -1) {
+  const options = enabledOptions.value
+  if (options.length === 0) {
+    setActiveOption(null)
+    return
+  }
+
+  const currentPosition = options.findIndex(({ index }) => index === activeOptionIndex.value)
+  const nextPosition = currentPosition === -1
+    ? direction === 1 ? 0 : options.length - 1
+    : Math.min(Math.max(0, currentPosition + direction), options.length - 1)
+
+  setActiveOption(options[nextPosition]?.index ?? null)
+}
+
+function openAndActivate(target: 'selected' | 'first' | 'last' = 'selected') {
+  pendingActiveTarget.value = target
   setOpen(true)
 }
 
@@ -412,7 +462,7 @@ function selectOption(option: YSelectOption) {
       emit('remove', option.value)
     }
     query.value = ''
-    void nextTick(() => focusOption(sourceOptions.value.findIndex((item) => item.value === option.value)))
+    focusActiveHost()
     return
   }
 
@@ -424,26 +474,29 @@ function selectOption(option: YSelectOption) {
 }
 
 function handleSearchKeydown(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229) {
+    event.stopPropagation()
+    return
+  }
   if (event.key === 'ArrowDown') {
     event.preventDefault()
     event.stopPropagation()
-    focusFirst()
+    moveActiveOption(1)
     return
   }
 
   if (event.key === 'ArrowUp') {
     event.preventDefault()
     event.stopPropagation()
-    focusLast()
+    moveActiveOption(-1)
     return
   }
 
   if (event.key === 'Enter') {
-    const firstEnabled = enabledOptions.value[0]
-    if (firstEnabled) {
+    if (activeOption.value) {
       event.preventDefault()
       event.stopPropagation()
-      selectOption(firstEnabled.option)
+      selectOption(activeOption.value.option)
     }
     return
   }
@@ -458,61 +511,56 @@ function handleSearchKeydown(event: KeyboardEvent) {
 function handleTriggerKeydown(event: KeyboardEvent) {
   if (['Enter', ' '].includes(event.key)) {
     event.preventDefault()
-    open.value ? closeAndFocusTrigger() : openAndFocus('selected')
+    if (!open.value) {
+      openAndActivate('selected')
+    } else if (activeOption.value) {
+      selectOption(activeOption.value.option)
+    }
     return
   }
 
   if (event.key === 'ArrowDown') {
     event.preventDefault()
-    openAndFocus('selected')
+    open.value ? moveActiveOption(1) : openAndActivate('selected')
     return
   }
 
   if (event.key === 'ArrowUp') {
     event.preventDefault()
-    openAndFocus('last')
+    open.value ? moveActiveOption(-1) : openAndActivate('last')
+    return
+  }
+
+  if (event.key === 'Home' && open.value) {
+    event.preventDefault()
+    activateTarget('first')
+    return
+  }
+
+  if (event.key === 'End' && open.value) {
+    event.preventDefault()
+    activateTarget('last')
     return
   }
 
   if (event.key === 'Escape' && open.value) {
     event.preventDefault()
-    closeAndFocusTrigger()
-  }
-}
-
-function handleListboxKeydown(event: KeyboardEvent) {
-  if (event.key === 'ArrowDown') {
-    event.preventDefault()
-    focusRelativeOption(1)
-    return
-  }
-
-  if (event.key === 'ArrowUp') {
-    event.preventDefault()
-    focusRelativeOption(-1)
-    return
-  }
-
-  if (event.key === 'Home') {
-    event.preventDefault()
-    focusFirst()
-    return
-  }
-
-  if (event.key === 'End') {
-    event.preventDefault()
-    focusLast()
-    return
-  }
-
-  if (event.key === 'Escape') {
-    event.preventDefault()
+    event.stopPropagation()
     closeAndFocusTrigger()
   }
 }
 
 function handleListboxScroll(event: Event) {
   listboxScrollTop.value = (event.currentTarget as HTMLElement).scrollTop
+
+  if (!canVirtualizeOptions.value) {
+    return
+  }
+
+  const activeIsRendered = renderedOptions.value.some(({ index }) => index === activeOptionIndex.value)
+  if (!activeIsRendered) {
+    activeOptionIndex.value = renderedOptions.value.find(({ option }) => !option.disabled)?.index ?? null
+  }
 }
 
 function resetVirtualScroll() {
@@ -530,7 +578,7 @@ async function loadRemoteOptions(value: string) {
   }
 
   const requestId = ++remoteRequestId
-  remoteError.value = ''
+  remoteError.value = false
   remoteLoading.value = true
 
   try {
@@ -547,7 +595,7 @@ async function loadRemoteOptions(value: string) {
     }
 
     remoteOptions.value = []
-    remoteError.value = props.remoteErrorText
+    remoteError.value = true
   } finally {
     if (requestId === remoteRequestId) {
       remoteLoading.value = false
@@ -558,7 +606,7 @@ async function loadRemoteOptions(value: string) {
 function resetRemoteOptions() {
   remoteRequestId += 1
   remoteLoading.value = false
-  remoteError.value = ''
+  remoteError.value = false
   remoteOptions.value = []
 }
 
@@ -566,8 +614,8 @@ watch(open, (isOpen) => {
   emit('visibleChange', isOpen)
 
   if (!isOpen) {
-    optionRefs.value = []
-    pendingFocus.value = null
+    activeOptionIndex.value = null
+    pendingActiveTarget.value = null
     query.value = ''
     resetVirtualScroll()
     return
@@ -575,25 +623,16 @@ watch(open, (isOpen) => {
 
   void nextTick(() => {
     resetVirtualScroll()
-
-    if (pendingFocus.value === 'first') {
-      focusFirst()
-      return
-    }
-
-    if (pendingFocus.value === 'last') {
-      focusLast()
-      return
-    }
-
-    focusSelectedOrFirst()
+    activateTarget(pendingActiveTarget.value ?? 'selected')
+    focusActiveHost()
   })
 })
 
 watch(query, (value) => {
   emit('search', value)
-  optionRefs.value = []
   resetVirtualScroll()
+
+  void nextTick(() => activateTarget('first'))
 
   if (!props.remoteMethod) {
     return
@@ -605,6 +644,16 @@ watch(query, (value) => {
   }
 
   void loadRemoteOptions(value)
+})
+
+watch(enabledOptions, (options) => {
+  if (!open.value) {
+    return
+  }
+
+  if (!options.some(({ index }) => index === activeOptionIndex.value)) {
+    setActiveOption(options[0]?.index ?? null)
+  }
 })
 </script>
 
@@ -628,13 +677,13 @@ watch(query, (value) => {
         aria-haspopup="listbox"
         :aria-expanded="open ? 'true' : 'false'"
         :aria-controls="listboxId"
-        :aria-activedescendant="open ? activeOptionId : undefined"
+        :aria-activedescendant="open && !filterable ? activeOptionId : undefined"
         :aria-labelledby="label ? `${labelId} ${fieldId}` : undefined"
-        :aria-label="label ? undefined : (ariaLabel || placeholder)"
+        :aria-label="label ? undefined : (ariaLabel || resolvedPlaceholder)"
         :aria-invalid="hasInvalidState ? 'true' : 'false'"
         :aria-disabled="disabled ? 'true' : 'false'"
         :aria-describedby="describedBy"
-        @click="setOpen(!open)"
+        @click="open ? closeAndFocusTrigger() : openAndActivate('selected')"
         @keydown="handleTriggerKeydown"
       >
         <span v-if="multiple && selectedOptions.length" class="yok-select__tags">
@@ -644,7 +693,7 @@ watch(query, (value) => {
               class="yok-select__tag-remove"
               type="button"
               tabindex="-1"
-              :aria-label="`Remove ${option.label}`"
+              :aria-label="yokConfig.t('select.removeOption', { label: option.label })"
               @click="removeOption(option, $event)"
             >
               <YInternalIcon name="close" />
@@ -653,7 +702,7 @@ watch(query, (value) => {
           <span
             v-if="collapsedSelectedCount"
             class="yok-select__tag yok-select__tag-summary"
-            :aria-label="`${collapsedSelectedCount} more selected ${collapsedSelectedCount === 1 ? 'option' : 'options'}`"
+            :aria-label="collapsedSelectedLabel"
           >
             +{{ collapsedSelectedCount }}
           </span>
@@ -669,31 +718,36 @@ watch(query, (value) => {
         v-if="clearable && hasSelection && !disabled"
         class="yok-select__clear yok-focus-ring"
         type="button"
-        aria-label="Clear selection"
+        :aria-label="yokConfig.t('select.clear')"
         @click="clearSelection"
       >
         <YInternalIcon name="close" />
       </button>
     </div>
+    <Teleport :to="teleportTarget ?? 'body'" :disabled="!teleportTarget">
     <Transition name="yok-floating-layer">
       <div
         v-if="open"
         ref="listboxRef"
         class="yok-select__panel"
+        :class="[`yok-select--${resolvedSize}`, `yok-select--${resolvedDensity}`]"
         :style="[floatingStyles, layerStyle]"
-        @keydown="handleListboxKeydown"
       >
         <label v-if="filterable" class="yok-select__search">
-          <span class="yok-select__search-label">{{ searchPlaceholder }}</span>
+          <span class="yok-select__search-label">{{ resolvedSearchPlaceholder }}</span>
           <input
             ref="searchRef"
             v-model="query"
             class="yok-select__search-input yok-focus-ring"
             type="search"
             role="searchbox"
-            :placeholder="searchPlaceholder"
-            :aria-label="searchPlaceholder"
+            :placeholder="resolvedSearchPlaceholder"
+            :aria-label="resolvedSearchPlaceholder"
             :aria-controls="listboxId"
+            :aria-activedescendant="activeOptionId"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-haspopup="listbox"
             autocomplete="off"
             @keydown="handleSearchKeydown"
           >
@@ -714,7 +768,7 @@ watch(query, (value) => {
           :aria-labelledby="label ? labelId : undefined"
           @scroll="handleListboxScroll"
         >
-          <span v-if="isLoading" class="yok-select__empty yok-select__loading" role="status">{{ loadingText }}</span>
+          <span v-if="isLoading" class="yok-select__empty yok-select__loading" role="status">{{ resolvedLoadingText }}</span>
           <template v-else-if="canVirtualizeOptions">
             <div v-if="filteredOptions.length" class="yok-select__virtual-spacer" :style="virtualSpacerStyle">
               <div class="yok-select__virtual-track" :style="virtualTrackStyle">
@@ -722,9 +776,11 @@ watch(query, (value) => {
                   v-for="{ option, index } in renderedOptions"
                   :id="`${fieldId}-option-${option.value}`"
                   :key="option.value"
-                  :ref="(element) => setOptionRef(element as HTMLButtonElement | null, index)"
                   class="yok-select__option yok-focus-ring"
-                  :class="{ 'yok-select__option--selected': isOptionSelected(option) }"
+                  :class="{
+                    'yok-select__option--active': activeOptionIndex === index,
+                    'yok-select__option--selected': isOptionSelected(option)
+                  }"
                   :style="virtualOptionStyle"
                   type="button"
                   role="option"
@@ -733,7 +789,9 @@ watch(query, (value) => {
                   :aria-selected="isOptionSelected(option) ? 'true' : 'false'"
                   :aria-disabled="option.disabled ? 'true' : undefined"
                   :disabled="option.disabled"
+                  tabindex="-1"
                   @click="selectOption(option)"
+                  @pointermove="!option.disabled && setActiveOption(index)"
                 >
                   <span>{{ option.label }}</span>
                   <span v-if="isOptionSelected(option)" class="yok-select__check" aria-hidden="true">
@@ -757,15 +815,19 @@ watch(query, (value) => {
                   v-for="{ option, index } in group.items"
                   :id="`${fieldId}-option-${option.value}`"
                   :key="option.value"
-                  :ref="(element) => setOptionRef(element as HTMLButtonElement | null, index)"
                   class="yok-select__option yok-focus-ring"
-                  :class="{ 'yok-select__option--selected': isOptionSelected(option) }"
+                  :class="{
+                    'yok-select__option--active': activeOptionIndex === index,
+                    'yok-select__option--selected': isOptionSelected(option)
+                  }"
                   type="button"
                   role="option"
                   :aria-selected="isOptionSelected(option) ? 'true' : 'false'"
                   :aria-disabled="option.disabled ? 'true' : undefined"
                   :disabled="option.disabled"
+                  tabindex="-1"
                   @click="selectOption(option)"
+                  @pointermove="!option.disabled && setActiveOption(index)"
                 >
                   <span>{{ option.label }}</span>
                   <span v-if="isOptionSelected(option)" class="yok-select__check" aria-hidden="true">
@@ -778,15 +840,19 @@ watch(query, (value) => {
                   v-for="{ option, index } in group.items"
                   :id="`${fieldId}-option-${option.value}`"
                   :key="option.value"
-                  :ref="(element) => setOptionRef(element as HTMLButtonElement | null, index)"
                   class="yok-select__option yok-focus-ring"
-                  :class="{ 'yok-select__option--selected': isOptionSelected(option) }"
+                  :class="{
+                    'yok-select__option--active': activeOptionIndex === index,
+                    'yok-select__option--selected': isOptionSelected(option)
+                  }"
                   type="button"
                   role="option"
                   :aria-selected="isOptionSelected(option) ? 'true' : 'false'"
                   :aria-disabled="option.disabled ? 'true' : undefined"
                   :disabled="option.disabled"
+                  tabindex="-1"
                   @click="selectOption(option)"
+                  @pointermove="!option.disabled && setActiveOption(index)"
                 >
                   <span>{{ option.label }}</span>
                   <span v-if="isOptionSelected(option)" class="yok-select__check" aria-hidden="true">
@@ -798,37 +864,43 @@ watch(query, (value) => {
             <button
               v-if="createOption"
               :id="`${fieldId}-option-create`"
-              :ref="(element) => setOptionRef(element as HTMLButtonElement | null, createOptionIndex)"
               class="yok-select__option yok-select__option--create yok-focus-ring"
+              :class="{ 'yok-select__option--active': activeOptionIndex === createOptionIndex }"
               type="button"
               role="option"
               aria-selected="false"
               data-create-option="true"
+              tabindex="-1"
               @click="selectOption(createOption)"
+              @pointermove="setActiveOption(createOptionIndex)"
             >
-              <span>Create "{{ createOption.label }}"</span>
+              <span>{{ yokConfig.t('select.createOption', { label: createOption.label }) }}</span>
             </button>
             <span v-if="filteredOptions.length === 0 && !createOption" class="yok-select__empty" role="status">{{ emptyStatusText }}</span>
           </template>
         </div>
       </div>
     </Transition>
+    </Teleport>
     <span v-if="error" class="yok-select__error" role="alert">{{ error }}</span>
   </div>
 </template>
 
 <style scoped>
-.yok-select {
-  --yok-select-control-min-height: 38px;
+.yok-select,
+.yok-select__panel {
+  --yok-select-control-min-height: var(--yok-semantic-control-min-height, 38px);
   --yok-select-control-padding-block: 0px;
   --yok-select-control-padding-inline: var(--yok-space-3);
   --yok-select-font-size: 14px;
   --yok-select-option-min-height: 36px;
+  font-size: var(--yok-select-font-size);
+}
 
+.yok-select {
   display: grid;
   gap: var(--yok-space-2);
   color: var(--yok-color-text);
-  font-size: var(--yok-select-font-size);
 }
 
 .yok-select--small {
@@ -850,7 +922,7 @@ watch(query, (value) => {
 }
 
 .yok-select--compact.yok-select--medium {
-  --yok-select-control-min-height: 34px;
+  --yok-select-control-min-height: var(--yok-semantic-control-min-height, 34px);
   --yok-select-option-min-height: 32px;
 }
 
@@ -877,13 +949,14 @@ watch(query, (value) => {
   justify-content: space-between;
   gap: var(--yok-space-2);
   border: 1px solid var(--yok-color-border);
-  border-radius: var(--yok-radius-md);
-  background: var(--yok-color-surface);
+  border-radius: var(--yok-semantic-control-radius, var(--yok-radius-md));
+  background-color: var(--yok-color-surface);
   color: var(--yok-color-text);
   cursor: pointer;
   font: inherit;
   padding: var(--yok-select-control-padding-block) calc(var(--yok-select-control-padding-inline) + 22px) var(--yok-select-control-padding-block) var(--yok-select-control-padding-inline);
   text-align: left;
+  background-image: var(--yok-semantic-surface-image, none);
 }
 
 .yok-select__control[aria-invalid='true'] {
@@ -919,7 +992,7 @@ watch(query, (value) => {
   border: 1px solid color-mix(in srgb, var(--yok-color-primary) 18%, var(--yok-color-border));
   border-radius: var(--yok-radius-sm);
   background: color-mix(in srgb, var(--yok-color-primarySoft) 70%, var(--yok-color-surface));
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-primary));
   font-size: 12px;
   font-weight: 750;
   line-height: 1.4;
@@ -1003,20 +1076,22 @@ watch(query, (value) => {
 
 .yok-select__clear:hover {
   background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-primary));
 }
 
 .yok-select__panel {
   z-index: var(--yok-zIndex-floating, 1000);
   display: grid;
   width: max(180px, var(--yok-floating-reference-width, 180px));
-  min-width: 180px;
-  max-width: min(320px, calc(100vw - 32px));
+  /* 嵌入式预览可提供比浏览器视口更窄的浮层可用宽度。 */
+  min-width: min(180px, var(--yok-floating-viewport-inline-size, 180px));
+  max-width: min(320px, calc(100vw - 32px), var(--yok-floating-viewport-inline-size, 100vw));
   max-height: min(280px, calc(100vh - 32px));
   overflow: hidden;
   border: 1px solid var(--yok-color-border);
   border-radius: var(--yok-radius-lg);
-  background: var(--yok-color-surface);
+  background-color: var(--yok-semantic-surface-raised, var(--yok-color-surface));
+  background-image: var(--yok-semantic-surface-image, none);
   box-shadow: var(--yok-shadow-pop);
 }
 
@@ -1094,8 +1169,15 @@ watch(query, (value) => {
 }
 
 .yok-select__option:hover:not(:disabled),
+.yok-select__option--active,
 .yok-select__option--selected {
-  background: var(--yok-color-primarySoft);
+  background-image: var(--yok-semantic-action-selected-image, none);
+  background-color: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
+}
+
+.yok-select__option--active {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yok-color-primary) 46%, transparent);
 }
 
 .yok-select__option:disabled {
@@ -1129,7 +1211,7 @@ watch(query, (value) => {
   justify-content: center;
   width: 16px;
   height: 16px;
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-primary));
   font-size: 16px;
   font-weight: 850;
 }

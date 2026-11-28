@@ -3,6 +3,13 @@ import { describe, expect, it } from 'vitest'
 import YLoading from './YLoading.vue'
 
 describe('YLoading', () => {
+  it('默认使用中文加载文案和可访问名称', () => {
+    const wrapper = mount(YLoading)
+
+    expect(wrapper.attributes('aria-label')).toBe('加载中')
+    expect(wrapper.get('.yok-loading__text').text()).toBe('加载中')
+  })
+
   it('renders an inline status spinner for local loading states', () => {
     const wrapper = mount(YLoading, {
       props: {
@@ -65,5 +72,13 @@ describe('YLoading', () => {
     expect(wrapper.classes()).toContain('yok-loading--fullscreen')
     expect(wrapper.attributes('aria-label')).toBe('Release publish is running')
     expect(wrapper.find('.yok-loading__mask').exists()).toBe(true)
+  })
+
+  it('阻塞期间隔离内容，结束后恢复键盘交互和页面布局', async () => {
+    const wrapper = mount(YLoading, { props: { fullscreen: true }, slots: { default: '<button>继续</button>' } })
+    expect(wrapper.get('.yok-loading__content').element.hasAttribute('inert')).toBe(true)
+    await wrapper.setProps({ loading: false })
+    expect(wrapper.get('.yok-loading__content').element.hasAttribute('inert')).toBe(false)
+    expect(wrapper.classes()).not.toContain('yok-loading--fullscreen')
   })
 })

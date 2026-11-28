@@ -16,18 +16,18 @@ const basicCode = [
 ].join('\n')
 </script>
 
-# Data Toolbar
+# 数据工具栏 Data Toolbar
 
 Data Toolbar 用于数据列表上方，承载列表标题、数量和批量操作。
 
-::: tip TIP
+::: tip 提示 TIP
 `YDataToolbar` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## List toolbar {#data-toolbar-list-toolbar}
+## 列表 List toolbar {#data-toolbar-list-toolbar}
 
 <DocDemo
-  title="List toolbar"
+  title="列表 List toolbar"
   description="数据工具栏把列表标题、结果数量和主要操作放在同一区域，适合表格和资源列表上方。"
   :code="basicCode"
   :setup="dataToolbarSetup"
@@ -39,11 +39,11 @@ Data Toolbar 用于数据列表上方，承载列表标题、数量和批量操�
   </YDataToolbar>
 </DocDemo>
 
-## Data Toolbar API {#data-toolbar-api}
+## 接口说明 Data Toolbar API {#data-toolbar-api}
 
 <ComponentApiSection name="YDataToolbar" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - `title` 和 `description` 应描述当前数据集合，帮助用户理解工具栏操作范围。
 - `count` 只作为补充状态，不能替代列表或表格自身的结果说明。

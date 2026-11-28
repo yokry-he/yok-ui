@@ -33,7 +33,7 @@ describe('YVirtualTable', () => {
     expect(wrapper.get('caption').text()).toBe('Component inventory')
     expect(wrapper.text()).toContain('Component 0')
     expect(wrapper.text()).not.toContain('Component 99')
-    expect(wrapper.get('.yok-table__summary').text()).toBe('100 rows')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('共 100 条')
   })
 
   it('updates the rendered range when scrolled', async () => {

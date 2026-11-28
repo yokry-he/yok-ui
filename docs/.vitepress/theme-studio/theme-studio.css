@@ -1,0 +1,65 @@
+.theme-studio {
+  max-width: 1660px;
+  margin-inline: auto;
+  padding: clamp(20px, 3vw, 48px);
+  color: var(--yok-color-text);
+  container-type: inline-size;
+}
+.studio-header, .studio-preview__title, .studio-actions, .studio-scenes, .studio-mobile-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.studio-header, .studio-preview__title { justify-content: space-between; gap: 16px; }
+.studio-header { padding-block: 8px 24px; }
+.studio-title, .studio-title-text { margin: 0; font-size: clamp(26px, 4cqi, 40px); line-height: 1.2; font-weight: 700; }
+.studio-subtitle, .studio-note { color: var(--yok-color-textMuted); line-height: 1.6; }
+.studio-subtitle { margin: 8px 0 0; }
+.studio-note { font-size: 13px; margin: 0; overflow-wrap: anywhere; }
+.studio-grid { display: grid; grid-template-columns: var(--studio-left) 12px minmax(0,1fr) 12px var(--studio-right); align-items: start; }
+.studio-side, .studio-preview { min-width: 0; padding: 18px; border: 1px solid var(--yok-color-border); border-radius: var(--yok-radius-lg); background: var(--yok-color-surface); }
+.studio-heading { font-size: 18px; font-weight: 650; margin: 0 0 16px; }
+.studio-heading--separate { border-top: 1px solid var(--yok-color-border); margin-top: 22px; padding-top: 20px; }
+.studio-fields { display: grid; gap: 16px; min-width: 0; }
+.studio-fieldset { padding: 0; margin: 0; min-width: 0; border: 0; }
+.studio-label, .studio-summary { font-size: 14px; font-weight: 600; }
+.studio-label { margin-bottom: 8px; }
+.studio-families { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.studio-family { min-width: 0; padding-inline: 2px; font-size: 13px; white-space: nowrap; }
+.studio-family[aria-pressed="true"], .studio-scenes [aria-pressed="true"] { border-color: var(--yok-color-primary); box-shadow: inset 0 0 0 1px var(--yok-color-primary); }
+.studio-dot { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 11px; display: inline-block; margin-inline-end: 2px; }
+.studio-details { border-top: 1px solid var(--yok-color-border); padding-top: 12px; }
+.studio-summary { cursor: pointer; }
+.studio-details__body { padding-top: 14px; }
+.studio-score { display: flex; align-items: baseline; gap: 8px; color: var(--yok-color-textMuted); }
+.studio-score__value { font-size: 38px; font-weight: 700; line-height: 1; color: var(--yok-color-primary); }
+.studio-issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.studio-issue { display: grid; justify-items: start; gap: 5px; font-size: 13px; overflow-wrap: anywhere; }
+.studio-issue__level { color: var(--yok-color-textMuted); font-size: 12px; }
+.studio-error { color: var(--yok-color-danger); overflow-wrap: anywhere; }
+.studio-share-url { min-width: 0; width: 100%; font-size: 13px; }
+.studio-preview__title { align-items: baseline; }
+.studio-divider { cursor: col-resize; touch-action: none; align-self: stretch; min-height: 44px; }
+.studio-divider:hover, .studio-divider:focus-visible { background: var(--yok-color-primarySoft); outline: 1px solid var(--yok-color-primary); border-radius: 4px; }
+.studio-device-tools { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 8px; margin-block: 14px; }
+.studio-canvas { max-width: 100%; overflow: auto; border: 1px solid var(--yok-color-border); border-radius: var(--yok-radius-md); background: var(--yok-color-surfaceMuted); padding: 12px; }
+.studio-page { container-type: inline-size; min-width: 0; border-radius: var(--yok-radius-md); border: 1px solid var(--yok-color-border); box-shadow: var(--yok-shadow-soft); }
+.studio-mobile-tools { display: none; }
+@container (max-width: 1079px) {
+  .studio-grid { grid-template-columns: minmax(0,1fr); }
+  .studio-side, .studio-divider { display: none; }
+  .studio-mobile-tools { display: flex; margin-block-end: 12px; }
+}
+@media (max-width: 600px) {
+  .theme-studio { padding: 18px 14px; }
+  .studio-preview { padding: 12px; }
+  .studio-canvas { padding: 6px; }
+}
+
+/* 较早的浏览器使用视口断点，支持容器查询时还能适配嵌入页。 */
+@media (max-width: 1150px) {
+  .studio-grid { grid-template-columns: minmax(0,1fr); }
+  .studio-side, .studio-divider { display: none; }
+  .studio-mobile-tools { display: flex; margin-block-end: 12px; }
+}

@@ -44,13 +44,13 @@ const dateTimePickerCodeSetup = [
   '}'
 ].join('\n')
 
-const basicCode = '<YDateTimePicker v-model="releaseAt" label="Release at" :minute-step="15" />'
+const basicCode = '<YDateTimePicker v-model="releaseAt" label="发布时间" :minute-step="15" />'
 
 const shortcutCode = [
   '<YDateTimePicker',
   '  v-model="shortcutAt"',
-  '  label="Release slot"',
-  '  placeholder="Pick date and time"',
+  '  label="发布时段"',
+  '  placeholder="请选择日期和时间"',
   '  :minute-step="15"',
   '  :shortcuts="dateTimeShortcuts"',
   '/>'
@@ -59,8 +59,8 @@ const shortcutCode = [
 const disabledCode = [
   '<YDateTimePicker',
   '  v-model="reviewAt"',
-  '  label="Review window"',
-  '  placeholder="Weekday before 18:00"',
+  '  label="评审窗口"',
+  '  placeholder="工作日 18:00 前"',
   '  :minute-step="30"',
   '  :disabled-date="disableWeekends"',
   '  :disabled-time="disableAfterWork"',
@@ -71,8 +71,8 @@ const validationCode = [
   '<YDateTimePicker',
   '  id="release-date-time"',
   '  v-model="requiredAt"',
-  '  label="Release date time"',
-  '  placeholder="Required before release"',
+  '  label="发布日期时间"',
+  '  placeholder="发布前必须填写"',
   '  aria-describedby="release-date-time-help"',
   '  :minute-step="15"',
   '  :error="requiredAtError"',
@@ -93,33 +93,33 @@ function handleRequiredDateTimeChange(value: string) {
 }
 </script>
 
-# Date Time Picker
+# 日期时间选择器 Date Time Picker
 
 Date Time Picker 用于选择单个日期时间，适合发布排期、预约窗口、审核节点和后台筛选条件。
 
 当前版本使用 `YYYY-MM-DD HH:mm` 字符串作为值，支持快捷日期时间、禁用日期、禁用时间、清空、表单错误和键盘操作。
 
-::: tip TIP
+::: tip 提示 TIP
 `YDateTimePicker` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic date time {#date-time-picker-basic-date-time}
+## 基础用法 Basic date time {#date-time-picker-basic-date-time}
 
 <DocDemo
-  title="Basic date time"
+  title="基础用法 Basic date time"
   description="基础日期时间选择返回稳定的 YYYY-MM-DD HH:mm 字符串，适合表单提交和接口参数。"
   :code="basicCode"
   :setup="dateTimePickerCodeSetup"
   :usage="['YYYY-MM-DD HH:mm', 'v-model', 'minuteStep']"
 >
-  <YDateTimePicker v-model="releaseAt" label="Release at" :minute-step="15" />
+  <YDateTimePicker v-model="releaseAt" label="发布时间" :minute-step="15" />
   <p class="demo-note">Selected: {{ releaseAt }}</p>
 </DocDemo>
 
-## Shortcuts {#date-time-picker-shortcuts}
+## 快捷方式 Shortcuts {#date-time-picker-shortcuts}
 
 <DocDemo
-  title="Shortcuts"
+  title="快捷方式 Shortcuts"
   description="快捷项适合评审、上线和维护窗口等高频业务时间点，也可以用函数生成实时值。"
   :code="shortcutCode"
   :setup="dateTimePickerCodeSetup"
@@ -127,18 +127,18 @@ Date Time Picker 用于选择单个日期时间，适合发布排期、预约窗
 >
   <YDateTimePicker
     v-model="shortcutAt"
-    label="Release slot"
-    placeholder="Pick date and time"
+    label="发布时段"
+    placeholder="请选择日期和时间"
     :minute-step="15"
     :shortcuts="dateTimeShortcuts"
   />
   <p class="demo-note">Selected: {{ shortcutAt || 'none' }}</p>
 </DocDemo>
 
-## Disabled date and time {#date-time-picker-disabled-date-and-time}
+## 禁用状态 Disabled date and time {#date-time-picker-disabled-date-and-time}
 
 <DocDemo
-  title="Disabled date and time"
+  title="禁用状态 Disabled date and time"
   description="同时禁用日期和时间，适合排除周末、下班后、冻结期或不可预约窗口。"
   :code="disabledCode"
   :setup="dateTimePickerCodeSetup"
@@ -146,8 +146,8 @@ Date Time Picker 用于选择单个日期时间，适合发布排期、预约窗
 >
   <YDateTimePicker
     v-model="reviewAt"
-    label="Review window"
-    placeholder="Weekday before 18:00"
+    label="评审窗口"
+    placeholder="工作日 18:00 前"
     :minute-step="30"
     :disabled-date="disableWeekends"
     :disabled-time="disableAfterWork"
@@ -156,10 +156,10 @@ Date Time Picker 用于选择单个日期时间，适合发布排期、预约窗
   <p class="demo-note">{{ dateTimeState }}</p>
 </DocDemo>
 
-## Form validation {#date-time-picker-form-validation}
+## 表单校验 Form validation {#date-time-picker-form-validation}
 
 <DocDemo
-  title="Form validation"
+  title="表单校验 Form validation"
   description="日期时间字段接入表单校验时，应把帮助文本、错误文本、字段 id 和面板事件放入同一条可追踪链路。"
   :code="validationCode"
   :setup="dateTimePickerCodeSetup"
@@ -168,8 +168,8 @@ Date Time Picker 用于选择单个日期时间，适合发布排期、预约窗
   <YDateTimePicker
     id="release-date-time"
     v-model="requiredAt"
-    label="Release date time"
-    placeholder="Required before release"
+    label="发布日期时间"
+    placeholder="发布前必须填写"
     aria-describedby="release-date-time-help"
     :minute-step="15"
     :error="requiredAtError"
@@ -178,7 +178,7 @@ Date Time Picker 用于选择单个日期时间，适合发布排期、预约窗
   <p id="release-date-time-help" class="demo-note">Choose a release date and time before publishing.</p>
 </DocDemo>
 
-## Usage notes {#date-time-picker-usage-notes}
+## 使用说明 Usage notes {#date-time-picker-usage-notes}
 
 - 值使用 `YYYY-MM-DD HH:mm`，便于表单、查询参数、配置文件和接口提交。
 - `minuteStep` 会影响分钟列粒度，建议使用 5、10、15 或 30 这类能整除 60 的值。
@@ -190,11 +190,11 @@ Date Time Picker 用于选择单个日期时间，适合发布排期、预约窗
 - 移动端建议使用短标签、短占位和较粗分钟粒度，避免日期时间面板操作过密。
 - 键盘路径应覆盖打开面板、移动日期、切换小时、移动分钟、确认当前日期时间和关闭面板。
 
-## Date Time Picker API {#date-time-picker-api}
+## 接口说明 Date Time Picker API {#date-time-picker-api}
 
 <ComponentApiSection name="YDateTimePicker" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 输入框使用原生 `input`，设置 `aria-expanded`、`aria-controls` 和 `aria-haspopup="dialog"`。
 - 日期时间弹层使用 `role="dialog"`，日期区域使用 `role="grid"`。

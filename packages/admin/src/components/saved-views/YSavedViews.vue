@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { YBadge } from '@yok-ui/core'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YSavedViews'
@@ -28,13 +29,13 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  title: 'Saved views',
+  title: undefined,
   description: '',
-  ariaLabel: 'Saved views',
-  createText: 'Create view',
-  saveText: 'Save current',
-  manageText: 'Manage views',
-  emptyText: 'No saved views yet'
+  ariaLabel: undefined,
+  createText: undefined,
+  saveText: undefined,
+  manageText: undefined,
+  emptyText: undefined
 })
 
 const emit = defineEmits<{
@@ -48,6 +49,13 @@ const emit = defineEmits<{
 const pinnedItems = computed(() => props.items.filter((item) => item.pinned))
 const regularItems = computed(() => props.items.filter((item) => !item.pinned))
 const hasPinnedItems = computed(() => pinnedItems.value.length > 0)
+const { adminText, commonText } = useAdminLocale()
+const resolvedTitle = computed(() => adminText(props.title, '已保存视图'))
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '已保存视图'))
+const resolvedCreateText = computed(() => adminText(props.createText, '创建视图'))
+const resolvedSaveText = computed(() => commonText(props.saveText, 'common.save'))
+const resolvedManageText = computed(() => adminText(props.manageText, '管理视图'))
+const resolvedEmptyText = computed(() => adminText(props.emptyText, '暂无已保存视图'))
 
 function selectView(item: YSavedViewItem) {
   if (item.disabled) {
@@ -60,20 +68,20 @@ function selectView(item: YSavedViewItem) {
 </script>
 
 <template>
-  <section class="yok-saved-views" :aria-label="ariaLabel">
+  <section class="yok-saved-views" :aria-label="resolvedAriaLabel">
     <header class="yok-saved-views__header">
       <div class="yok-saved-views__copy">
-        <h3>{{ title }}</h3>
+        <h3>{{ resolvedTitle }}</h3>
         <p v-if="description">{{ description }}</p>
       </div>
       <button class="yok-saved-views__save yok-focus-ring" type="button" @click="$emit('save')">
-        {{ saveText }}
+        {{ resolvedSaveText }}
       </button>
     </header>
 
     <div v-if="items.length" class="yok-saved-views__groups">
       <div v-if="hasPinnedItems" class="yok-saved-views__group">
-        <span class="yok-saved-views__group-label">Pinned</span>
+        <span class="yok-saved-views__group-label">已置顶</span>
         <button
           v-for="item in pinnedItems"
           :key="item.value"
@@ -93,7 +101,7 @@ function selectView(item: YSavedViewItem) {
       </div>
 
       <div class="yok-saved-views__group">
-        <span v-if="hasPinnedItems" class="yok-saved-views__group-label">All views</span>
+        <span v-if="hasPinnedItems" class="yok-saved-views__group-label">全部视图</span>
         <button
           v-for="item in regularItems"
           :key="item.value"
@@ -113,14 +121,14 @@ function selectView(item: YSavedViewItem) {
       </div>
     </div>
 
-    <p v-else class="yok-saved-views__empty" role="status">{{ emptyText }}</p>
+    <p v-else class="yok-saved-views__empty" role="status">{{ resolvedEmptyText }}</p>
 
     <footer class="yok-saved-views__footer">
       <button class="yok-saved-views__link yok-focus-ring" type="button" @click="$emit('create')">
-        {{ createText }}
+        {{ resolvedCreateText }}
       </button>
       <button class="yok-saved-views__link yok-focus-ring" type="button" @click="$emit('manage')">
-        {{ manageText }}
+        {{ resolvedManageText }}
       </button>
     </footer>
   </section>

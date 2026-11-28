@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YLoading'
@@ -22,13 +23,15 @@ const props = withDefaults(defineProps<Props>(), {
   loading: true,
   overlay: false,
   fullscreen: false,
-  text: 'Loading',
+  text: '',
   label: '',
   tone: 'primary',
   size: 'md'
 })
 
-const accessibleLabel = computed(() => props.label || props.text || 'Loading')
+const yokConfig = useYokConfig()
+const resolvedText = computed(() => props.text || yokConfig.t('loading.ariaLabel'))
+const accessibleLabel = computed(() => props.label || resolvedText.value)
 const isBlocking = computed(() => props.overlay || props.fullscreen)
 </script>
 
@@ -40,7 +43,7 @@ const isBlocking = computed(() => props.overlay || props.fullscreen)
       `yok-loading--${size}`,
       {
         'yok-loading--overlay': overlay,
-        'yok-loading--fullscreen': fullscreen,
+        'yok-loading--fullscreen': fullscreen && loading,
         'yok-loading--active': loading,
         'yok-loading--standalone': !overlay && !fullscreen
       }
@@ -50,7 +53,7 @@ const isBlocking = computed(() => props.overlay || props.fullscreen)
     :aria-busy="isBlocking ? loading : undefined"
     :aria-label="accessibleLabel"
   >
-    <div v-if="$slots.default" class="yok-loading__content">
+    <div v-if="$slots.default" class="yok-loading__content" :inert="loading && isBlocking">
       <slot />
     </div>
 
@@ -63,7 +66,7 @@ const isBlocking = computed(() => props.overlay || props.fullscreen)
       <slot name="indicator">
         <span class="yok-loading__spinner" aria-hidden="true" />
       </slot>
-      <span v-if="text" class="yok-loading__text">{{ text }}</span>
+      <span v-if="resolvedText" class="yok-loading__text">{{ resolvedText }}</span>
     </div>
   </div>
 </template>

@@ -73,4 +73,12 @@ describe('YSegmented', () => {
     expect(wrapper.classes()).toContain('is-disabled')
     expect(wrapper.findAll('input').every((input) => input.attributes('disabled') !== undefined)).toBe(true)
   })
+  it('同页实例使用各自的关联标识', () => {
+    const wrapper = mount({
+      components: { YSegmented },
+      template: `<div><YSegmented v-for="i in 2" :key="i" :options="[1,2]" /></div>`
+    })
+    expect(new Set(wrapper.findAll('input').map(item => item.attributes('name'))).size).toBe(2)
+  })
+
 })

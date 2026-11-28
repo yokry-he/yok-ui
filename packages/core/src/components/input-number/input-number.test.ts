@@ -61,6 +61,17 @@ describe('YInputNumber', () => {
     expect(wrapper.emitted('change')?.[0]).toEqual([2.3])
   })
 
+  it('编辑中保留小数草稿，失焦后按精度格式化', async () => {
+    const wrapper = mount(YInputNumber, { props: { precision: 2 } })
+    const input = wrapper.get('input')
+    await input.trigger('focus')
+    await input.setValue('2.3')
+    await wrapper.setProps({ modelValue: 2.3 })
+    expect(input.element.value).toBe('2.3')
+    await input.trigger('blur')
+    expect(input.element.value).toBe('2.30')
+  })
+
   it('steps with buttons and respects max/min', async () => {
     const wrapper = mount(YInputNumber, {
       props: {
@@ -71,12 +82,12 @@ describe('YInputNumber', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Increase value"]').trigger('click')
+    await wrapper.get('[aria-label="增加数值"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([10])
 
     await wrapper.setProps({ modelValue: 0 })
-    expect(wrapper.get('[aria-label="Decrease value"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.get('[aria-label="减少数值"]').attributes('disabled')).toBeDefined()
   })
 
   it('supports keyboard stepping', async () => {
@@ -104,7 +115,7 @@ describe('YInputNumber', () => {
       }
     })
 
-    expect(wrapper.find('[aria-label="Increase value"]').exists()).toBe(false)
+    expect(wrapper.find('[aria-label="增加数值"]').exists()).toBe(false)
     expect(wrapper.get('input').attributes('disabled')).toBeDefined()
   })
 

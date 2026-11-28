@@ -60,19 +60,19 @@ const switchFormCode = [
 ].join('\n')
 </script>
 
-# Switch
+# 开关 Switch
 
 Switch 用于开关类设置，比 checkbox 更适合即时生效的二元状态。
 
-::: tip TIP
+::: tip 提示 TIP
 `YSwitch` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic switch {#switch-basic-switch}
+## 基础切换 Basic switch {#switch-basic-switch}
 
 <DocDemo
   id="switch-basic"
-  title="Basic switch"
+  title="基础切换 Basic switch"
   description="用于即时生效的二元设置，比 checkbox 更适合开关类偏好。"
   :code="switchCode"
   :setup="switchSetup"
@@ -86,11 +86,11 @@ Switch 用于开关类设置，比 checkbox 更适合即时生效的二元状态
   />
 </DocDemo>
 
-## Form Validation {#switch-form-validation}
+## 表单校验 Form validation {#switch-form-validation}
 
 <DocDemo
   id="switch-form-validation"
-  title="Form validation"
+  title="表单校验 Form validation"
   description="发布确认类开关可以与 FormItem 配合，在 change 后触发表单校验和错误提示。"
   :code="switchFormCode"
   :setup="switchFormSetup"
@@ -112,11 +112,11 @@ Switch 用于开关类设置，比 checkbox 更适合即时生效的二元状态
   </YForm>
 </DocDemo>
 
-## Switch API {#switch-api}
+## 接口说明 Switch API {#switch-api}
 
 <ComponentApiSection name="YSwitch" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 组件使用 `role="switch"` 和 `aria-checked` 表达状态，可通过键盘聚焦。
 - 与 `YFormItem` 配合时，应把 `invalid` 和 `messageId` 传给 `YSwitch`，并在 change 后调用 `validate('change')`。

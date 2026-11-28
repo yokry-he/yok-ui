@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { ref, toRef } from 'vue'
 import { useOverlayA11y } from '../../composables/useOverlayA11y'
+import { useYokTeleportTarget, type YTeleportTarget } from '../../composables/useTeleportTarget'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YModal'
 })
 
 interface Props {
+  teleportTo?: YTeleportTarget
   open: boolean
   title: string
   description?: string
@@ -25,7 +28,9 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const yokConfig = useYokConfig()
 const dialogRef = ref<HTMLElement | null>(null)
+const teleportTarget = useYokTeleportTarget(() => props.teleportTo)
 
 function closeFromOverlay() {
   if (props.closeOnOverlay) {
@@ -42,10 +47,10 @@ const { layerStyle } = useOverlayA11y({
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport :to="teleportTarget ?? 'body'" :disabled="!teleportTarget">
     <Transition name="yok-modal-layer">
       <div v-if="open" class="yok-modal" :style="layerStyle">
-        <button class="yok-modal__overlay" type="button" aria-label="Close modal" @click="closeFromOverlay" />
+        <button class="yok-modal__overlay" type="button" :aria-label="yokConfig.t('modal.close')" @click="closeFromOverlay" />
         <section ref="dialogRef" class="yok-modal__dialog" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1">
           <header class="yok-modal__header">
             <div>
@@ -55,7 +60,7 @@ const { layerStyle } = useOverlayA11y({
             <button
               class="yok-modal__close yok-focus-ring"
               type="button"
-              aria-label="Close modal"
+              :aria-label="yokConfig.t('modal.close')"
               data-modal-close
               @click="$emit('close')"
             >
@@ -97,11 +102,14 @@ const { layerStyle } = useOverlayA11y({
   display: grid;
   width: min(560px, calc(100vw - 32px));
   max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: auto;
   border: 1px solid var(--yok-color-border);
   border-radius: var(--yok-radius-xl);
-  background: var(--yok-color-surface);
+  background-color: var(--yok-semantic-surface-raised, var(--yok-color-surface));
   box-shadow: var(--yok-shadow-pop);
+  background-image: var(--yok-semantic-surface-image, none);
 }
 
 .yok-modal__header,
@@ -134,6 +142,7 @@ const { layerStyle } = useOverlayA11y({
 
 .yok-modal__close {
   display: grid;
+  flex: 0 0 34px;
   width: 34px;
   height: 34px;
   place-items: center;
@@ -147,6 +156,9 @@ const { layerStyle } = useOverlayA11y({
 }
 
 .yok-modal__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--yok-space-5);
 }
 

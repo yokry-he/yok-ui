@@ -114,10 +114,10 @@ export function flattenTree(params: {
   selectedKey: string
   lazyKeys?: Set<string>
 }) {
-  const result: YTreeFlatNode[] = []
+  const result: (YTreeFlatNode & { siblingPosition: number; siblingCount: number })[] = []
 
   function walk(nodes: YTreeNode[], level: number, parentKey?: string) {
-    nodes.forEach((node) => {
+    nodes.forEach((node, siblingIndex) => {
       const children = getNodeChildren(node)
       const expanded = params.expandedKeys.has(node.key)
       const hasChildren = children.length > 0 || Boolean(params.lazyKeys?.has(node.key))
@@ -134,7 +134,7 @@ export function flattenTree(params: {
         hasChildren
       }
 
-      result.push(flatNode)
+      result.push({ ...flatNode, siblingPosition: siblingIndex + 1, siblingCount: nodes.length })
 
       if (children.length && expanded) {
         walk(children, level + 1, node.key)

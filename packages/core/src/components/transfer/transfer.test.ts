@@ -1,5 +1,7 @@
 import { mount } from '@vue/test-utils'
+import { h } from 'vue'
 import { describe, expect, it } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YTransfer from './YTransfer.vue'
 import {
   filterTransferOptions,
@@ -41,6 +43,20 @@ describe('transfer helpers', () => {
 })
 
 describe('YTransfer', () => {
+  it('默认提供中文标题、搜索和移动操作文案', () => {
+    const wrapper = mount(YConfigProvider, {
+      slots: {
+        default: () => h(YTransfer, { modelValue: [], options, filterable: true })
+      }
+    })
+
+    expect(wrapper.get('[role="group"]').attributes('aria-label')).toBe('穿梭框')
+    expect(wrapper.text()).toContain('待选项')
+    expect(wrapper.text()).toContain('已选项')
+    expect(wrapper.findAll('input[type="search"]')[0].attributes('placeholder')).toBe('搜索待选项')
+    expect(wrapper.get('.yok-transfer__action').attributes('aria-label')).toBe('将选中项移到右侧')
+  })
+
   it('renders source and target panels from modelValue', () => {
     const wrapper = mount(YTransfer, {
       props: {
@@ -66,7 +82,7 @@ describe('YTransfer', () => {
 
     await getCheckboxByLabel(wrapper, 'Button').setValue(true)
     await getCheckboxByLabel(wrapper, 'Input').setValue(true)
-    await wrapper.get('[aria-label="Move selected to target"]').trigger('click')
+    await wrapper.get('[aria-label="将选中项移到右侧"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['tree', 'button', 'input']])
     expect(wrapper.emitted('change')?.[0]).toEqual([{
@@ -85,7 +101,7 @@ describe('YTransfer', () => {
     })
 
     await getCheckboxByLabel(wrapper, 'Tree').setValue(true)
-    await wrapper.get('[aria-label="Move selected to source"]').trigger('click')
+    await wrapper.get('[aria-label="将选中项移到左侧"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['button']])
     expect(wrapper.emitted('change')?.[0]?.[0]).toMatchObject({
@@ -104,7 +120,7 @@ describe('YTransfer', () => {
     })
 
     await wrapper.get('input[type="search"]').setValue('field')
-    await getCheckboxByLabel(wrapper, 'Source').setValue(true)
+    await getCheckboxByLabel(wrapper, '待选项').setValue(true)
 
     expect(wrapper.emitted('check')?.[0]).toEqual([{
       direction: 'left',
@@ -122,7 +138,7 @@ describe('YTransfer', () => {
 
     expect(getCheckboxByLabel(wrapper, 'Admin only').attributes('disabled')).toBeDefined()
     await getCheckboxByLabel(wrapper, 'Button').setValue(true)
-    await wrapper.get('[aria-label="Move selected to target"]').trigger('click')
+    await wrapper.get('[aria-label="将选中项移到右侧"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['button']])
   })
@@ -138,6 +154,6 @@ describe('YTransfer', () => {
     })
 
     expect(wrapper.findAll('input:disabled').length).toBeGreaterThan(0)
-    expect(wrapper.get('[aria-label="Move selected to target"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.get('[aria-label="将选中项移到右侧"]').attributes('disabled')).toBeDefined()
   })
 })

@@ -38,7 +38,7 @@ export interface ReleaseHistoryPackageSection {
 
 export interface ReleaseHistoryEntry {
   version: string
-  status: 'release-candidate' | 'current-baseline'
+  status: 'published' | 'current-baseline'
   statusLabel: string
   title: string
   summary: string
@@ -60,15 +60,15 @@ export const releaseHistoryFilters: ReleaseHistoryFilter[] = [
   { key: 'build', label: 'Build' }
 ]
 
-function createCandidateEntry(): ReleaseHistoryEntry {
+function createPublishedEntry(): ReleaseHistoryEntry {
   const workflow = getReleaseWorkflowSummary()
 
   return {
-    version: workflow.targetVersion,
-    status: 'release-candidate',
-    statusLabel: 'Release candidate',
-    title: `Yok UI ${workflow.targetVersion}`,
-    summary: `${workflow.candidateCount} components are grouped into ${workflow.releasePackages.length} package release plans with shared readiness evidence.`,
+    version: '0.2.0',
+    status: 'published',
+    statusLabel: '正式发布',
+    title: 'Yok UI 0.2.0',
+    summary: '9 个公开包已发布到 npm，包含主题、键盘交互、按需样式和语言适配更新。',
     items: [
       {
         type: 'stable-promotions',
@@ -116,7 +116,7 @@ function createBaselineEntry(): ReleaseHistoryEntry {
   return {
     version: '0.1.0',
     status: 'current-baseline',
-    statusLabel: 'Current baseline',
+    statusLabel: '历史版本',
     title: 'Yok UI 0.1.0',
     summary: 'Initial multi-package workspace baseline with component docs, theme tokens, live examples and resource pages.',
     items: [
@@ -147,7 +147,7 @@ export function getReleaseHistorySummary(): ReleaseHistorySummary {
   return {
     filters: releaseHistoryFilters,
     entries: [
-      createCandidateEntry(),
+      createPublishedEntry(),
       createBaselineEntry()
     ]
   }

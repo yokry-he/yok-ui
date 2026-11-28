@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
+import { useYokConfig } from '../config-provider'
 import { defaultColorPresets, isValidHexColor, normalizeColorPresets, normalizeHexColor } from './color-picker'
 
 defineOptions({
@@ -42,6 +43,7 @@ const emit = defineEmits<{
   clear: []
 }>()
 
+const yokConfig = useYokConfig()
 const generatedId = useId()
 const textValue = ref(props.modelValue)
 
@@ -51,7 +53,7 @@ const nativeInputId = computed(() => `${fieldId.value}-native`)
 const errorId = computed(() => `${fieldId.value}-error`)
 const helpId = computed(() => `${fieldId.value}-help`)
 const normalizedValue = computed(() => normalizeHexColor(props.modelValue, props.showAlpha))
-const displayValue = computed(() => normalizedValue.value || 'No color selected')
+const displayValue = computed(() => normalizedValue.value || yokConfig.t('colorPicker.noColorSelected'))
 const previewColorValue = computed(() => normalizedValue.value || '#14B8A6')
 const colorInputValue = computed(() => previewColorValue.value.slice(0, 7))
 const normalizedPresets = computed(() => normalizeColorPresets(props.presets, props.showAlpha))
@@ -139,7 +141,7 @@ function clearValue() {
     :class="{ 'yok-color-picker-panel--disabled': disabled }"
     role="group"
     :aria-labelledby="label ? labelId : undefined"
-    :aria-label="label ? undefined : ariaLabel || 'Color picker panel'"
+    :aria-label="label ? undefined : ariaLabel || yokConfig.t('colorPicker.panelAriaLabel')"
   >
     <div class="yok-color-picker-panel__header">
       <span v-if="label" :id="labelId" class="yok-color-picker-panel__label">{{ label }}</span>
@@ -159,7 +161,7 @@ function clearValue() {
           :value="colorInputValue"
           :disabled="disabled"
           :aria-labelledby="label ? labelId : undefined"
-          :aria-label="label ? undefined : ariaLabel || 'Choose color'"
+          :aria-label="label ? undefined : ariaLabel || yokConfig.t('colorPicker.choose')"
           :aria-invalid="hasInvalidState ? 'true' : 'false'"
           :aria-describedby="describedBy"
           @input="handleColorInput"
@@ -176,7 +178,7 @@ function clearValue() {
         placeholder="#14B8A6"
         :disabled="disabled"
         :aria-labelledby="label ? labelId : undefined"
-        :aria-label="label ? undefined : ariaLabel || 'Color value'"
+        :aria-label="label ? undefined : ariaLabel || yokConfig.t('colorPicker.value')"
         :aria-invalid="hasInvalidState ? 'true' : 'false'"
         :aria-describedby="describedBy"
         @input="handleTextInput"
@@ -187,14 +189,14 @@ function clearValue() {
         class="yok-color-picker-panel__clear yok-focus-ring"
         type="button"
         :disabled="disabled || !modelValue"
-        aria-label="Clear color"
+        :aria-label="yokConfig.t('colorPicker.clear')"
         @click="clearValue"
       >
-        Clear
+        {{ yokConfig.t('common.clear') }}
       </button>
     </div>
 
-    <div v-if="normalizedPresets.length" class="yok-color-picker-panel__presets" role="group" aria-label="Preset colors">
+    <div v-if="normalizedPresets.length" class="yok-color-picker-panel__presets" role="group" :aria-label="yokConfig.t('colorPicker.presets')">
       <button
         v-for="preset in normalizedPresets"
         :key="preset"
@@ -202,7 +204,7 @@ function clearValue() {
         type="button"
         :disabled="disabled"
         :style="{ '--yok-color-picker-panel-preset': preset }"
-        :aria-label="`Select ${preset}`"
+        :aria-label="yokConfig.t('colorPicker.selectPreset', { color: preset })"
         :aria-pressed="normalizedValue === preset ? 'true' : 'false'"
         @click="commitValue(preset)"
       />
@@ -210,7 +212,7 @@ function clearValue() {
 
     <span v-if="error" :id="errorId" class="yok-color-picker-panel__error" role="alert">{{ error }}</span>
     <span v-else-if="isTextInvalid" :id="helpId" class="yok-color-picker-panel__error" role="alert">
-      Use a HEX color like #14B8A6
+      {{ yokConfig.t('colorPicker.invalidHex') }}
     </span>
   </div>
 </template>

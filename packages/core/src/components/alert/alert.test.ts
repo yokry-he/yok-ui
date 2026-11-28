@@ -16,6 +16,7 @@ describe('YAlert', () => {
 
     expect(wrapper.text()).toContain('Saved')
     expect(wrapper.text()).toContain('Component updated.')
+    expect(wrapper.get('button').attributes('aria-label')).toBe('关闭提示')
 
     await wrapper.get('button').trigger('click')
 

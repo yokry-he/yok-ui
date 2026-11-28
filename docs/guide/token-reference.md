@@ -1,8 +1,8 @@
-# Token Reference
+# 设计令牌 Token Reference
 
 Yok UI 的主题 token 同时服务 TypeScript 和 CSS variables。`@yok-ui/themes` 提供 12 套内置主题、`builtinThemes` 和 `createThemeVars`，组件侧统一读取 `--yok-*` 变量。
 
-## Color tokens
+## 色彩令牌 Color tokens
 
 | Token | Light | Clean | Candy | Usage |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Yok UI 的主题 token 同时服务 TypeScript 和 CSS variables。`@yok-ui/them
 | `color.warning` | `#956600` | `#956600` | `#8a6400` | 警告 |
 | `color.success` | `#167a59` | `#167a59` | `#167a59` | 成功 |
 
-## Radius tokens
+## 圆角令牌 Radius tokens
 
 | Token | Light | Clean | Candy | Usage |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Yok UI 的主题 token 同时服务 TypeScript 和 CSS variables。`@yok-ui/them
 | `radius.lg` | `16px` | `14px` | `18px` | 卡片、面板 |
 | `radius.xl` | `22px` | `22px` | `26px` | 大展示块 |
 
-## Space tokens
+## 间距令牌 Space tokens
 
 | Token | Value | Usage |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Yok UI 的主题 token 同时服务 TypeScript 和 CSS variables。`@yok-ui/them
 | `space.5` | `20px` | 面板内边距 |
 | `space.6` | `24px` | 大区块间距 |
 
-## Shadow and motion
+## 阴影与动效 Shadow and motion
 
 | Token | Value | Usage |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Yok UI 的主题 token 同时服务 TypeScript 和 CSS variables。`@yok-ui/them
 
 Yok UI 的弹层动效统一使用 opacity + transform，并通过 `prefers-reduced-motion` 降低运动量。非模态弹层默认使用 `motion.fast`，Modal、Drawer、CommandPalette 默认使用 `motion.normal`。
 
-## Z-index scale
+## 层级刻度 Z-index scale
 
 | Token | Value | Usage |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Yok UI 的弹层动效统一使用 opacity + transform，并通过 `prefers-redu
 
 打开状态下的浮层会通过 `useLayerStack` 在 fallback 基础上追加运行时顺序值，因此后打开的弹层会自动位于更上方。
 
-## Generate CSS variables
+## 生成 CSS 变量 Generate CSS variables
 
 ```ts
 import { createThemeVars, yokCandy } from '@yok-ui/themes'
@@ -73,3 +73,7 @@ const vars = createThemeVars(yokCandy)
 ```
 
 需要在线核对或复制单个变量时，可以进入 Theme Lab 的 Token inspector。它按 token 分组展示生成结果，支持关键词过滤，并且点击变量行即可复制一条完整 CSS 声明。
+
+## V2 分层令牌
+
+新增规范变量按原始、语义、组件和文档四层组织，例如主操作文字为 `--yok-semantic-action-primary-text`。旧变量通过兼容别名引用规范值。可在[主题工作台](/resources/theme-lab)的高级令牌中查看和编辑。

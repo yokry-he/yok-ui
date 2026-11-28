@@ -1,5 +1,7 @@
 import { mount } from '@vue/test-utils'
+import { h } from 'vue'
 import { describe, expect, it } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YCalendar from './YCalendar.vue'
 
 describe('YCalendar', () => {
@@ -7,6 +9,7 @@ describe('YCalendar', () => {
     const wrapper = mount(YCalendar, {
       props: {
         modelValue: '2026-06-18',
+        locale: 'en-US',
         today: new Date(2026, 5, 1)
       }
     })
@@ -31,6 +34,7 @@ describe('YCalendar', () => {
     const wrapper = mount(YCalendar, {
       props: {
         modelValue: '2026-06-18',
+        locale: 'en-US',
         today: new Date(2026, 5, 1)
       }
     })
@@ -85,5 +89,32 @@ describe('YCalendar', () => {
 
     expect(wrapper.findAll('.custom-cell')).toHaveLength(42)
     expect(wrapper.text()).toContain('2026-06-18 selected')
+  })
+
+  it('follows the provider locale when locale is omitted and lets the prop override it', () => {
+    const localized = mount({
+      setup() {
+        return () => h(YConfigProvider, { locale: 'ja-JP' }, () => h(YCalendar, {
+          modelValue: '2026-06-18',
+          today: new Date(2026, 5, 1)
+        }))
+      }
+    })
+    const explicit = mount({
+      setup() {
+        return () => h(YConfigProvider, { locale: 'ja-JP' }, () => h(YCalendar, {
+          modelValue: '2026-06-18',
+          locale: 'en-US',
+          today: new Date(2026, 5, 1)
+        }))
+      }
+    })
+
+    expect(localized.get('.yok-calendar__title').text()).toContain('2026年6月')
+    expect(localized.get('[data-calendar-action="prev-month"]').text()).toBe('前月')
+    expect(localized.get('[data-calendar-action="today"]').text()).toBe('今日')
+    expect(localized.get('button[aria-pressed="true"]').attributes('aria-label')).toContain('選択した日付')
+    expect(explicit.get('.yok-calendar__title').text()).toBe('June 2026')
+    expect(explicit.get('[data-calendar-action="prev-month"]').text()).toBe('Previous')
   })
 })

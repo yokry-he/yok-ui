@@ -32,18 +32,18 @@ const basicCode = '<YFeatureGrid :features="features" />'
 const compactCode = '<YFeatureGrid :features="compactFeatures" />'
 </script>
 
-# Feature Grid
+# 功能网格 Feature Grid
 
 Feature Grid 用于展示产品能力、服务价值或作品特点，是品牌页中最常见的基础区块之一。
 
-::: tip TIP
+::: tip 提示 TIP
 `YFeatureGrid` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Product features {#feature-grid-product-features}
+## 产品展示 Product features {#feature-grid-product-features}
 
 <DocDemo
-  title="Product features"
+  title="产品展示 Product features"
   description="品牌页能力区块需要标题、说明和短 meta，不应只依赖图标或编号。"
   :code="basicCode"
   :setup="featureGridSetup"
@@ -52,10 +52,10 @@ Feature Grid 用于展示产品能力、服务价值或作品特点，是品牌�
   <YFeatureGrid :features="features" />
 </DocDemo>
 
-## Package tracks {#feature-grid-package-tracks}
+## 包信息 Package tracks {#feature-grid-package-tracks}
 
 <DocDemo
-  title="Package tracks"
+  title="包信息 Package tracks"
   description="紧凑能力组适合首页首屏后的信息摘要，移动端会自动回到单列。"
   :code="compactCode"
   :setup="featureGridSetup"
@@ -64,11 +64,11 @@ Feature Grid 用于展示产品能力、服务价值或作品特点，是品牌�
   <YFeatureGrid :features="compactFeatures" />
 </DocDemo>
 
-## Feature Grid API {#feature-grid-api}
+## 接口说明 Feature Grid API {#feature-grid-api}
 
 <ComponentApiSection name="YFeatureGrid" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 每个功能项都应有明确 `title` 和 `description`，不要只用图标或编号表达含义。
 - `meta` 适合放编号或短标签，不能作为唯一说明。

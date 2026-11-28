@@ -48,7 +48,7 @@ describe('YVirtualTree', () => {
     expect(wrapper.classes()).toContain('yok-virtual-tree')
     expect(tree.attributes('data-virtualized')).toBe('true')
     expect(tree.attributes('aria-label')).toBe('Large component tree')
-    expect(tree.attributes('aria-setsize')).toBe('60')
+    expect(wrapper.get('[role="treeitem"]').attributes('aria-setsize')).toBe('60')
     expect(wrapper.findAll('[role="treeitem"]').map((item) => item.text())).toEqual([
       'Node 1',
       'Node 2',
@@ -92,7 +92,7 @@ describe('YVirtualTree', () => {
     expect(wrapper.emitted('update:selectedKey')?.[0]).toEqual(['button'])
     expect(wrapper.emitted('select')?.[0]).toEqual([{ node: nestedNodes[0].children?.[0], key: 'button' }])
 
-    await wrapper.get('[aria-label="Check Core"]').trigger('click')
+    await wrapper.get('[aria-label="勾选 Core"]').trigger('click')
 
     expect(wrapper.emitted('update:checkedKeys')?.[0]).toEqual([['core', 'button', 'tree']])
     expect(wrapper.emitted('check')?.[0][0]).toMatchObject({
@@ -100,7 +100,7 @@ describe('YVirtualTree', () => {
       checked: true
     })
 
-    await wrapper.get('[aria-label="Expand Product"]').trigger('click')
+    await wrapper.get('[aria-label="展开 Product"]').trigger('click')
 
     expect(wrapper.emitted('update:expandedKeys')?.[0]).toEqual([['core', 'product']])
     expect(wrapper.emitted('toggle')?.[0]).toEqual([{ node: nestedNodes[1], key: 'product', expanded: true }])
@@ -125,7 +125,7 @@ describe('YVirtualTree', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Expand Remote folder"]').trigger('click')
+    await wrapper.get('[aria-label="展开 Remote folder"]').trigger('click')
 
     expect(load).toHaveBeenCalledWith({ key: 'remote', label: 'Remote folder' })
 
@@ -136,7 +136,7 @@ describe('YVirtualTree', () => {
       'Remote folder',
       'Remote child'
     ])
-    expect(wrapper.get('[aria-label="Collapse Remote folder"]').find('svg').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="折叠 Remote folder"]').find('svg').exists()).toBe(true)
     expect(wrapper.emitted('load')?.[0]).toEqual([{
       node: { key: 'remote', label: 'Remote folder' },
       key: 'remote',

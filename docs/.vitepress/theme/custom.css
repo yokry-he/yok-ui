@@ -1,34 +1,49 @@
-:root {
+:root,
+.docs-theme-scope {
   --yok-doc-edge-space: 48px;
   --yok-doc-column-gap: 36px;
-  --yok-doc-sidebar-width: 300px;
-  --yok-doc-toc-width: 244px;
-  --vp-c-brand-1: #147a65;
-  --vp-c-brand-2: #1a8d76;
-  --vp-c-brand-3: #4fb99f;
-  --vp-c-brand-soft: #e8fbf5;
-  --vp-c-bg: var(--yok-color-surface);
+  --yok-doc-sidebar-width: var(--yok-docs-sidebar-width, 300px);
+  --yok-doc-toc-width: var(--yok-docs-toc-width, 244px);
+  --vp-home-hero-name-color: var(--yok-color-primary);
+  --vp-c-brand-1: var(--yok-semantic-text-link, var(--yok-color-primary));
+  --vp-c-brand-2: var(--yok-semantic-action-primary-hover, var(--yok-color-primary));
+  --vp-c-brand-3: var(--yok-color-primary);
+  --vp-c-brand-soft: var(--yok-color-primarySoft);
+  --vp-c-bg: var(--yok-semantic-page-background, var(--yok-color-surface));
+  --vp-c-bg-soft: var(--yok-color-surfaceMuted);
+  --vp-c-bg-elv: var(--yok-semantic-surface-raised, var(--yok-color-surface));
+  --vp-code-block-bg: var(--yok-semantic-code-background, var(--yok-color-surfaceMuted));
   --vp-c-bg-alt: var(--yok-color-surfaceMuted);
   --vp-c-text-1: var(--yok-color-text);
   --vp-c-text-2: var(--yok-color-textMuted);
   --vp-c-divider: var(--yok-color-border);
-  --vp-font-family-base:
+  --vp-font-family-base: var(
+    --yok-font-family,
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+    sans-serif
+  );
   --vp-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --vp-button-brand-bg: var(--yok-color-primary);
-  --vp-button-brand-hover-bg: #116f5b;
-  --vp-button-brand-active-bg: #0f614f;
-  --vp-button-brand-text: #fff;
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-bg: var(--yok-semantic-action-primary-active, var(--yok-color-primary));
+  --vp-button-brand-text: var(--yok-semantic-action-primary-text, #fff);
+  --vp-button-brand-hover-text: var(--vp-button-brand-text);
+  --vp-button-brand-active-text: var(--vp-button-brand-text);
+}
+
+.docs-theme-scope[data-gradient-theme] {
+  background-color: var(--yok-semantic-page-background);
+  background-image: var(--yok-semantic-page-image);
 }
 
 html {
-  overflow-x: hidden;
+  /* `hidden` creates a scroll container and breaks VitePress's sticky local navigation. */
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   background:
     linear-gradient(90deg, rgba(54, 198, 163, 0.05) 1px, transparent 1px),
     linear-gradient(180deg, rgba(124, 199, 255, 0.05) 1px, transparent 1px),
@@ -37,8 +52,24 @@ body {
 }
 
 .VPNav {
-  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--yok-color-border);
+}
+
+/* 窄屏菜单按视口固定定位；给其祖先加滤镜会把定位范围缩到导航栏高度。 */
+@media (min-width: 768px) {
+  .VPNav {
+    backdrop-filter: blur(14px);
+  }
+}
+
+@media (max-width: 959px) {
+  .VPLocalNav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--vp-c-bg) 94%, transparent);
+    backdrop-filter: blur(14px);
+  }
 }
 
 .VPNavBar .divider {
@@ -359,6 +390,10 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.docs-theme-scope[data-gradient-theme] :is(.docs-card, .docs-panel, .doc-demo) {
+  background-image: var(--yok-semantic-surface-image);
+}
+
 .docs-panel,
 .docs-card,
 .demo-box,
@@ -603,8 +638,12 @@ body {
 }
 
 .doc-demo__preview {
-  overflow-x: hidden;
+  overflow-x: auto;
   background: var(--yok-color-surface);
+}
+
+.doc-demo__preview .yok-select {
+  max-width: 100%;
 }
 
 .doc-demo__source-bar {
@@ -989,7 +1028,7 @@ body {
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
-  background: #f5f7fa;
+  background: var(--vp-code-block-bg);
   border-top: 1px solid var(--yok-color-border);
 }
 
@@ -1004,7 +1043,7 @@ body {
 .doc-demo__code code {
   display: grid;
   min-width: max-content;
-  color: #334155;
+  color: var(--yok-semantic-code-text, var(--yok-color-text));
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
   line-height: 1.75;
@@ -1023,8 +1062,8 @@ body {
   display: inline-flex;
   justify-content: flex-end;
   border-right: 1px solid color-mix(in srgb, var(--yok-color-border) 72%, transparent);
-  background: #f5f7fa;
-  color: #94a3b8;
+  background: var(--vp-code-block-bg);
+  color: var(--yok-color-textMuted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   user-select: none;
@@ -1559,7 +1598,11 @@ body {
 
 .component-page-toc__section-link {
   display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   align-items: center;
+  overflow: hidden;
   min-height: 26px;
   border-left: 3px solid transparent;
   color: var(--yok-color-textMuted);
@@ -1571,12 +1614,15 @@ body {
 }
 
 .component-page-toc__section-link span {
+  min-width: 0;
+  flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .component-page-toc__section-link em {
+  flex: 0 0 auto;
   margin-left: 6px;
   color: var(--yok-color-primary);
   font-size: 11px;
@@ -1703,8 +1749,11 @@ body {
 }
 
 .component-page-toc__section-link:hover,
-.component-page-toc__section-link:focus-visible {
+.component-page-toc__section-link:focus-visible,
+.component-page-toc__section-link.is-active {
   border-left-color: var(--yok-color-primary);
+  background: color-mix(in srgb, var(--yok-color-primarySoft) 66%, transparent);
+  color: var(--yok-color-primary);
 }
 
 .catalog-metrics strong,
@@ -8663,9 +8712,15 @@ body {
 
 .api-table__header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(180px, 260px);
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
   gap: 12px;
   align-items: end;
+}
+
+.api-table__heading {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
 }
 
 .api-table__header h3,
@@ -8689,9 +8744,11 @@ body {
 
 .api-table__meta {
   display: flex;
+  grid-column: 1 / -1;
+  grid-row: 2;
   flex-wrap: wrap;
   gap: 6px;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .api-table__meta span {
@@ -8706,6 +8763,8 @@ body {
 
 .api-table__search {
   display: grid;
+  grid-column: 2;
+  grid-row: 1;
   gap: 6px;
   min-width: 0;
 }
@@ -8741,7 +8800,7 @@ body {
 .api-table table {
   display: table;
   margin: 0;
-  min-width: min(720px, 100%);
+  min-width: 720px;
   table-layout: fixed;
   width: 100%;
 }
@@ -9524,13 +9583,101 @@ body {
   .catalog-jump-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .catalog-route-lanes,
+  .catalog-route-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live-example-matrix__layout,
+  .live-example-matrix__hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live-example-matrix__score {
+    justify-self: start;
+  }
+
+  .live-example-matrix__metrics,
+  .live-example-matrix__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
 
+  .api-table {
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .api-table__header {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .api-table__meta {
+    justify-content: flex-start;
+  }
+
+  .api-table__search {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+  }
+
+  .doc-demo__preview,
+  .doc-demo__footer {
+    padding: 18px;
+  }
+
+  .live-example-matrix__hero,
+  .live-example-matrix__metrics,
+  .live-example-matrix__filters,
+  .live-example-matrix__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live-example-matrix__row-score,
+  .live-example-matrix__row-scenarios {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .live-example-matrix__row-main strong,
+  .live-example-matrix__row-main span,
+  .live-example-matrix__row-main small,
+  .live-example-matrix__row-score strong,
+  .live-example-matrix__row-score span,
+  .live-example-matrix__row-scenarios strong,
+  .live-example-matrix__row-scenarios span {
+    white-space: normal;
+  }
+
   .catalog-hero {
     gap: 20px;
     padding: 0;
+  }
+
+  .docs-card-grid,
+  .catalog-route-lanes,
+  .catalog-route-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .version-history__hero,
+  .version-history__entry-header,
+  .version-history__items,
+  .version-history__packages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .version-history__filters {
+    justify-content: flex-start;
+  }
+
+  .version-history__entry-header strong {
+    justify-self: start;
   }
 
   .catalog-jump-nav__link {
@@ -9692,4 +9839,19 @@ body {
   .release-dashboard__promotion-item span {
     flex-basis: auto;
   }
+}
+
+.yok-home-page {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 0 clamp(20px, 4vw, 64px) 48px;
+}
+
+.yok-home-page > h2 {
+  margin-block: 32px 16px;
+  font-size: 22px;
+  font-weight: 650;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

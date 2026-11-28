@@ -27,6 +27,7 @@ describe('YMessage', () => {
     expect(wrapper.attributes('aria-atomic')).toBe('true')
     expect(wrapper.text()).toContain('Saved')
     expect(wrapper.text()).toContain('Settings updated.')
+    expect(wrapper.get('button').attributes('aria-label')).toBe('关闭消息')
 
     await wrapper.get('button').trigger('click')
 
@@ -60,6 +61,7 @@ describe('message service', () => {
     expect(document.body.querySelector('[data-yok-message-stack]')).not.toBeNull()
     expect(document.body.textContent).toContain('Saved')
     expect(document.body.textContent).toContain('Theme tokens updated.')
+    expect(document.body.querySelector('button')?.getAttribute('aria-label')).toBe('关闭消息')
 
     handle.close()
 

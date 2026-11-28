@@ -207,14 +207,14 @@ describe('DocDemo source quality', () => {
     expect(summary.nextQueue.every((item) => item.checks.some((check) => !check.passed))).toBe(true)
     expect(select).toMatchObject({
       docs: '/components/select',
-      title: 'Select',
+      title: '选择器 Select',
       status: 'complete'
     })
     expect(select?.demoCount).toBeGreaterThan(0)
     expect(select?.checks.every((check) => check.passed)).toBe(true)
     expect(menu).toMatchObject({
       docs: '/components/menu',
-      title: 'Menu',
+      title: '菜单 Menu',
       status: 'complete',
       demoCount: 3,
       completeHandoffCount: 3
@@ -222,7 +222,7 @@ describe('DocDemo source quality', () => {
     expect(menu?.checks.every((check) => check.passed)).toBe(true)
     expect(calendar).toMatchObject({
       docs: '/components/calendar',
-      title: 'Calendar',
+      title: '日历 Calendar',
       status: 'complete',
       demoCount: 3,
       completeHandoffCount: 3
@@ -230,7 +230,7 @@ describe('DocDemo source quality', () => {
     expect(calendar?.checks.every((check) => check.passed)).toBe(true)
     expect(carousel).toMatchObject({
       docs: '/components/carousel',
-      title: 'Carousel',
+      title: '走马灯 Carousel',
       status: 'complete',
       demoCount: 4,
       completeHandoffCount: 4
@@ -238,7 +238,7 @@ describe('DocDemo source quality', () => {
     expect(carousel?.checks.every((check) => check.passed)).toBe(true)
     expect(notification).toMatchObject({
       docs: '/components/notification',
-      title: 'Notification',
+      title: '通知 Notification',
       status: 'complete',
       demoCount: 3,
       completeHandoffCount: 3
@@ -246,7 +246,7 @@ describe('DocDemo source quality', () => {
     expect(notification?.checks.every((check) => check.passed)).toBe(true)
     expect(anchor).toMatchObject({
       docs: '/components/anchor',
-      title: 'Anchor',
+      title: '锚点 Anchor',
       status: 'complete',
       demoCount: 3,
       completeHandoffCount: 3
@@ -254,7 +254,7 @@ describe('DocDemo source quality', () => {
     expect(anchor?.checks.every((check) => check.passed)).toBe(true)
     expect(schemaForm).toMatchObject({
       docs: '/components/schema-form',
-      title: 'Schema Form',
+      title: '结构化表单 Schema Form',
       status: 'complete',
       demoCount: 3,
       completeHandoffCount: 3
@@ -262,7 +262,7 @@ describe('DocDemo source quality', () => {
     expect(schemaForm?.checks.every((check) => check.passed)).toBe(true)
     expect(fieldArray).toMatchObject({
       docs: '/components/field-array',
-      title: 'Field Array',
+      title: '字段数组 Field Array',
       status: 'complete',
       demoCount: 3,
       completeHandoffCount: 3
@@ -270,7 +270,7 @@ describe('DocDemo source quality', () => {
     expect(fieldArray?.checks.every((check) => check.passed)).toBe(true)
     expect(layout).toMatchObject({
       docs: '/components/layout',
-      title: 'Layout',
+      title: '布局 Layout',
       status: 'complete',
       demoCount: 3,
       completeHandoffCount: 3
@@ -278,7 +278,7 @@ describe('DocDemo source quality', () => {
     expect(layout?.checks.every((check) => check.passed)).toBe(true)
     expect(affix).toMatchObject({
       docs: '/components/affix',
-      title: 'Affix',
+      title: '固钉 Affix',
       status: 'complete',
       demoCount: 3,
       completeHandoffCount: 3

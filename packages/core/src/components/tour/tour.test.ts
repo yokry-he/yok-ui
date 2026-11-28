@@ -1,6 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YTour from './YTour.vue'
 
 enableAutoUnmount(afterEach)
@@ -100,7 +101,7 @@ describe('YTour', () => {
 
     await nextTick()
 
-    expect(document.body.textContent).toContain('No tour steps')
+    expect(document.body.textContent).toContain('暂无引导步骤')
     expect(document.body.textContent).toContain('Skip guide')
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
@@ -108,5 +109,26 @@ describe('YTour', () => {
 
     expect(wrapper.emitted('update:open')?.[0]).toEqual([false])
     expect(wrapper.emitted('close')).toHaveLength(1)
+  })
+
+  it('uses provider locale actions and keeps explicit action copy', async () => {
+    const wrapper = mount({
+      setup() {
+        return () => h(YConfigProvider, { locale: 'ja-JP' }, () => h(YTour, {
+          open: true,
+          steps: tourSteps,
+          current: 0,
+          nextText: '继续查看'
+        }))
+      }
+    })
+
+    await nextTick()
+
+    const portal = wrapper.get('.yok-config-provider__portal')
+
+    expect(portal.get<HTMLButtonElement>('[data-tour-next]').text()).toBe('继续查看')
+    expect(portal.get('.yok-tour__button--ghost').text()).toBe('前へ')
+    expect(portal.get('.yok-tour__close').attributes('aria-label')).toBe('スキップ')
   })
 })

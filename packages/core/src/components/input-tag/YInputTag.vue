@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 import { useYokConfig, type YokConfigSize } from '../config-provider'
 
 defineOptions({
@@ -59,6 +59,8 @@ const emit = defineEmits<{
 }>()
 
 const yokConfig = useYokConfig()
+const uid = useId()
+const fieldId = computed(() => props.id || uid)
 const draft = ref(props.inputValue)
 const inputElement = ref<HTMLInputElement | null>(null)
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
@@ -103,15 +105,15 @@ function clearDraft() {
 
 function validateNextTag(value: string) {
   if (!value) {
-    return 'Tag cannot be empty.'
+    return yokConfig.t('inputTag.empty')
   }
 
   if (!props.allowDuplicate && props.modelValue.includes(value)) {
-    return 'Tag already exists.'
+    return yokConfig.t('inputTag.duplicate')
   }
 
   if (maxReached.value) {
-    return `Maximum ${props.max} tags.`
+    return yokConfig.t('inputTag.limit', { max: props.max! })
   }
 
   const validationResult = props.validateTag?.(value, props.modelValue)
@@ -121,7 +123,7 @@ function validateNextTag(value: string) {
   }
 
   if (validationResult === false) {
-    return 'Tag is invalid.'
+    return yokConfig.t('inputTag.invalid')
   }
 
   return ''
@@ -167,6 +169,8 @@ function removeTag(index: number) {
 }
 
 function handleKeydown(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229) return
+
   if (event.key === 'Enter') {
     event.preventDefault()
     addTag()
@@ -187,7 +191,7 @@ function focusInput() {
 
 <template>
   <div class="yok-input-tag" :class="[`yok-input-tag--${resolvedSize}`, { 'yok-input-tag--disabled': disabled }]">
-    <label v-if="label" class="yok-input-tag__label" :for="id || undefined">{{ label }}</label>
+    <label v-if="label" class="yok-input-tag__label" :for="fieldId">{{ label }}</label>
     <div
       class="yok-input-tag__field"
       :class="{ 'yok-input-tag__field--invalid': hasInvalidState }"
@@ -198,15 +202,15 @@ function focusInput() {
         <button
           class="yok-input-tag__remove yok-focus-ring"
           type="button"
-          :aria-label="`Remove ${tag}`"
+          :aria-label="yokConfig.t('inputTag.remove', { tag })"
           :disabled="disabled"
-          @click.stop="removeTag(index)"
+          @click.stop="removeTag(index); focusInput()"
         >
-          x
+          ×
         </button>
       </span>
       <input
-        :id="id || undefined"
+        :id="fieldId"
         ref="inputElement"
         class="yok-input-tag__control yok-focus-ring"
         :value="draft"
@@ -214,13 +218,13 @@ function focusInput() {
         :disabled="disabled"
         :aria-label="inputAriaLabel"
         :aria-invalid="hasInvalidState ? 'true' : 'false'"
-        :aria-describedby="ariaDescribedby || undefined"
+        :aria-describedby="[ariaDescribedby, helperText && uid + '-hint'].filter(Boolean).join(' ') || undefined"
         @input="updateDraft"
         @keydown="handleKeydown"
         @focus="$emit('focus', $event)"
         @blur="$emit('blur', $event)"
       />
-      <span v-if="helperText" class="yok-input-tag__helper" :role="error ? 'alert' : undefined">
+      <span v-if="helperText" :id="uid + '-hint'" class="yok-input-tag__helper" :role="error ? 'alert' : undefined">
         {{ helperText }}
       </span>
     </div>
@@ -229,7 +233,9 @@ function focusInput() {
 
 <style scoped>
 .yok-input-tag {
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--yok-space-2);
   color: var(--yok-color-text);
 }
@@ -244,7 +250,8 @@ function focusInput() {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--yok-space-2);
-  min-height: 40px;
+  min-height: var(--yok-semantic-control-min-height, 38px);
+  box-sizing: border-box;
   width: 100%;
   border: 1px solid var(--yok-color-border);
   border-radius: var(--yok-radius-md);
@@ -271,8 +278,9 @@ function focusInput() {
   min-height: 26px;
   border: 1px solid color-mix(in srgb, var(--yok-color-primary) 18%, var(--yok-color-border));
   border-radius: var(--yok-radius-sm);
-  background: color-mix(in srgb, var(--yok-color-primary) 8%, var(--yok-color-surface));
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
+  gap: 8px;
   font-size: 13px;
   font-weight: 650;
 }
@@ -305,7 +313,7 @@ function focusInput() {
 .yok-input-tag__control {
   flex: 1 1 96px;
   min-width: 80px;
-  height: 30px;
+  height: 24px;
   border: 0;
   outline: 0;
   background: transparent;
@@ -343,7 +351,7 @@ function focusInput() {
 }
 
 .yok-input-tag--sm .yok-input-tag__field {
-  min-height: 34px;
+  min-height: 32px;
 }
 
 .yok-input-tag--sm .yok-input-tag__tag {
@@ -352,7 +360,7 @@ function focusInput() {
 }
 
 .yok-input-tag--lg .yok-input-tag__field {
-  min-height: 46px;
+  min-height: 44px;
 }
 
 .yok-input-tag--lg .yok-input-tag__tag {

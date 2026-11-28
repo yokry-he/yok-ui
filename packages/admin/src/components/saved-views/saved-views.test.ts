@@ -33,7 +33,7 @@ describe('YSavedViews', () => {
     })
 
     expect(wrapper.attributes('aria-label')).toBe('Component saved views')
-    expect(wrapper.text()).toContain('Pinned')
+    expect(wrapper.text()).toContain('已置顶')
     expect(wrapper.text()).toContain('Release queue')
     expect(wrapper.text()).toContain('Beta components ready for review')
     expect(wrapper.text()).toContain('8')

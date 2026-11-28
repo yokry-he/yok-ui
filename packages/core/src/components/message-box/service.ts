@@ -1,4 +1,11 @@
 import { createApp, h, reactive } from 'vue'
+import {
+  createYokConfigContext,
+  resolveYokLocale,
+  translateYokLocale,
+  yokConfigInjectionKey,
+  type YokLocaleInput
+} from '../config-provider'
 import YMessageBox, { type YMessageBoxTone, type YMessageBoxVariant } from './YMessageBox.vue'
 
 export type YMessageBoxAction = 'confirm' | 'cancel' | 'close'
@@ -12,6 +19,7 @@ export interface YMessageBoxOptions {
   id?: string
   title?: string
   message?: string
+  locale?: YokLocaleInput
   tone?: YMessageBoxTone
   variant?: YMessageBoxVariant
   confirmText?: string
@@ -39,6 +47,7 @@ type NormalizedMessageBoxOptions = Required<
     | 'id'
     | 'title'
     | 'message'
+    | 'locale'
     | 'tone'
     | 'variant'
     | 'confirmText'
@@ -56,6 +65,7 @@ type NormalizedMessageBoxOptions = Required<
     | 'id'
     | 'title'
     | 'message'
+    | 'locale'
     | 'tone'
     | 'variant'
     | 'confirmText'
@@ -83,10 +93,10 @@ interface MessageBoxInstance {
   reject: (result: YMessageBoxResult) => void
 }
 
-const DEFAULT_CONFIRM_TEXT: Record<YMessageBoxVariant, string> = {
-  alert: 'OK',
-  confirm: 'Confirm',
-  prompt: 'Confirm'
+const DEFAULT_CONFIRM_KEY: Record<YMessageBoxVariant, string> = {
+  alert: 'messageBox.ok',
+  confirm: 'common.confirm',
+  prompt: 'common.confirm'
 }
 
 let seed = 0
@@ -98,22 +108,26 @@ function canUseDom() {
 
 function normalizeOptions(input: MessageBoxInput, variant: YMessageBoxVariant = 'alert'): NormalizedMessageBoxOptions {
   const raw = typeof input === 'string' ? { message: input } : input
+  const locale = resolveYokLocale(raw.locale ?? 'zh-CN')
+  const t = (key: string) => translateYokLocale(locale, key)
+  const resolvedVariant = raw.variant ?? variant
 
   return {
     ...raw,
     id: raw.id ?? `yok-message-box-${++seed}`,
-    title: raw.title ?? (variant === 'prompt' ? 'Input required' : 'Notice'),
+    title: raw.title ?? (variant === 'prompt' ? t('messageBox.inputRequired') : t('messageBox.notice')),
     message: raw.message ?? '',
+    locale,
     tone: raw.tone ?? (variant === 'confirm' ? 'warning' : 'info'),
-    variant: raw.variant ?? variant,
-    confirmText: raw.confirmText ?? DEFAULT_CONFIRM_TEXT[raw.variant ?? variant],
-    cancelText: raw.cancelText ?? 'Cancel',
+    variant: resolvedVariant,
+    confirmText: raw.confirmText ?? t(DEFAULT_CONFIRM_KEY[resolvedVariant]),
+    cancelText: raw.cancelText ?? t('common.cancel'),
     closeOnOverlay: raw.closeOnOverlay ?? variant === 'alert' ? true : false,
     closeOnEscape: raw.closeOnEscape ?? true,
     promptValue: raw.promptValue ?? '',
-    promptLabel: raw.promptLabel ?? 'Input',
+    promptLabel: raw.promptLabel ?? t('messageBox.input'),
     promptPlaceholder: raw.promptPlaceholder ?? '',
-    inputErrorMessage: raw.inputErrorMessage ?? 'Please enter a valid value.'
+    inputErrorMessage: raw.inputErrorMessage ?? t('messageBox.invalidInput')
   }
 }
 
@@ -233,6 +247,7 @@ export function openMessageBox(input: MessageBoxInput): Promise<YMessageBoxResul
     name: 'YMessageBoxServiceItem',
     render() {
       return h(YMessageBox, {
+        teleportTo: container,
         open: state.open,
         title: state.title,
         message: state.message,
@@ -265,6 +280,7 @@ export function openMessageBox(input: MessageBoxInput): Promise<YMessageBoxResul
     }
   })
 
+  app.provide(yokConfigInjectionKey, createYokConfigContext({ locale: options.locale }))
   app.mount(host)
 
   instances.push({

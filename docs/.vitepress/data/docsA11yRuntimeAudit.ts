@@ -12,6 +12,7 @@ export type DocsA11yRuntimeIssueCode =
   | 'missing-navigation'
   | 'missing-live-example'
   | 'horizontal-overflow'
+  | 'mobile-local-nav-not-sticky'
   | 'console-error'
   | 'client-shell'
 
@@ -25,6 +26,11 @@ export interface DocsA11yOverflowElement {
 export interface DocsA11yRuntimeMetrics {
   bodyOverflow: boolean
   overflowingElements: DocsA11yOverflowElement[]
+  localNavPresent?: boolean
+  localNavSticky?: boolean
+  localNavPosition?: string
+  localNavTop?: number
+  scrollTop?: number
 }
 
 export interface DocsA11yRuntimeConsoleMessage {
@@ -57,6 +63,7 @@ export interface DocsA11yRuntimeAuditResult {
   viewportId: DocsA11yAuditViewport['id']
   priority: DocsA11yAuditTarget['priority']
   checked: DocsA11yAuditCheck[]
+  metrics?: DocsA11yRuntimeMetrics
   passed: boolean
   issues: DocsA11yRuntimeIssue[]
 }
@@ -170,6 +177,18 @@ export function auditDocsA11yRuntimeTarget(input: DocsA11yRuntimeAuditInput): Do
 
       issues.push(createIssue('horizontal-overflow', `${input.target.route} overflows horizontally at ${input.viewportId}.${detail}`, 'high'))
     }
+
+    if (
+      input.viewportId === 'mobile'
+      && input.metrics?.localNavPresent
+      && input.metrics.localNavSticky === false
+    ) {
+      issues.push(createIssue(
+        'mobile-local-nav-not-sticky',
+        `${input.target.route} 的移动端页面导航在滚动后没有保持吸顶。`,
+        'high'
+      ))
+    }
   }
 
   const consoleErrors = (input.consoleMessages ?? []).filter((message) =>
@@ -191,6 +210,7 @@ export function auditDocsA11yRuntimeTarget(input: DocsA11yRuntimeAuditInput): Do
     viewportId: input.viewportId,
     priority: input.target.priority,
     checked: Array.from(checked),
+    metrics: input.metrics,
     passed: issues.length === 0,
     issues
   }

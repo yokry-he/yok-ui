@@ -131,20 +131,20 @@ const menuCode = [
 ].join('\n')
 </script>
 
-# Bulk Action Bar
+# 批量操作栏 Bulk Action Bar / 批量操作菜单 Bulk Action Menu
 
 Bulk Action Bar 用于后台列表页的批量选择反馈和操作区。它参考 Ant Design、Element Plus、Naive UI 等组件库中“表格选择后出现批量动作”的模式，把选中数量、动作按钮和清空选择拆成一个可复用组件。
 
 组件不直接管理表格数据，只通过 `selectedRowKeys` 和事件与业务层协作。这样它既可以放进 `YDataTable` 的 `bulkActions` 插槽，也可以放在 `YCrudLayout` 的 footer 或自定义列表工具区。
 
-::: tip TIP
+::: tip 提示 TIP
 `YBulkActionBar` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Selected row actions {#bulk-action-bar-selected-row-actions}
+## 已选行操作 Selected row actions {#bulk-action-bar-selected-row-actions}
 
 <DocDemo
-  title="Selected row actions"
+  title="已选行操作 Selected row actions"
   description="批量操作条只消费 selectedRowKeys 和 actions，业务层负责真正的提交、清空和状态记录。"
   :code="basicCode"
   :setup="bulkActionSetup"
@@ -160,10 +160,10 @@ Bulk Action Bar 用于后台列表页的批量选择反馈和操作区。它参�
   <p class="demo-note">{{ message }}</p>
 </DocDemo>
 
-## Menu {#bulk-action-bar-menu}
+## 菜单 Menu {#bulk-action-bar-menu}
 
 <DocDemo
-  title="Grouped action menu"
+  title="分组操作菜单 Grouped action menu"
   description="菜单版本适合批量动作较多的场景，可按业务域分组，并对危险操作做二次确认。"
   :code="menuCode"
   :setup="bulkActionSetup"
@@ -180,10 +180,10 @@ Bulk Action Bar 用于后台列表页的批量选择反馈和操作区。它参�
   <p class="demo-note">{{ message }}</p>
 </DocDemo>
 
-## With Data Table {#bulk-action-bar-with-data-table}
+## 组合使用 With Data Table {#bulk-action-bar-with-data-table}
 
 <DocDemo
-  title="Data table selection"
+  title="数据表格选择 Data table selection"
   description="放进 Data Table 的 bulkActions 插槽时，批量条会跟随表格选择状态同步。"
   :code="tableCode"
   :setup="bulkActionSetup"
@@ -209,13 +209,13 @@ Bulk Action Bar 用于后台列表页的批量选择反馈和操作区。它参�
   </YDataTable>
 </DocDemo>
 
-## Bulk Action Bar API {#bulk-action-bar-api}
+## 接口说明 Bulk Action Bar API {#bulk-action-bar-api}
 
 <ComponentApiSection name="YBulkActionBar" />
 
 <ComponentApiSection name="YBulkActionMenu" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 外层使用 `role="status"` 和 `aria-live="polite"` 宣告选中状态变化。
 - 批量动作与清空操作都使用原生 `button`。

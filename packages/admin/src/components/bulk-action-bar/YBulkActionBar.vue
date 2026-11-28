@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YBulkActionBar'
@@ -30,8 +31,6 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   actions: () => [],
   title: '',
-  clearText: 'Clear',
-  ariaLabel: 'Bulk actions'
 })
 
 const emit = defineEmits<{
@@ -41,7 +40,10 @@ const emit = defineEmits<{
 
 const selectedCount = computed(() => props.selectedRowKeys.length)
 const hasSelection = computed(() => selectedCount.value > 0)
-const summaryText = computed(() => props.title || `${selectedCount.value} selected`)
+const { adminText, commonText } = useAdminLocale()
+const resolvedClearText = computed(() => commonText(props.clearText, 'common.clear'))
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '批量操作'))
+const summaryText = computed(() => props.title || `已选择 ${selectedCount.value} 项`)
 
 function getActionClass(action: YBulkActionItem) {
   return [
@@ -68,7 +70,7 @@ function handleAction(action: YBulkActionItem) {
     class="yok-bulk-action-bar"
     role="status"
     aria-live="polite"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
     :data-empty="hasSelection ? undefined : 'true'"
   >
     <div class="yok-bulk-action-bar__summary">
@@ -97,7 +99,7 @@ function handleAction(action: YBulkActionItem) {
         :disabled="!hasSelection"
         @click="$emit('clear')"
       >
-        {{ clearText }}
+        {{ resolvedClearText }}
       </button>
     </div>
   </section>

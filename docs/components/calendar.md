@@ -1,5 +1,5 @@
 ---
-title: Calendar
+title: 日历 Calendar
 description: 月视图日历，支持受控日期、面板切换、禁用日期和日期格自定义。
 ---
 
@@ -53,19 +53,19 @@ const dateCellCode = [
 ].join('\n')
 </script>
 
-# Calendar
+# 日历 Calendar
 
 Calendar 用于展示一个月内的日期选择、档期查看或轻量日程入口。Yok UI 的实现参考 Element Plus 的受控月历、范围/禁用日期思路，以及 Ant Design Calendar 的月视图和日期格定制能力，先提供更适合文档和后台场景的轻量基础版本。
 
-::: tip TIP
+::: tip 提示 TIP
 `YCalendar` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic calendar {#calendar-basic-calendar}
+## 基础用法 Basic calendar {#calendar-basic-calendar}
 
 <DocDemo
   id="demo-basic-calendar"
-  title="Basic calendar"
+  title="基础用法 Basic calendar"
   description="使用 YYYY-MM-DD 字符串作为选中值，方便和表单、路由查询参数和接口字段保持一致。"
   :code="basicCode"
   :setup="calendarSetup"
@@ -77,11 +77,11 @@ Calendar 用于展示一个月内的日期选择、档期查看或轻量日程�
   </div>
 </DocDemo>
 
-## Disabled dates {#calendar-disabled-dates}
+## 禁用日期 Disabled dates {#calendar-disabled-dates}
 
 <DocDemo
   id="demo-disabled-dates"
-  title="Disabled dates"
+  title="禁用日期 Disabled dates"
   description="disabledDate 用于禁用周末、不可预约日期或服务不可用日期，禁用格会使用原生 disabled。"
   :code="disabledCode"
   :setup="calendarSetup"
@@ -97,11 +97,11 @@ Calendar 用于展示一个月内的日期选择、档期查看或轻量日程�
   </div>
 </DocDemo>
 
-## Date cell {#calendar-date-cell}
+## 日期 Date cell {#calendar-date-cell}
 
 <DocDemo
   id="demo-date-cell"
-  title="Date cell"
+  title="日期 Date cell"
   description="dateCell slot 适合展示轻量标记、发布日期或状态点；复杂日程详情应进入抽屉或详情页。"
   :code="dateCellCode"
   :setup="calendarSetup"
@@ -115,17 +115,17 @@ Calendar 用于展示一个月内的日期选择、档期查看或轻量日程�
   </YCalendar>
 </DocDemo>
 
-## Usage Notes {#calendar-usage-notes}
+## 使用说明 Usage notes {#calendar-usage-notes}
 
 - `modelValue` 使用 `YYYY-MM-DD` 字符串，方便和表单、路由查询参数和后端接口保持一致。
 - `panel-change` 只表示当前显示月份变化，不会自动修改选中日期。
 - `dateCell` 适合展示少量标记；复杂日程列表应跳转到单独的日程页或抽屉详情。
 
-## Calendar API {#calendar-api}
+## 接口说明 Calendar API {#calendar-api}
 
 <ComponentApiSection name="YCalendar" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 日历主体使用 `role="grid"`，星期头使用 `role="columnheader"`。
 - 日期格使用原生 `button`，可通过 Tab 聚焦，Enter 或 Space 触发选择。

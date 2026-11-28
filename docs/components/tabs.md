@@ -49,18 +49,18 @@ function handleClose(value: string) {
 }
 </script>
 
-# Tabs
+# 标签页 Tabs
 
 Tabs 用于在同一上下文中切换内容，是主流组件库文档和产品设置页的常用组件。当前版本补齐了 WAI-ARIA Tabs 模式要求的 roving tabindex、方向键导航、自动/手动激活、tab 与 panel 关联，以及接近 Element Plus / Ant Design 的 line、card、segment 三种视觉形态。
 
-::: tip TIP
+::: tip 提示 TIP
 `YTabs` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Context switch {#tabs-context-switch}
+## 上下文切换 Context switch {#tabs-context-switch}
 
 <DocDemo
-  title="Context switch"
+  title="上下文切换 Context switch"
   description="适合平级内容切换，不适合承载跨页面导航；manual 模式下方向键只移动焦点，Enter 或 Space 激活。"
   :code="code"
   :setup="setup"
@@ -84,11 +84,11 @@ Tabs 用于在同一上下文中切换内容，是主流组件库文档和产品
   <p v-if="closedTab" class="docs-muted">Close requested: {{ closedTab }}</p>
 </DocDemo>
 
-## Tabs API {#tabs-api}
+## 接口说明 Tabs API {#tabs-api}
 
 <ComponentApiSection name="YTabs" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - Tabs 使用 tablist / tab / tabpanel 语义表达平级内容切换。
 - Horizontal 模式使用 Left / Right，Vertical 模式使用 Up / Down；Home / End 跳到首尾可用 tab。

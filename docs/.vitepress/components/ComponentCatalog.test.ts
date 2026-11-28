@@ -17,5 +17,9 @@ describe('ComponentCatalog evidence labels', () => {
     const responsiveStyles = styles.slice(styles.indexOf('@media (max-width: 960px)'))
 
     expect(responsiveStyles).toMatch(/\.catalog-hero\s*{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s)
+    expect(responsiveStyles).toContain('.catalog-route-grid')
+    expect(responsiveStyles).toMatch(
+      /\.docs-card-grid,[\s\S]*?\.catalog-route-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/
+    )
   })
 })

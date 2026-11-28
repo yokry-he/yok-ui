@@ -29,8 +29,8 @@ describe('LiveExampleEventLog', () => {
     })
 
     expect(wrapper.get('#live-example-event-log').attributes('aria-live')).toBe('polite')
-    expect(wrapper.text()).toContain('Event log')
-    expect(wrapper.text()).toContain('2 captured')
+    expect(wrapper.text()).toContain('事件日志')
+    expect(wrapper.text()).toContain('已捕获 2 条')
     expect(wrapper.text()).toContain('YButton')
     expect(wrapper.text()).toContain('@click')
     expect(wrapper.text()).toContain('YSelect')
@@ -52,7 +52,7 @@ describe('LiveExampleEventLog', () => {
       }
     })
 
-    expect(wrapper.text()).toContain('Waiting')
+    expect(wrapper.text()).toContain('等待事件')
     expect(wrapper.text()).toContain('点击按钮、切换输入、选择菜单或触发组件事件后')
     expect(wrapper.find('ol').exists()).toBe(false)
     expect(wrapper.findAll('.live-example-runner__event-actions button').every((button) => button.attributes('disabled') !== undefined)).toBe(true)

@@ -68,12 +68,15 @@ const skeletonStyle = computed(() => ({
   display: grid;
   width: var(--yok-skeleton-width, 100%);
   min-width: 0;
+  max-width: 100%;
   gap: var(--yok-space-2);
 }
 
 .yok-skeleton__line,
 .yok-skeleton__block {
   display: block;
+  box-sizing: border-box;
+  max-width: 100%;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--yok-color-border) 68%, transparent);
   background:
@@ -119,13 +122,21 @@ const skeletonStyle = computed(() => ({
   border-radius: 999px;
 }
 
-.yok-skeleton--circle.yok-skeleton--sm .yok-skeleton__block {
+.yok-skeleton--circle.yok-skeleton--sm {
   width: var(--yok-skeleton-width, 32px);
+}
+
+.yok-skeleton--circle.yok-skeleton--sm .yok-skeleton__block {
+  width: 100%;
   height: var(--yok-skeleton-height, 32px);
 }
 
-.yok-skeleton--circle.yok-skeleton--lg .yok-skeleton__block {
+.yok-skeleton--circle.yok-skeleton--lg {
   width: var(--yok-skeleton-width, 56px);
+}
+
+.yok-skeleton--circle.yok-skeleton--lg .yok-skeleton__block {
+  width: 100%;
   height: var(--yok-skeleton-height, 56px);
 }
 

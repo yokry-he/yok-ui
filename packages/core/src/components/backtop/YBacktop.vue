@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YBacktop'
@@ -20,13 +21,15 @@ const emit = defineEmits<{
 }>()
 
 const visible = ref(false)
+const yokConfig = useYokConfig()
 
 function syncVisible() {
   visible.value = window.scrollY >= props.visibilityHeight
 }
 
 function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' })
   emit('click')
 }
 
@@ -45,8 +48,8 @@ onBeforeUnmount(() => {
     v-show="visible"
     class="yok-backtop yok-focus-ring"
     type="button"
-    aria-label="Back to top"
-    :style="{ right: `${right}px`, bottom: `${bottom}px` }"
+    :aria-label="yokConfig.t('backtop.label')"
+    :style="{ right: `calc(${right}px + env(safe-area-inset-right, 0px))`, bottom: `calc(${bottom}px + env(safe-area-inset-bottom, 0px))` }"
     @click="scrollToTop"
   >
     ↑

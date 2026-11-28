@@ -71,7 +71,8 @@ watch(() => props.indeterminate, syncIndeterminate, { flush: 'post' })
   display: inline-grid;
   grid-template-columns: 20px minmax(0, 1fr);
   gap: var(--yok-space-2);
-  align-items: start;
+  min-height: 24px;
+  align-items: center;
   color: var(--yok-color-text);
   cursor: pointer;
 }
@@ -96,14 +97,15 @@ watch(() => props.indeterminate, syncIndeterminate, { flush: 'post' })
     border-color var(--yok-motion-fast);
 }
 
-.yok-checkbox__input:checked + .yok-checkbox__box {
+.yok-checkbox__input:is(:checked, [aria-checked="mixed"]) + .yok-checkbox__box {
+  background-image: var(--yok-components-button-primary-image, none);
   border-color: var(--yok-color-primary);
-  background: var(--yok-color-primary);
-  color: white;
+  background-color: var(--yok-color-primary);
+  color: var(--yok-semantic-action-primary-text, white);
 }
 
 .yok-checkbox__input:focus-visible + .yok-checkbox__box {
-  outline: 3px solid color-mix(in srgb, var(--yok-color-primary) 35%, transparent);
+  outline: var(--yok-semantic-focus-ring-width, 2px) solid var(--yok-semantic-focus-ring-color, var(--yok-color-primary));
   outline-offset: 2px;
 }
 
@@ -125,5 +127,8 @@ watch(() => props.indeterminate, syncIndeterminate, { flush: 'post' })
 .yok-checkbox--disabled {
   cursor: not-allowed;
   opacity: 0.58;
+}
+@media (pointer: coarse) {
+  .yok-checkbox { min-height: 44px; }
 }
 </style>

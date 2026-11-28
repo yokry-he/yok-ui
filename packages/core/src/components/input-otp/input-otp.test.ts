@@ -7,6 +7,14 @@ import YFormItem from '../form-item/YFormItem.vue'
 import YInputOtp from './YInputOtp.vue'
 
 describe('YInputOtp', () => {
+  it('默认使用中文验证码可访问名称', () => {
+    const wrapper = mount(YInputOtp)
+    const inputs = wrapper.findAll('input')
+
+    expect(wrapper.get('[role="group"]').attributes('aria-label')).toBe('验证码')
+    expect(inputs[0].attributes('aria-label')).toBe('验证码第 1 位')
+  })
+
   it('splits the model value into single-character inputs and emits joined values', async () => {
     const wrapper = mount(YInputOtp, {
       props: {
@@ -21,7 +29,7 @@ describe('YInputOtp', () => {
     expect(inputs).toHaveLength(4)
     expect(inputs[0].element.value).toBe('1')
     expect(inputs[1].element.value).toBe('2')
-    expect(inputs[0].attributes('aria-label')).toBe('Verification code digit 1')
+    expect(inputs[0].attributes('aria-label')).toBe('Verification code第 1 位')
 
     await inputs[2].setValue('3')
 

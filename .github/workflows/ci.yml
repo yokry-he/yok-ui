@@ -15,7 +15,7 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -34,17 +34,36 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run unit tests
-        run: pnpm test
-
       - name: Run type checks
         run: pnpm typecheck
 
       - name: Build packages
         run: pnpm build
 
+      - name: Run unit tests
+        run: pnpm test
+
       - name: Build documentation
         run: pnpm docs:build
+
+      - name: Audit documentation in desktop and mobile Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm --filter @yok-ui/docs preview --port 4173 > /tmp/yok-ui-docs-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:4173/components/ > /dev/null; then
+              break
+            fi
+            if ! kill -0 "$preview_pid" 2>/dev/null; then
+              cat /tmp/yok-ui-docs-preview.log
+              exit 1
+            fi
+            sleep 1
+          done
+          DOCS_A11Y_BASE_URL=http://127.0.0.1:4173 pnpm docs:a11y:runtime
 
       - name: Verify publishable package artifacts
         run: pnpm release:verify

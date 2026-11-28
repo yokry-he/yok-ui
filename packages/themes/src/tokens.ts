@@ -318,7 +318,9 @@ export type YokThemeName =
 export interface YokThemeMeta {
   name: YokThemeName
   label: string
+  labelEn: string
   description: string
+  colorScheme: 'light' | 'dark'
   primary: string
   surface: string
 }
@@ -326,85 +328,109 @@ export interface YokThemeMeta {
 export const builtinThemes: YokThemeMeta[] = [
   {
     name: 'yok-light',
-    label: 'Light',
+    label: '清爽',
+    labelEn: 'Light',
     description: '清爽可爱的默认主题。',
+    colorScheme: 'light',
     primary: yokLight.color.primary,
     surface: yokLight.color.surface
   },
   {
     name: 'yok-clean',
-    label: 'Clean',
+    label: '纯净',
+    labelEn: 'Clean',
     description: '更克制、适合后台工作台的主题。',
+    colorScheme: 'light',
     primary: yokClean.color.primary,
     surface: yokClean.color.surface
   },
   {
     name: 'yok-candy',
-    label: 'Candy',
+    label: '糖果',
+    labelEn: 'Candy',
     description: '更柔和的糖果粉主题，保持 AA 对比度。',
+    colorScheme: 'light',
     primary: yokCandy.color.primary,
     surface: yokCandy.color.surface
   },
   {
     name: 'yok-mint',
-    label: 'Mint',
+    label: '薄荷',
+    labelEn: 'Mint',
     description: '薄荷绿色主题，适合清爽可爱的默认延展。',
+    colorScheme: 'light',
     primary: yokMint.color.primary,
     surface: yokMint.color.surface
   },
   {
     name: 'yok-ocean',
-    label: 'Ocean',
+    label: '海洋',
+    labelEn: 'Ocean',
     description: '偏蓝绿的产品文档主题，适合技术站点。',
+    colorScheme: 'light',
     primary: yokOcean.color.primary,
     surface: yokOcean.color.surface
   },
   {
     name: 'yok-sakura',
-    label: 'Sakura',
+    label: '樱花',
+    labelEn: 'Sakura',
     description: '樱花粉主题，适合品牌页和轻量组件展示。',
+    colorScheme: 'light',
     primary: yokSakura.color.primary,
     surface: yokSakura.color.surface
   },
   {
     name: 'yok-lavender',
-    label: 'Lavender',
+    label: '薰衣草',
+    labelEn: 'Lavender',
     description: '薰衣草紫主题，保持柔和但避免低对比。',
+    colorScheme: 'light',
     primary: yokLavender.color.primary,
     surface: yokLavender.color.surface
   },
   {
     name: 'yok-sunrise',
-    label: 'Sunrise',
+    label: '日出',
+    labelEn: 'Sunrise',
     description: '暖日出主题，用于营销感更强的页面。',
+    colorScheme: 'light',
     primary: yokSunrise.color.primary,
     surface: yokSunrise.color.surface
   },
   {
     name: 'yok-forest',
-    label: 'Forest',
+    label: '森林',
+    labelEn: 'Forest',
     description: '深绿工作台主题，适合数据和后台页面。',
+    colorScheme: 'light',
     primary: yokForest.color.primary,
     surface: yokForest.color.surface
   },
   {
     name: 'yok-ink',
-    label: 'Ink',
+    label: '墨夜',
+    labelEn: 'Ink',
     description: '深色阅读主题，用于夜间和代码优先场景。',
+    colorScheme: 'dark',
     primary: yokInk.color.primary,
     surface: yokInk.color.surface
   },
   {
     name: 'yok-peach',
-    label: 'Peach',
+    label: '蜜桃',
+    labelEn: 'Peach',
     description: '蜜桃暖色主题，适合轻量产品页。',
+    colorScheme: 'light',
     primary: yokPeach.color.primary,
     surface: yokPeach.color.surface
   },
   {
     name: 'yok-slate',
-    label: 'Slate',
+    label: '雾蓝',
+    labelEn: 'Slate',
     description: '冷静灰蓝主题，适合企业后台和 API 文档。',
+    colorScheme: 'light',
     primary: yokSlate.color.primary,
     surface: yokSlate.color.surface
   }

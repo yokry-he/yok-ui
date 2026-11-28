@@ -16,6 +16,26 @@ describe('YMention', () => {
     document.body.innerHTML = ''
   })
 
+  it('uses the active locale for default input and suggestion messages', async () => {
+    const wrapper = mount(YMention, {
+      props: {
+        modelValue: '@missing',
+        options: []
+      },
+      attachTo: document.body
+    })
+
+    const textarea = wrapper.get('textarea')
+
+    expect(textarea.attributes('placeholder')).toBe('输入 @ 提及成员')
+    expect(textarea.attributes('aria-label')).toBe('成员提及')
+
+    await textarea.trigger('focus')
+    await nextTick()
+
+    expect(wrapper.get('[role="status"]').text()).toBe('无匹配成员')
+  })
+
   it('opens suggestions when typing a mention token and emits search', async () => {
     const wrapper = mount(YMention, {
       props: {
@@ -36,7 +56,7 @@ describe('YMention', () => {
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['Please review @ad'])
     expect(wrapper.emitted('search')?.[0]).toEqual(['ad', '@'])
-    expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('Assignee note suggestions')
+    expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('Assignee note的成员建议')
     expect(wrapper.findAll('[role="option"]')).toHaveLength(1)
     expect(wrapper.get('[role="option"]').text()).toContain('Ada Lovelace')
   })
@@ -76,6 +96,11 @@ describe('YMention', () => {
 
     expect(wrapper.find('[role="listbox"]').exists()).toBe(true)
     expect(textarea.attributes('aria-activedescendant')).toContain('ada')
+
+    textarea.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true }))
+    await nextTick()
+    expect(wrapper.emitted('select')).toBeUndefined()
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(true)
 
     await textarea.trigger('keydown', { key: 'ArrowDown' })
     expect(textarea.attributes('aria-activedescendant')).toContain('grace')

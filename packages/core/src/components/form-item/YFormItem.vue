@@ -88,13 +88,13 @@ defineExpose({
   >
     <label v-if="label" class="yok-form-item__label" :for="fieldId || undefined">
       <span>{{ label }}</span>
-      <span v-if="required" aria-hidden="true">*</span>
+      <span v-if="required" class="yok-form-item__required" aria-hidden="true">*</span>
     </label>
     <div class="yok-form-item__control">
       <slot v-bind="slotState" />
     </div>
     <p v-if="resolvedError" :id="messageId" class="yok-form-item__message" role="alert">{{ resolvedError }}</p>
-    <p v-else-if="hint" class="yok-form-item__hint">{{ hint }}</p>
+    <p v-else-if="hint" :id="messageId" class="yok-form-item__hint">{{ hint }}</p>
   </div>
 </template>
 
@@ -114,7 +114,7 @@ defineExpose({
   font-weight: 750;
 }
 
-.yok-form-item__label span:last-child {
+.yok-form-item__required {
   color: var(--yok-color-danger);
 }
 
@@ -129,7 +129,7 @@ defineExpose({
 }
 
 .yok-form-item--label-grid .yok-form-item__label {
-  min-height: 38px;
+  min-height: var(--yok-semantic-control-min-height, 38px);
   align-items: center;
 }
 

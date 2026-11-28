@@ -33,6 +33,20 @@ describe('time helpers', () => {
 })
 
 describe('YTimePicker', () => {
+  it('uses the active locale for default input, trigger and dialog labels', async () => {
+    const wrapper = mount(YTimePicker)
+
+    expect(wrapper.get('input').attributes('placeholder')).toBe('请选择时间')
+    expect(wrapper.get('.yok-time-picker__trigger').attributes('aria-label')).toBe('打开时间选择器')
+
+    await wrapper.get('input').trigger('click')
+
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('选择时间')
+    expect(wrapper.findAll('[role="listbox"]')[0].attributes('aria-label')).toBe('小时')
+    expect(wrapper.findAll('[role="listbox"]')[1].attributes('aria-label')).toBe('分钟')
+    expect(wrapper.get('.yok-time-picker__confirm').text()).toBe('确定时间')
+  })
+
   it('opens a time dialog from the input', async () => {
     const wrapper = mount(YTimePicker, {
       props: {
@@ -45,7 +59,7 @@ describe('YTimePicker', () => {
     await wrapper.get('input').trigger('click')
 
     expect(wrapper.get('input').attributes('aria-expanded')).toBe('true')
-    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('Choose time')
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('选择时间')
     expect(wrapper.get('[role="dialog"]').attributes('style')).toContain('position: fixed')
     expect(wrapper.findAll('[role="listbox"]')).toHaveLength(2)
     expect(wrapper.findAll('[role="option"]').some((option) => option.text() === '30')).toBe(true)
@@ -77,7 +91,7 @@ describe('YTimePicker', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Clear time"]').trigger('click')
+    await wrapper.get('[aria-label="清空时间"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([''])
     expect(wrapper.emitted('clear')).toHaveLength(1)
@@ -100,7 +114,7 @@ describe('YTimePicker', () => {
     expect(wrapper.get('#release-time-error').attributes('role')).toBe('alert')
 
     await input.trigger('click')
-    await wrapper.get('[aria-label="Close time picker"]').trigger('click')
+    await wrapper.get('[aria-label="关闭时间选择器"]').trigger('click')
 
     expect(wrapper.emitted('visibleChange')).toEqual([[true], [false]])
   })

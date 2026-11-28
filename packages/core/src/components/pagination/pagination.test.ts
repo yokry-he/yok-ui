@@ -15,6 +15,9 @@ describe('YPagination', () => {
     const buttons = wrapper.findAll('button')
 
     expect(buttons.length).toBeGreaterThan(1)
+    expect(wrapper.get('nav').attributes('aria-label')).toBe('分页导航')
+    expect(buttons[0].text()).toBe('上一页')
+    expect(buttons.at(-1)?.text()).toBe('下一页')
 
     await buttons[buttons.length - 1].trigger('click')
 
@@ -69,5 +72,15 @@ describe('YPagination', () => {
     })
 
     expect(wrapper.find('nav').exists()).toBe(false)
+  })
+
+  it('筛选后按剩余页数显示并从有效页向前翻页', async () => {
+    const wrapper = mount(YPagination, { props: { page: 7, pageSize: 2, total: 14 } })
+    await wrapper.setProps({ total: 4 })
+    expect(wrapper.get('[aria-current="page"]').text()).toBe('2')
+    await wrapper.get('button').trigger('click')
+    expect(wrapper.emitted('update:page')).toEqual([[1]])
+    await wrapper.setProps({ pageSize: 0 })
+    expect(wrapper.get('[aria-current="page"]').text()).toBe('1')
   })
 })

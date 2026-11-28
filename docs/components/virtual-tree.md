@@ -134,20 +134,20 @@ async function reloadRemoteCore() {
 }
 </script>
 
-# Virtual Tree
+# 虚拟化树 Virtual Tree
 
 Virtual Tree 是面向大量节点的 Core 组件入口。它复用 `YTree` 的语义、选择、勾选、懒加载和键盘行为，但默认开启固定行高虚拟滚动，适合资源目录、权限树、组件分类和远程节点浏览。
 
 Element Plus 将 Tree V2 作为独立大数据树组件；Yok UI 也提供独立 `YVirtualTree`，让用户不必记住 `YTree virtualized`、`virtualHeight`、`virtualItemHeight` 和 `virtualOverscan` 的组合参数。
 
-::: tip TIP
+::: tip 提示 TIP
 `YVirtualTree` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Large taxonomy {#virtual-tree-large-taxonomy}
+## 大数据量 Large taxonomy {#virtual-tree-large-taxonomy}
 
 <DocDemo
-  title="Large taxonomy"
+  title="大数据量 Large taxonomy"
   description="固定高度虚拟窗口只渲染视口附近节点，同时保留 tree/treeitem 语义和 aria-posinset。"
   :code="basicCode"
   :setup="setup"
@@ -165,10 +165,10 @@ Element Plus 将 Tree V2 作为独立大数据树组件；Yok UI 也提供独立
   <p class="demo-note">{{ lastSelect }}</p>
 </DocDemo>
 
-## Checkable virtual tree {#virtual-tree-checkable-virtual-tree}
+## 可勾选虚拟树 Checkable virtual tree {#virtual-tree-checkable-virtual-tree}
 
 <DocDemo
-  title="Checkable virtual tree"
+  title="可勾选虚拟树 Checkable virtual tree"
   description="大量权限节点也可以保留勾选状态和键盘路径，适合后台授权和资源范围选择。"
   :code="checkableCode"
   :setup="setup"
@@ -186,10 +186,10 @@ Element Plus 将 Tree V2 作为独立大数据树组件；Yok UI 也提供独立
   <p class="demo-note">{{ lastCheck }}</p>
 </DocDemo>
 
-## Lazy virtual tree {#virtual-tree-lazy-virtual-tree}
+## 懒加载 Lazy virtual tree {#virtual-tree-lazy-virtual-tree}
 
 <DocDemo
-  title="Lazy virtual tree"
+  title="懒加载 Lazy virtual tree"
   description="异步节点和 reloadNode 可以继续使用，适合远程资源树和按需加载目录。"
   :code="lazyCode"
   :setup="setup"
@@ -210,11 +210,11 @@ Element Plus 将 Tree V2 作为独立大数据树组件；Yok UI 也提供独立
   </div>
 </DocDemo>
 
-## Virtual Tree API {#virtual-tree-api}
+## 接口说明 Virtual Tree API {#virtual-tree-api}
 
 <ComponentApiSection name="YVirtualTree" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - Virtual Tree 继续使用 `role="tree"` / `role="treeitem"`、`aria-level`、`aria-posinset` 和 `aria-setsize`。
 - `height` 应给出明确数值，避免虚拟窗口无法计算可见节点数量。

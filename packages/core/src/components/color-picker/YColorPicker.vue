@@ -165,7 +165,7 @@ function clearValue() {
         :style="{ '--yok-color-picker-value': previewColorValue }"
       >
         <span class="yok-color-picker__swatch-text" aria-hidden="true"></span>
-        <span v-if="showText" class="yok-color-picker__trigger-text">{{ normalizedValue || 'No color' }}</span>
+        <span v-if="showText" class="yok-color-picker__trigger-text">{{ normalizedValue || yokConfig.t('colorPicker.noColor') }}</span>
         <input
           :id="nativeInputId"
           class="yok-color-picker__native"
@@ -173,7 +173,7 @@ function clearValue() {
           :value="colorInputValue"
           :disabled="disabled"
           :aria-labelledby="label ? labelId : undefined"
-          :aria-label="label ? undefined : ariaLabel || 'Choose color'"
+          :aria-label="label ? undefined : ariaLabel || yokConfig.t('colorPicker.choose')"
           :aria-invalid="hasInvalidState ? 'true' : 'false'"
           :aria-describedby="describedBy"
           @input="handleColorInput"
@@ -191,7 +191,7 @@ function clearValue() {
         :placeholder="placeholder"
         :disabled="disabled"
         :aria-labelledby="label ? labelId : undefined"
-        :aria-label="label ? undefined : ariaLabel || 'Color value'"
+        :aria-label="label ? undefined : ariaLabel || yokConfig.t('colorPicker.value')"
         :aria-invalid="hasInvalidState ? 'true' : 'false'"
         :aria-describedby="describedBy"
         @input="handleTextInput"
@@ -203,14 +203,14 @@ function clearValue() {
         class="yok-color-picker__clear yok-focus-ring"
         type="button"
         :disabled="disabled || !modelValue"
-        aria-label="Clear color"
+        :aria-label="yokConfig.t('colorPicker.clear')"
         @click="clearValue"
       >
-        Clear
+        {{ yokConfig.t('common.clear') }}
       </button>
     </div>
 
-    <div v-if="normalizedPresets.length" class="yok-color-picker__presets" role="group" aria-label="Preset colors">
+    <div v-if="normalizedPresets.length" class="yok-color-picker__presets" role="group" :aria-label="yokConfig.t('colorPicker.presets')">
       <button
         v-for="preset in normalizedPresets"
         :key="preset"
@@ -218,25 +218,25 @@ function clearValue() {
         type="button"
         :disabled="disabled"
         :style="{ '--yok-color-picker-preset': preset }"
-        :aria-label="`Select ${preset}`"
+        :aria-label="yokConfig.t('colorPicker.selectPreset', { color: preset })"
         :aria-pressed="normalizedValue === preset ? 'true' : 'false'"
         @click="commitValue(preset)"
       />
     </div>
 
-    <output v-if="showValue" class="yok-color-picker__value">{{ normalizedValue || 'No color selected' }}</output>
+    <output v-if="showValue" class="yok-color-picker__value">{{ normalizedValue || yokConfig.t('colorPicker.noColorSelected') }}</output>
     <span v-if="error" :id="errorId" class="yok-color-picker__error" role="alert">{{ error }}</span>
     <span v-else-if="isTextInvalid" :id="helpId" class="yok-color-picker__error" role="alert">
-      Use a HEX color like #14B8A6
+      {{ yokConfig.t('colorPicker.invalidHex') }}
     </span>
   </div>
 </template>
 
 <style scoped>
 .yok-color-picker {
-  --yok-color-picker-trigger-height: 38px;
+  --yok-color-picker-trigger-height: var(--yok-semantic-control-min-height, 38px);
   --yok-color-picker-swatch-width: 42px;
-  --yok-color-picker-text-min-height: 38px;
+  --yok-color-picker-text-min-height: var(--yok-semantic-control-min-height, 38px);
   --yok-color-picker-font-size: 13px;
   display: grid;
   gap: var(--yok-space-2);
@@ -263,9 +263,7 @@ function clearValue() {
 }
 
 .yok-color-picker--compact.yok-color-picker--medium {
-  --yok-color-picker-trigger-height: 34px;
   --yok-color-picker-swatch-width: 38px;
-  --yok-color-picker-text-min-height: 34px;
 }
 
 .yok-color-picker--compact.yok-color-picker--large {

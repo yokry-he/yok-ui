@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { YButton, YInput, YSelect } from '@yok-ui/core'
 import type { YSelectValue } from '@yok-ui/core'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YSearchPanel'
@@ -22,8 +24,6 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  submitText: 'Search',
-  resetText: 'Reset'
 })
 
 const emit = defineEmits<{
@@ -31,6 +31,10 @@ const emit = defineEmits<{
   search: [value: Record<string, string>]
   reset: []
 }>()
+
+const { commonText } = useAdminLocale()
+const resolvedSubmitText = computed(() => commonText(props.submitText, 'common.search'))
+const resolvedResetText = computed(() => commonText(props.resetText, 'common.reset'))
 
 function normalizeFieldValue(value: YSelectValue) {
   return Array.isArray(value) ? value[0] ?? '' : value
@@ -71,8 +75,8 @@ function resetFields() {
       </template>
     </div>
     <div class="yok-search-panel__actions">
-      <YButton type="submit" variant="primary">{{ submitText }}</YButton>
-      <YButton type="button" variant="ghost" @click="resetFields">{{ resetText }}</YButton>
+      <YButton type="submit" variant="primary">{{ resolvedSubmitText }}</YButton>
+      <YButton type="button" variant="ghost" @click="resetFields">{{ resolvedResetText }}</YButton>
       <slot name="actions" />
     </div>
   </form>

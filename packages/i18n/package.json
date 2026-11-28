@@ -1,0 +1,58 @@
+{
+  "name": "@yok-ui/i18n",
+  "version": "0.2.0",
+  "description": "Yok UI 与 Vue I18n 的可选响应式桥接包。",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "vue3",
+    "vue-i18n",
+    "internationalization",
+    "yok-ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yokry-he/yok-ui.git",
+    "directory": "packages/i18n"
+  },
+  "homepage": "https://github.com/yokry-he/yok-ui/tree/main/packages/i18n#readme",
+  "bugs": {
+    "url": "https://github.com/yokry-he/yok-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly --outDir dist --skipLibCheck",
+    "typecheck": "vue-tsc --noEmit --skipLibCheck"
+  },
+  "peerDependencies": {
+    "@yok-ui/core": "^0.2.0",
+    "vue": "^3.5.0",
+    "vue-i18n": "^11.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue-i18n": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@yok-ui/core": "workspace:*"
+  }
+}

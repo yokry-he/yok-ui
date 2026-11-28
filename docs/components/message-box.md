@@ -76,18 +76,18 @@ async function deleteDraft() {
 </template>`
 </script>
 
-# Message Box
+# 消息框 Message Box
 
 Message Box 用于需要 Promise 结果的确认流程，例如发布、删除、离开页面和输入确认。它覆盖 `alert`、`confirm`、`prompt` 三种常见路线；复杂表单和长内容仍应使用 `YModal`。
 
-::: tip TIP
+::: tip 提示 TIP
 `YMessageBox` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Confirm {#message-box-confirm}
+## 确认操作 Confirm {#message-box-confirm}
 
 <DocDemo
-  title="Confirm"
+  title="确认操作 Confirm"
   description="适合中风险操作。确认、取消和关闭会回到同一个受控 open 状态。"
   :code="confirmCode"
   :setup="confirmSetup"
@@ -109,10 +109,10 @@ Message Box 用于需要 Promise 结果的确认流程，例如发布、删除�
   />
 </DocDemo>
 
-## Prompt {#message-box-prompt}
+## 输入确认 Prompt {#message-box-prompt}
 
 <DocDemo
-  title="Prompt"
+  title="输入确认 Prompt"
   description="适合需要用户输入少量文本再继续的确认流程。"
   :code="promptCode"
   :setup="promptSetup"
@@ -135,10 +135,10 @@ Message Box 用于需要 Promise 结果的确认流程，例如发布、删除�
   />
 </DocDemo>
 
-## Service API {#message-box-service-api}
+## 服务接口 Service API {#message-box-service-api}
 
 <DocDemo
-  title="Promise service"
+  title="Promise 服务 Promise service"
   description="确认 resolve，取消或关闭 reject，适合和业务 mutation 串联。"
   :code="serviceCode"
   :usage="['messageBox.confirm', 'messageBox.prompt', 'destroyAll']"
@@ -148,7 +148,7 @@ Message Box 用于需要 Promise 结果的确认流程，例如发布、删除�
 
 `messageBox.alert()`、`messageBox.confirm()` 和 `messageBox.prompt()` 都返回 Promise。确认时 resolve `{ action: 'confirm' }`；取消或关闭时 reject `{ action: 'cancel' }` 或 `{ action: 'close' }`。`messageBox.destroyAll()` 会关闭所有待处理弹窗，并以 close action 拒绝未完成 Promise。
 
-## Usage notes {#message-box-usage-notes}
+## 使用说明 Usage notes {#message-box-usage-notes}
 
 - 需要用户必须做决定的流程使用 `confirm`；只提示信息使用 `alert`；需要少量输入后继续使用 `prompt`。
 - 危险操作应设置 `tone="danger"`，使用明确的标题和不可逆说明，并关闭遮罩误触关闭。
@@ -156,11 +156,11 @@ Message Box 用于需要 Promise 结果的确认流程，例如发布、删除�
 - `prompt` 只适合短文本输入。多字段表单、文件上传或复杂内容应使用 `YModal`。
 - service API 只接收安全文本配置，不支持传入任意 HTML 字符串。
 
-## Message Box API {#message-box-api}
+## 接口说明 Message Box API {#message-box-api}
 
 <ComponentApiSection name="YMessageBox" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 弹窗使用 `dialog` 或 `alertdialog`，并设置 `aria-modal`、`aria-labelledby` 和 `aria-describedby`。
 - 打开后焦点进入弹窗，Tab / Shift + Tab 保持在弹窗内部。

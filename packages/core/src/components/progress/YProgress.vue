@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YProgress'
@@ -18,14 +19,16 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  label: 'Progress',
+  label: '',
   tone: 'primary',
   size: 'md',
   showValue: true,
   striped: false
 })
 
-const normalizedValue = computed(() => Math.min(100, Math.max(0, props.value)))
+const yokConfig = useYokConfig()
+const resolvedLabel = computed(() => props.label || yokConfig.t('progress.label'))
+const normalizedValue = computed(() => Math.min(100, Math.max(0, props.value || 0)))
 const formattedValue = computed(() => `${Math.round(normalizedValue.value)}%`)
 const progressStyle = computed(() => ({
   '--yok-progress-value': `${normalizedValue.value}%`
@@ -42,14 +45,14 @@ const progressStyle = computed(() => ({
     ]"
     :style="progressStyle"
   >
-    <div v-if="label || showValue" class="yok-progress__header">
-      <span v-if="label" class="yok-progress__label">{{ label }}</span>
+    <div v-if="resolvedLabel || showValue" class="yok-progress__header">
+      <span v-if="resolvedLabel" class="yok-progress__label">{{ resolvedLabel }}</span>
       <span v-if="showValue" class="yok-progress__value">{{ formattedValue }}</span>
     </div>
     <div
       class="yok-progress__track"
       role="progressbar"
-      :aria-label="label || 'Progress'"
+      :aria-label="resolvedLabel"
       aria-valuemin="0"
       aria-valuemax="100"
       :aria-valuenow="Math.round(normalizedValue)"
@@ -84,15 +87,14 @@ const progressStyle = computed(() => ({
 
 .yok-progress__label {
   min-width: 0;
-  overflow: hidden;
+  overflow-wrap: anywhere;
   color: var(--yok-color-text);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .yok-progress__value {
   flex: none;
-  color: var(--yok-progress-color, var(--yok-color-primary));
+  color: var(--yok-color-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .yok-progress__track {

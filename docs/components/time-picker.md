@@ -17,7 +17,7 @@ const basicCode = [
   '</' + 'script>',
   '',
   '<template>',
-  '  <YTimePicker v-model="startTime" label="Start time" />',
+  '  <YTimePicker v-model="startTime" label="开始时间" />',
   '</template>'
 ].join('\n')
 
@@ -28,7 +28,7 @@ const meetingTime = ref('10:00')`
 
 const stepCode = [
   '<template>',
-  '  <YTimePicker v-model="meetingTime" label="Meeting time" :minute-step="15" />',
+  '  <YTimePicker v-model="meetingTime" label="会议时间" :minute-step="15" />',
   '</template>'
 ].join('\n')
 
@@ -47,8 +47,8 @@ const disabledCode = [
   '<template>',
   '  <YTimePicker',
   '    v-model="reviewTime"',
-  '    label="Review time"',
-  '    placeholder="Before 18:00"',
+  '    label="评审时间"',
+  '    placeholder="18:00 前"',
   '    :minute-step="30"',
   '    :disabled-time="disableAfterWork"',
   '  />',
@@ -67,8 +67,8 @@ const validationCode = [
   '  <YTimePicker',
   '    id="release-required-time"',
   '    v-model="requiredTime"',
-  '    label="Release time"',
-  '    placeholder="Required before release"',
+  '    label="发布时间"',
+  '    placeholder="发布前必须填写"',
   '    aria-describedby="release-required-time-help"',
   '    :minute-step="15"',
   '    :error="requiredTimeError"',
@@ -90,53 +90,53 @@ function handleRequiredTimeChange(value: string) {
 }
 </script>
 
-# Time Picker
+# 时间选择器 Time Picker
 
 Time Picker 用于选择单个时间，适合排期、预约、发布设置和后台筛选条件。
 
 当前版本使用 `HH:mm` 字符串作为值，支持分钟步长、清空、禁用时间和键盘操作。日期时间组合、秒级选择和时间范围会作为后续增强。
 
-::: tip TIP
+::: tip 提示 TIP
 `YTimePicker` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic time {#time-picker-basic-time}
+## 基础用法 Basic time {#time-picker-basic-time}
 
 <DocDemo
-  title="Basic time"
+  title="基础用法 Basic time"
   description="基础时间选择返回稳定的 HH:mm 字符串，适合表单提交和筛选条件。"
   :code="basicCode"
   :usage="['HH:mm', 'v-model', 'clearable']"
 >
-  <YTimePicker v-model="startTime" label="Start time" />
+  <YTimePicker v-model="startTime" label="开始时间" />
   <p class="demo-note">Selected: {{ startTime }}</p>
 </DocDemo>
 
-## Minute step {#time-picker-minute-step}
+## 分钟步进 Minute step {#time-picker-minute-step}
 
 <DocDemo
-  title="Minute step"
+  title="分钟步进 Minute step"
   description="通过 minuteStep 控制分钟粒度，常用于会议、预约和排班。"
   :code="stepCode"
   :setup="stepSetup"
   :usage="['minuteStep', '15 minutes', 'bounded options']"
 >
-  <YTimePicker v-model="meetingTime" label="Meeting time" :minute-step="15" />
+  <YTimePicker v-model="meetingTime" label="会议时间" :minute-step="15" />
   <p class="demo-note">Selected: {{ meetingTime }}</p>
 </DocDemo>
 
-## Disabled time {#time-picker-disabled-time}
+## 禁用状态 Disabled time {#time-picker-disabled-time}
 
 <DocDemo
-  title="Disabled time"
+  title="禁用状态 Disabled time"
   description="禁用规则适合限制营业时间、值班窗口或发布冻结期。"
   :code="disabledCode"
   :usage="['disabledTime', 'minuteStep', 'change']"
 >
   <YTimePicker
     v-model="reviewTime"
-    label="Review time"
-    placeholder="Before 18:00"
+    label="评审时间"
+    placeholder="18:00 前"
     :minute-step="30"
     :disabled-time="disableAfterWork"
     @change="handleReviewTime"
@@ -144,10 +144,10 @@ Time Picker 用于选择单个时间，适合排期、预约、发布设置和�
   <p class="demo-note">{{ timeState }}</p>
 </DocDemo>
 
-## Form validation {#time-picker-form-validation}
+## 表单校验 Form validation {#time-picker-form-validation}
 
 <DocDemo
-  title="Form validation"
+  title="表单校验 Form validation"
   description="时间字段接入表单校验时，应把帮助文本、错误文本和内部 input 关联起来，并让面板打开关闭可被事件日志复现。"
   :code="validationCode"
   :usage="['id', 'ariaDescribedby', 'error', 'visibleChange']"
@@ -155,8 +155,8 @@ Time Picker 用于选择单个时间，适合排期、预约、发布设置和�
   <YTimePicker
     id="release-required-time"
     v-model="requiredTime"
-    label="Release time"
-    placeholder="Required before release"
+    label="发布时间"
+    placeholder="发布前必须填写"
     aria-describedby="release-required-time-help"
     :minute-step="15"
     :error="requiredTimeError"
@@ -165,7 +165,7 @@ Time Picker 用于选择单个时间，适合排期、预约、发布设置和�
   <p id="release-required-time-help" class="demo-note">Choose a release time before publishing.</p>
 </DocDemo>
 
-## Usage notes {#time-picker-usage-notes}
+## 使用说明 Usage notes {#time-picker-usage-notes}
 
 - 使用 `HH:mm` 字符串可以让时间字段直接进入表单、查询参数和配置文件。
 - `minuteStep` 会影响分钟列的可选项，建议使用能整除 60 的值。
@@ -179,11 +179,11 @@ Time Picker 用于选择单个时间，适合排期、预约、发布设置和�
 - 键盘路径应覆盖打开面板、切换小时、移动分钟、确认当前时间和关闭面板。
 - 当前组件聚焦单时间点；范围时间和日期时间组合后续以独立组件补齐。
 
-## Time Picker API {#time-picker-api}
+## 接口说明 Time Picker API {#time-picker-api}
 
 <ComponentApiSection name="YTimePicker" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 输入框使用原生 `input`，设置 `aria-expanded`、`aria-controls` 和 `aria-haspopup="dialog"`。
 - 时间弹层使用 `role="dialog"`。

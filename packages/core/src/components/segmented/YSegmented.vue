@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useYokConfig } from '../config-provider'
 
 defineOptions({
@@ -48,6 +48,7 @@ const emit = defineEmits<{
   change: [value: YSegmentedValue]
 }>()
 
+const groupId = useId()
 const yokConfig = useYokConfig()
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const normalizedOptions = computed<YSegmentedOption[]>(() =>
@@ -103,7 +104,7 @@ function selectOption(option: YSegmentedOption) {
       <input
         class="yok-segmented__input"
         type="radio"
-        :name="name || undefined"
+        :name="name || groupId"
         :value="option.value"
         :checked="modelValue === option.value"
         :disabled="disabled || option.disabled"
@@ -120,7 +121,9 @@ function selectOption(option: YSegmentedOption) {
 <style scoped>
 .yok-segmented {
   display: inline-flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  max-width: 100%;
   gap: 4px;
   min-width: 0;
   margin: 0;
@@ -160,7 +163,8 @@ function selectOption(option: YSegmentedOption) {
 .yok-segmented__item {
   position: relative;
   display: inline-grid;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 100%;
   min-width: 0;
   place-items: center;
   border-radius: calc(var(--yok-radius-md) - 2px);
@@ -228,7 +232,7 @@ function selectOption(option: YSegmentedOption) {
 }
 
 .yok-segmented--md .yok-segmented__item {
-  min-height: 34px;
+  min-height: calc(var(--yok-semantic-control-min-height, 38px) - 10px);
   padding: 5px 14px;
   font-size: 13px;
 }
@@ -239,15 +243,14 @@ function selectOption(option: YSegmentedOption) {
   font-size: 14px;
 }
 
-.yok-segmented__item:hover:not(.is-disabled) {
+.yok-segmented__item:hover:not(.is-disabled, .is-selected) {
   color: var(--yok-color-text);
-  transform: translateY(-1px);
 }
 
 .yok-segmented__item.is-selected {
-  background: var(--yok-color-surface);
-  color: var(--yok-color-primary);
-  box-shadow: var(--yok-shadow-soft);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-surface));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-primary));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 55%, var(--yok-semantic-action-selected-background, var(--yok-color-surface))), var(--yok-shadow-soft);
 }
 
 .yok-segmented__item.is-disabled,
@@ -256,9 +259,12 @@ function selectOption(option: YSegmentedOption) {
   opacity: 0.56;
 }
 
-.yok-segmented__input:focus-visible + .yok-segmented__content {
-  outline: 3px solid color-mix(in srgb, var(--yok-color-primary) 35%, transparent);
-  outline-offset: 5px;
+.yok-segmented__item:has(.yok-segmented__input:focus-visible) {
+  outline: var(--yok-semantic-focus-ring-width, 3px) solid var(--yok-semantic-focus-ring-color, var(--yok-color-primary));
+  outline-offset: -2px;
   border-radius: inherit;
+}
+@media (pointer: coarse) {
+  .yok-segmented .yok-segmented__item { min-height: 44px; }
 }
 </style>

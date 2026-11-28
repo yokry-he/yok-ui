@@ -18,6 +18,7 @@ import {
   buildReleaseArtifacts,
   inspectPackageTarball,
   inspectPackedManifest,
+  loadReleaseArtifacts,
   parseReleaseVerifyArgs,
   smokeTestTarballs
 } from './package-artifacts.mjs'
@@ -27,6 +28,12 @@ import { releasePackageNames } from './package-graph.mjs'
 const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const publishRoot = resolve(workspaceRoot, 'outputs/publish')
 const iconsPackageDir = resolve(workspaceRoot, 'packages/icons')
+const smokeComponentEntries = [
+  '@yok-ui/core/button',
+  '@yok-ui/product/command-palette',
+  '@yok-ui/admin/data-table',
+  '@yok-ui/brand/brand-hero'
+] as const
 const dependencyFields = [
   'dependencies',
   'optionalDependencies',
@@ -58,7 +65,7 @@ function createPackedFixture() {
     manifest: {
       name: expectedPackage.name,
       version: expectedPackage.version,
-      files: ['dist', 'README.md'],
+      files: ['dist', 'README.md', 'LICENSE'],
       main: './dist/index.cjs',
       module: './dist/index.js',
       types: './dist/index.d.ts',
@@ -73,6 +80,7 @@ function createPackedFixture() {
     entries: [
       'package/package.json',
       'package/README.md',
+      'package/LICENSE',
       'package/dist/index.cjs',
       'package/dist/index.js',
       'package/dist/index.d.ts',
@@ -178,7 +186,12 @@ function createInstalledSmokePackages(
           types: './dist/index.d.ts',
           import: './dist/index.js'
         },
-        ...(hasStyle ? { './style.css': './dist/index.css' } : {})
+        ...(hasStyle ? { './style.css': './dist/index.css' } : {}),
+        ...(
+          ['@yok-ui/core', '@yok-ui/product', '@yok-ui/admin', '@yok-ui/brand'].includes(packageName)
+            ? { './*/style.css': './dist/components/*/style.css' }
+            : {}
+        )
       }
     }
 
@@ -193,6 +206,21 @@ function createInstalledSmokePackages(
     if (hasStyle && broken !== `${packageName}:style`) {
       writeFileSync(resolve(packageDirectory, 'dist/index.css'), ':root {}\n')
     }
+
+    smokeComponentEntries
+      .filter((componentEntry) => componentEntry.startsWith(`${packageName}/`))
+      .forEach((componentEntry) => {
+        const componentSubpath = componentEntry.slice(packageName.length + 1)
+        const componentStylePath = resolve(
+          packageDirectory,
+          'dist/components',
+          componentSubpath,
+          'style.css'
+        )
+
+        mkdirSync(dirname(componentStylePath), { recursive: true })
+        writeFileSync(componentStylePath, `.${componentSubpath} {}\n`)
+      })
   }
 }
 
@@ -228,6 +256,15 @@ describe('inspectPackedManifest', () => {
 
     expect(() => inspectPackedManifest(fixture)).toThrow(
       '@yok-ui/example field README.md target package/README.md is missing from the tarball'
+    )
+  })
+
+  it('rejects a package without its declared MIT license text', () => {
+    const fixture = createPackedFixture()
+    fixture.entries = fixture.entries.filter((entry) => entry !== 'package/LICENSE')
+
+    expect(() => inspectPackedManifest(fixture)).toThrow(
+      '@yok-ui/example field LICENSE target package/LICENSE is missing from the tarball'
     )
   })
 
@@ -813,6 +850,93 @@ describe('buildReleaseArtifacts', () => {
   })
 })
 
+describe('loadReleaseArtifacts', () => {
+  it('loads the previously verified artifact set without rebuilding or repacking', async () => {
+    const outputDir = createPublishDirectory('package-artifacts-load-')
+    const harness = createBuildHarness()
+    const inspected: string[] = []
+
+    try {
+      const builtArtifacts = await buildReleaseArtifacts({
+        outputDir,
+        adapters: harness.adapters
+      })
+      harness.commands.length = 0
+
+      const loadedArtifacts = await loadReleaseArtifacts({
+        outputDir,
+        version: '1.2.3',
+        adapters: {
+          loadReleasePackages: async () => harness.releasePackages,
+          inspectPackageTarball: async ({ tarballPath }: { tarballPath: string }) => {
+            inspected.push(tarballPath)
+            return { manifest: {}, entries: [] }
+          }
+        }
+      })
+
+      expect(loadedArtifacts).toEqual(builtArtifacts)
+      expect(inspected).toEqual(builtArtifacts.map(({ tarballPath }) => tarballPath))
+      expect(harness.commands).toEqual([])
+    } finally {
+      rmSync(outputDir, { recursive: true, force: true })
+    }
+  })
+
+  it('rejects a tarball changed after verification', async () => {
+    const outputDir = createPublishDirectory('package-artifacts-mutated-')
+    const harness = createBuildHarness()
+
+    try {
+      const artifacts = await buildReleaseArtifacts({
+        outputDir,
+        adapters: harness.adapters
+      })
+      writeFileSync(artifacts[0].tarballPath, 'mutated after verification')
+
+      await expect(loadReleaseArtifacts({
+        outputDir,
+        version: '1.2.3',
+        adapters: {
+          loadReleasePackages: async () => harness.releasePackages,
+          inspectPackageTarball: async () => ({ manifest: {}, entries: [] })
+        }
+      })).rejects.toThrow(/bytes|integrity/i)
+    } finally {
+      rmSync(outputDir, { recursive: true, force: true })
+    }
+  })
+
+  it('rejects incomplete manifests and tarball paths outside the verified directory', async () => {
+    const outputDir = createPublishDirectory('package-artifacts-unsafe-')
+    const harness = createBuildHarness()
+
+    try {
+      const artifacts = await buildReleaseArtifacts({
+        outputDir,
+        adapters: harness.adapters
+      })
+      writeFileSync(
+        resolve(outputDir, 'release-artifacts.json'),
+        JSON.stringify([
+          { ...artifacts[0], tarballPath: resolve(outputDir, '..', 'outside.tgz') }
+        ])
+      )
+
+      await expect(loadReleaseArtifacts({
+        outputDir,
+        version: '1.2.3',
+        adapters: {
+          loadReleasePackages: async () => harness.releasePackages,
+          inspectPackageTarball: async () => ({ manifest: {}, entries: [] })
+        }
+      })).rejects.toThrow(/match|inside|child/i)
+    } finally {
+      rmSync(outputDir, { recursive: true, force: true })
+    }
+  })
+})
+
 describe('smokeTestTarballs', () => {
   it('installs registry-shaped tarballs in a clean Vue project', async () => {
     const tarballDirectory = mkdtempSync(resolve(tmpdir(), 'yok-ui-smoke-tarballs-'))
@@ -820,6 +944,8 @@ describe('smokeTestTarballs', () => {
     const commands: Array<Record<string, any>> = []
     let consumerDirectory = ''
     let consumerManifest: Record<string, any> = {}
+    let importProbeSource = ''
+    let appSource = ''
 
     try {
       const result = await smokeTestTarballs({
@@ -836,14 +962,42 @@ describe('smokeTestTarballs', () => {
               createInstalledSmokePackages(options.cwd)
             }
 
+            if (options.command === process.execPath) {
+              importProbeSource = readFileSync(options.args[0], 'utf8')
+            }
+
+            if (options.args.join(' ') === 'exec vite build') {
+              appSource = readFileSync(resolve(options.cwd, 'src/App.vue'), 'utf8')
+            }
+
             return { stdout: '', stderr: '' }
           }
         }
       })
 
       expect(result.importedPackages).toEqual(releasePackageNames)
-      expect(result.typeEntries).toHaveLength(8)
+      expect(result.importedComponentEntries).toEqual([
+        '@yok-ui/core/button',
+        '@yok-ui/product/command-palette',
+        '@yok-ui/admin/data-table',
+        '@yok-ui/brand/brand-hero'
+      ])
+      expect(importProbeSource).toContain('@yok-ui/core/button')
+      expect(importProbeSource).toContain('@yok-ui/product/command-palette')
+      expect(importProbeSource).toContain('@yok-ui/admin/data-table')
+      expect(importProbeSource).toContain('@yok-ui/brand/brand-hero')
+      expect(appSource).toContain("from '@yok-ui/core/button'")
+      expect(appSource).toContain("from '@yok-ui/core/input'")
+      expect(appSource).toContain("import '@yok-ui/core/styles/base.css'")
+      expect(appSource).toContain("import '@yok-ui/core/button/style.css'")
+      expect(appSource).toContain("import '@yok-ui/core/input/style.css'")
+      expect(appSource).not.toContain("import '@yok-ui/core/style.css'")
+      expect(result.typeEntries).toHaveLength(9)
       expect(result.cssEntries).toContain('@yok-ui/core/style.css')
+      expect(result.cssEntries).toContain('@yok-ui/core/button/style.css')
+      expect(result.cssEntries).toContain('@yok-ui/product/command-palette/style.css')
+      expect(result.cssEntries).toContain('@yok-ui/admin/data-table/style.css')
+      expect(result.cssEntries).toContain('@yok-ui/brand/brand-hero/style.css')
       expect(result.cssEntries).toContain('@yok-ui/themes/style.css')
       expect(commands[0]).toMatchObject({
         command: expect.stringContaining('pnpm'),
@@ -856,8 +1010,19 @@ describe('smokeTestTarballs', () => {
         '--ignore-scripts',
         'vue@^3.5.0'
       ])
-      expect(commands[0].args.slice(4)).toEqual(tarballs.map(({ tarballPath }) => tarballPath))
+      expect(commands[0].args.slice(4, 7)).toEqual([
+        'vue-i18n@^11.0.0',
+        'vite@^6.3.5',
+        '@vitejs/plugin-vue@^5.2.4'
+      ])
+      expect(commands[0].args.slice(7)).toEqual(tarballs.map(({ tarballPath }) => tarballPath))
       expect(commands[1]).toMatchObject({ command: process.execPath, cwd: consumerDirectory })
+      expect(commands[2]).toMatchObject({
+        command: expect.stringContaining('pnpm'),
+        args: ['exec', 'vite', 'build'],
+        cwd: consumerDirectory
+      })
+      expect(result.browserBundle).toBe(true)
       expect(consumerManifest.pnpm.overrides).toEqual(
         Object.fromEntries(
           tarballs.map(({ packageName, tarballPath }) => [
@@ -1313,6 +1478,9 @@ describe('smokeTestTarballs', () => {
       '--registry',
       'https://registry.npmjs.org/',
       'vue@^3.5.0',
+      'vue-i18n@^11.0.0',
+      'vite@^6.3.5',
+      '@vitejs/plugin-vue@^5.2.4',
       ...releasePackageNames.map((packageName) => `${packageName}@0.1.0-next.1`)
     ])
     expect(result.source).toEqual({
@@ -1496,7 +1664,7 @@ describe('buildReleaseArtifacts real package integration', () => {
     })
 
     expect(inspection.manifest.name).toBe('@yok-ui/icons')
-    expect(inspection.manifest.version).toBe('0.1.0')
+    expect(inspection.manifest.version).toBe(sourceManifest.version)
     expect(inspection.entries).toContain('package/README.md')
     expect(inspection.entries).toContain('package/dist/index.js')
 

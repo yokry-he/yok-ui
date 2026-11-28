@@ -125,6 +125,24 @@ describe('yok-ui themes', () => {
     expect(yokInk.color.surface).toBe('#111827')
   })
 
+  it('describes every theme with Chinese-first metadata and a color scheme', () => {
+    expect(builtinThemes.every((theme) => theme.label.length > 0)).toBe(true)
+    expect(builtinThemes.every((theme) => theme.labelEn.length > 0)).toBe(true)
+    expect(builtinThemes.filter((theme) => theme.colorScheme === 'dark').map((theme) => theme.name)).toEqual([
+      'yok-ink'
+    ])
+    expect(builtinThemes.find((theme) => theme.name === 'yok-light')).toMatchObject({
+      label: '清爽',
+      labelEn: 'Light',
+      colorScheme: 'light'
+    })
+    expect(builtinThemes.find((theme) => theme.name === 'yok-ink')).toMatchObject({
+      label: '墨夜',
+      labelEn: 'Ink',
+      colorScheme: 'dark'
+    })
+  })
+
   it('converts tokens to css variables', () => {
     const vars = createThemeVars(yokLight)
 

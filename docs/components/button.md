@@ -127,11 +127,11 @@ const customColorCode = `<template>
 </template>`
 </script>
 
-# Button
+# 按钮 Button / 按钮组 Button Group / 图标按钮 Icon Button
 
 按钮用于触发页面中的主要动作。Yok UI 的 Button 对齐 Element Plus 的主流使用模型：视觉类型、朴素按钮、文字按钮、链接按钮、图标按钮、按钮组、加载状态、尺寸、原生类型和自定义颜色都可以通过稳定 props 完成。
 
-::: tip TIP
+::: tip 提示 TIP
 `YButton` 现在同时支持 Element Plus 风格的 `type`、`plain`、`text`、`link`、`round`、`circle`、`loading` 和 `native-type`，旧版 `variant` 作为兼容别名保留。
 :::
 
@@ -384,11 +384,11 @@ Button 支持 `sm`、`md`、`lg` 三种尺寸，并会跟随 `YConfigProvider` �
   </div>
 </DocDemo>
 
-## Button API {#button-api}
+## 接口说明 Button API {#button-api}
 
 <ComponentApiSection :names="['YButton', 'YButtonGroup', 'YIconButton']" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 默认使用原生 button 语义，支持 Enter / Space 触发。
 - `loading` 会禁用交互并通过 `aria-busy` 暴露状态。

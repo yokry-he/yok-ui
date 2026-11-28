@@ -38,18 +38,18 @@ const disabledCode = [
 ].join('\n')
 </script>
 
-# Breadcrumb
+# 面包屑 Breadcrumb
 
 Breadcrumb 用于展示当前页面在站点或产品结构中的位置，帮助用户回到上级页面。它适合文档站、后台详情页、设置页和作品集的多层路径。
 
-::: tip TIP
+::: tip 提示 TIP
 `YBreadcrumb` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Documentation path {#breadcrumb-documentation-path}
+## 文档 Documentation path {#breadcrumb-documentation-path}
 
 <DocDemo
-  title="Documentation path"
+  title="文档 Documentation path"
   description="文档站路径应把上级页面作为真实链接，最后一项表达当前位置。"
   :code="basicCode"
   :setup="breadcrumbSetup"
@@ -58,10 +58,10 @@ Breadcrumb 用于展示当前页面在站点或产品结构中的位置，帮助
   <YBreadcrumb :items="docsItems" />
 </DocDemo>
 
-## Disabled item {#breadcrumb-disabled-item}
+## 禁用状态 Disabled item {#breadcrumb-disabled-item}
 
 <DocDemo
-  title="Disabled item"
+  title="禁用状态 Disabled item"
   description="不可访问的中间层级不渲染为链接，并通过 aria-disabled 说明当前不可进入。"
   :code="disabledCode"
   :setup="breadcrumbSetup"
@@ -74,10 +74,10 @@ Breadcrumb 用于展示当前页面在站点或产品结构中的位置，帮助
   />
 </DocDemo>
 
-## Breadcrumb API {#breadcrumb-api}
+## 接口说明 Breadcrumb API {#breadcrumb-api}
 
 <ComponentApiSection name="YBreadcrumb" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
-Breadcrumb 使用 `nav` 和有序列表表达路径层级，默认 `aria-label` 为 `Breadcrumb`。最后一项或显式设置 `current: true` 的项目会得到 `aria-current="page"`。禁用项不会渲染为链接，并使用 `aria-disabled="true"`。
+Breadcrumb 使用 `nav` 和有序列表表达路径层级，区域名称跟随组件语言，简体中文为「面包屑导航」。第一个显式设置 `current: true` 的项目（未指定时取末项）会得到 `aria-current="page"`。禁用项不会渲染为链接，并使用 `aria-disabled="true"`。

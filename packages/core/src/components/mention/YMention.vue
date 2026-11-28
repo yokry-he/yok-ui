@@ -62,16 +62,16 @@ const props = withDefaults(defineProps<Props>(), {
   id: '',
   modelValue: '',
   label: '',
-  placeholder: 'Type @ to mention',
+  placeholder: '',
   error: '',
   invalid: false,
   ariaDescribedby: '',
   disabled: false,
   clearable: false,
   loading: false,
-  loadingText: 'Loading mentions',
-  remoteErrorText: 'Failed to load mentions',
-  emptyText: 'No mentions',
+  loadingText: '',
+  remoteErrorText: '',
+  emptyText: '',
   prefix: '@',
   rows: 3
 })
@@ -107,7 +107,12 @@ const resolvedSize = computed(() => props.size ?? mentionSizeByConfig[yokConfig.
 const resolvedDensity = computed(() => yokConfig.density.value)
 const hasInvalidState = computed(() => Boolean(props.error || props.invalid))
 const describedBy = computed(() => props.ariaDescribedby || undefined)
-const inputAriaLabel = computed(() => props.label || 'Mention')
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('mention.placeholder'))
+const resolvedLoadingText = computed(() => props.loadingText || yokConfig.t('mention.loading'))
+const resolvedRemoteErrorText = computed(() => props.remoteErrorText || yokConfig.t('mention.remoteError'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('mention.empty'))
+const inputAriaLabel = computed(() => props.label || yokConfig.t('mention.ariaLabel'))
+const suggestionsAriaLabel = computed(() => yokConfig.t('mention.suggestions', { label: inputAriaLabel.value }))
 const prefixes = computed(() => Array.isArray(props.prefix)
   ? props.prefix
   : props.prefix.split(',').map((item) => item.trim()).filter(Boolean)
@@ -116,7 +121,7 @@ const activeMention = computed(() => findMentionToken(localValue.value, lastCare
 const hasActiveRemoteQuery = computed(() => Boolean(props.remoteMethod && activeMention.value?.keyword.trim()))
 const sourceOptions = computed(() => hasActiveRemoteQuery.value ? remoteOptions.value : props.options)
 const isLoading = computed(() => props.loading || remoteLoading.value)
-const emptyStatusText = computed(() => remoteError.value || props.emptyText)
+const emptyStatusText = computed(() => remoteError.value || resolvedEmptyText.value)
 const filteredOptions = computed(() => {
   const keyword = activeMention.value?.keyword.trim().toLowerCase() ?? ''
 
@@ -310,6 +315,8 @@ function handleBlur(event: FocusEvent) {
 }
 
 function handleKeydown(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229) return
+
   if (props.disabled) {
     return
   }
@@ -377,7 +384,7 @@ async function loadRemoteOptions(query: string, prefix: string) {
     }
 
     remoteOptions.value = []
-    remoteError.value = props.remoteErrorText
+    remoteError.value = resolvedRemoteErrorText.value
   } finally {
     if (requestId === remoteRequestId) {
       remoteLoading.value = false
@@ -438,7 +445,7 @@ watch(
         class="yok-mention__control yok-focus-ring"
         role="combobox"
         :value="localValue"
-        :placeholder="placeholder"
+        :placeholder="resolvedPlaceholder"
         :rows="rows"
         :disabled="disabled"
         :aria-label="inputAriaLabel"
@@ -461,7 +468,7 @@ watch(
         v-if="showClearButton"
         class="yok-mention__clear yok-focus-ring"
         type="button"
-        aria-label="Clear mention text"
+        :aria-label="yokConfig.t('mention.clear')"
         @click="clearValue"
       >
         x
@@ -475,13 +482,13 @@ watch(
       class="yok-mention__panel"
       :style="floatingStyles"
     >
-      <div v-if="isLoading" class="yok-mention__empty" role="status">{{ loadingText }}</div>
+      <div v-if="isLoading" class="yok-mention__empty" role="status">{{ resolvedLoadingText }}</div>
       <div
         v-else-if="hasSuggestions"
         :id="listboxId"
         class="yok-mention__listbox"
         role="listbox"
-        :aria-label="`${inputAriaLabel} suggestions`"
+        :aria-label="suggestionsAriaLabel"
       >
         <button
           v-for="(option, index) in filteredOptions"
@@ -635,8 +642,8 @@ watch(
 
 .yok-mention__option:hover,
 .yok-mention__option--active {
-  background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
 }
 
 .yok-mention__option:disabled {

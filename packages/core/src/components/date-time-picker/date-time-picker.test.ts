@@ -51,7 +51,7 @@ describe('YDateTimePicker', () => {
 
     expect(wrapper.get('input').attributes('aria-expanded')).toBe('true')
     expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toContain('Release window')
-    expect(wrapper.get('[role="grid"]').attributes('aria-label')).toContain('July')
+    expect(wrapper.get('[role="grid"]').attributes('aria-label')).toBe('2026年7月')
     expect(wrapper.findAll('[role="listbox"]')).toHaveLength(2)
     expect(wrapper.get('[aria-selected="true"]').attributes('aria-label')).toBe('2026-07-04')
   })
@@ -83,7 +83,7 @@ describe('YDateTimePicker', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Clear date and time"]').trigger('click')
+    await wrapper.get('[aria-label="清空日期和时间"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([''])
     expect(wrapper.emitted('clear')).toHaveLength(1)
@@ -106,7 +106,7 @@ describe('YDateTimePicker', () => {
     expect(wrapper.get('#release-at-error').attributes('role')).toBe('alert')
 
     await input.trigger('click')
-    await wrapper.get('[aria-label="Close date and time picker"]').trigger('click')
+    await wrapper.get('[aria-label="关闭日期时间选择器"]').trigger('click')
 
     expect(wrapper.emitted('visibleChange')).toEqual([[true], [false]])
   })

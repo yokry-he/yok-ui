@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YResult'
@@ -19,54 +20,41 @@ const props = withDefaults(defineProps<Props>(), {
   status: 'info',
   title: '',
   subtitle: '',
-  ariaLabel: 'Result'
+  ariaLabel: ''
 })
 
-const statusMeta: Record<YResultStatus, { icon: string; title: string; subtitle: string; tone: 'success' | 'info' | 'warning' | 'danger' }> = {
+const statusMeta: Record<YResultStatus, { icon: string; tone: 'success' | 'info' | 'warning' | 'danger' }> = {
   success: {
     icon: '',
-    title: 'Success',
-    subtitle: 'The operation has been completed.',
     tone: 'success'
   },
   info: {
     icon: 'i',
-    title: 'Information',
-    subtitle: 'There is something worth your attention.',
     tone: 'info'
   },
   warning: {
     icon: '!',
-    title: 'Warning',
-    subtitle: 'Please review the details before continuing.',
     tone: 'warning'
   },
   danger: {
     icon: '',
-    title: 'Something went wrong',
-    subtitle: 'The operation could not be completed.',
     tone: 'danger'
   },
   '403': {
     icon: '403',
-    title: '403',
-    subtitle: 'You do not have permission to view this page.',
     tone: 'warning'
   },
   '404': {
     icon: '404',
-    title: '404',
-    subtitle: 'The page you are looking for does not exist.',
     tone: 'info'
   },
   '500': {
     icon: '500',
-    title: '500',
-    subtitle: 'The server is taking a tiny break. Please try again.',
     tone: 'danger'
   }
 }
 
+const yokConfig = useYokConfig()
 const meta = computed(() => statusMeta[props.status])
 const statusIconNames = {
   success: 'check',
@@ -79,15 +67,16 @@ const resolvedStatusIconName = computed(() =>
     ? statusIconNames[props.status as keyof typeof statusIconNames]
     : ''
 )
-const displayTitle = computed(() => props.title || meta.value.title)
-const displaySubtitle = computed(() => props.subtitle || meta.value.subtitle)
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('result.ariaLabel'))
+const displayTitle = computed(() => props.title || yokConfig.t(`result.${props.status}.title`))
+const displaySubtitle = computed(() => props.subtitle || yokConfig.t(`result.${props.status}.subtitle`))
 </script>
 
 <template>
   <section
     class="yok-result"
     :class="`yok-result--${meta.tone}`"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
   >
     <div class="yok-result__icon" aria-hidden="true">
       <slot name="icon">
@@ -96,8 +85,8 @@ const displaySubtitle = computed(() => props.subtitle || meta.value.subtitle)
       </slot>
     </div>
     <div class="yok-result__content">
-      <h3>{{ displayTitle }}</h3>
-      <p v-if="displaySubtitle">{{ displaySubtitle }}</p>
+      <h3 class="yok-result__title">{{ displayTitle }}</h3>
+      <p v-if="displaySubtitle" class="yok-result__subtitle">{{ displaySubtitle }}</p>
       <div v-if="$slots.extra || $slots.default" class="yok-result__extra">
         <slot name="extra">
           <slot />
@@ -143,31 +132,35 @@ const displaySubtitle = computed(() => props.subtitle || meta.value.subtitle)
 }
 
 .yok-result__content {
+  width: 100%;
+  container-type: inline-size;
   display: grid;
   justify-items: center;
   gap: var(--yok-space-2);
-  max-width: 560px;
+  max-width: min(100%, 560px);
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 
-.yok-result h3,
-.yok-result p {
+.yok-result__title,
+.yok-result__subtitle {
   margin: 0;
 }
 
-.yok-result h3 {
+.yok-result__title {
   color: var(--yok-color-text);
-  font-size: clamp(22px, 3vw, 30px);
+  font-size: clamp(22px, 5cqi, 30px);
   line-height: 1.18;
   letter-spacing: 0;
 }
 
-.yok-result p {
+.yok-result__subtitle {
   color: var(--yok-color-textMuted);
   line-height: 1.7;
 }
 
 .yok-result__extra {
+  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

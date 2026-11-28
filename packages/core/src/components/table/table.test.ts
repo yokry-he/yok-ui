@@ -36,6 +36,21 @@ describe('YTable', () => {
     expect(wrapper.get('[role="status"]').text()).toBe('No components')
   })
 
+  it('uses language-pack defaults for empty and loading states', async () => {
+    const wrapper = mount(YTable, {
+      props: {
+        columns: [{ key: 'name', label: '名称' }],
+        data: []
+      }
+    })
+
+    expect(wrapper.get('[role="status"]').text()).toBe('暂无数据')
+
+    await wrapper.setProps({ loading: true })
+
+    expect(wrapper.get('[role="status"]').text()).toBe('正在加载数据')
+  })
+
   it('renders loading text for empty data', () => {
     const wrapper = mount(YTable, {
       props: {
@@ -238,7 +253,7 @@ describe('YTable', () => {
     expect(wrapper.text()).toContain('Component 4')
     expect(wrapper.text()).not.toContain('Component 20')
     expect(wrapper.get('.yok-table__virtual-spacer--bottom td').attributes('style')).toContain('3840px')
-    expect(wrapper.get('.yok-table__summary').text()).toBe('100 rows')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('共 100 条')
 
     const scroll = wrapper.get('.yok-table__scroll')
     scroll.element.scrollTop = 400
@@ -285,6 +300,7 @@ describe('YTable', () => {
     })
 
     const statusFilters = wrapper.findAll('.yok-table__filter-option input')
+    expect(wrapper.get('.yok-table__filter-trigger').attributes('aria-label')).toBe('Status：打开筛选')
     await statusFilters[0].setValue(true)
 
     expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual([
@@ -297,6 +313,7 @@ describe('YTable', () => {
       values: ['Stable'],
       filters: { status: ['Stable'] }
     })
+    expect(wrapper.get('.yok-table__filter-trigger').attributes('aria-label')).toBe('Status：已选择 1 个筛选项')
   })
 
   it('keeps rows unfiltered in manual filter mode while still exposing active filters', () => {
@@ -341,7 +358,7 @@ describe('YTable', () => {
       }
     })
 
-    const nameSort = wrapper.get('button[aria-label="Name: Sort"]')
+    const nameSort = wrapper.get('button[aria-label="Name：排序"]')
     await nameSort.trigger('click')
 
     expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual([
@@ -357,7 +374,7 @@ describe('YTable', () => {
       order: 'asc'
     })
 
-    await wrapper.get('button[aria-label="Name: Ascending"]').trigger('click')
+    await wrapper.get('button[aria-label="Name：升序"]').trigger('click')
 
     expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual([
       'Table9',
@@ -366,7 +383,7 @@ describe('YTable', () => {
     ])
     expect(wrapper.get('th[aria-sort="descending"]').text()).toContain('Name')
 
-    await wrapper.get('button[aria-label="Name: Descending"]').trigger('click')
+    await wrapper.get('button[aria-label="Name：降序"]').trigger('click')
 
     expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual([
       'Table9',
@@ -390,12 +407,14 @@ describe('YTable', () => {
       }
     })
 
-    expect(wrapper.get('.yok-table__summary').text()).toBe('2 rows')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('共 2 条')
+    expect(wrapper.get('[aria-label="选择当前可见行"]').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="选择“Button”"]').exists()).toBe(true)
 
     const checkboxes = wrapper.findAll('input[type="checkbox"]')
     await checkboxes[1].setValue(true)
 
-    expect(wrapper.get('.yok-table__summary').text()).toBe('1 selected · 2 rows')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('已选 1 条，共 2 条')
     expect(wrapper.emitted('update:selectedRowKeys')?.[0]).toEqual([['button']])
     expect(wrapper.emitted('selectionChange')?.[0][0]).toEqual({
       selectedRowKeys: ['button'],
@@ -404,7 +423,7 @@ describe('YTable', () => {
 
     await wrapper.findAll('input[type="checkbox"]')[0].setValue(true)
 
-    expect(wrapper.get('.yok-table__summary').text()).toBe('2 selected · 2 rows')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('已选 2 条，共 2 条')
     expect(wrapper.emitted('update:selectedRowKeys')?.[1]).toEqual([['button', 'table']])
   })
 
@@ -427,11 +446,11 @@ describe('YTable', () => {
       }
     })
 
-    expect(wrapper.get('[aria-label="Collapse Button details"]').attributes('aria-expanded')).toBe('true')
+    expect(wrapper.get('[aria-label="收起“Button”详情"]').attributes('aria-expanded')).toBe('true')
     expect(wrapper.text()).toContain('button · Primary actions · true')
     expect(wrapper.get('.yok-table__expanded-cell').attributes('colspan')).toBe('3')
 
-    await wrapper.get('[aria-label="Expand Table details"]').trigger('click')
+    await wrapper.get('[aria-label="展开“Table”详情"]').trigger('click')
 
     expect(wrapper.emitted('update:expandedRowKeys')?.[0]).toEqual([['button', 'table']])
     expect(wrapper.emitted('expandChange')?.[0][0]).toEqual({
@@ -446,11 +465,11 @@ describe('YTable', () => {
       expandedRowKeys: ['table']
     })
 
-    expect(wrapper.find('[aria-label="Expand Button details"]').exists()).toBe(true)
-    expect(wrapper.find('[aria-label="Collapse Table details"]').exists()).toBe(true)
+    expect(wrapper.find('[aria-label="展开“Button”详情"]').exists()).toBe(true)
+    expect(wrapper.find('[aria-label="收起“Table”详情"]').exists()).toBe(true)
     expect(wrapper.text()).not.toContain('button · Primary actions')
 
-    await wrapper.get('[aria-label="Collapse Table details"]').trigger('click')
+    await wrapper.get('[aria-label="收起“Table”详情"]').trigger('click')
 
     expect(wrapper.emitted('update:expandedRowKeys')?.at(-1)).toEqual([[]])
     expect(wrapper.emitted('expandChange')?.at(-1)?.[0]).toMatchObject({

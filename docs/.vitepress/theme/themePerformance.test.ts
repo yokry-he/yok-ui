@@ -17,6 +17,7 @@ const heavyDocsComponents = [
 describe('docs theme performance', () => {
   it('keeps heavy docs widgets async so the theme entry chunk stays small', () => {
     const themeEntry = readFileSync('docs/.vitepress/theme/index.ts', 'utf8')
+    const layout = readFileSync('docs/.vitepress/theme/Layout.vue', 'utf8')
 
     expect(themeEntry).toContain("import { defineAsyncComponent } from 'vue'")
     expect(themeEntry).not.toContain("import ApiTable from '../components/ApiTable.vue'")
@@ -30,6 +31,11 @@ describe('docs theme performance', () => {
         `app.component('${componentName}', defineAsyncComponent(() => import('../components/${componentName}.vue')))`
       )
     })
+
+    expect(layout).not.toContain("import AppearanceSettings from '../components/AppearanceSettings.vue'")
+    expect(layout).toContain(
+      "defineAsyncComponent(() => import('../components/AppearanceSettings.vue'))"
+    )
   })
 
   it('keeps Yok UI packages registered through async package loaders', () => {
@@ -52,6 +58,11 @@ describe('docs theme performance', () => {
     })
   })
 
+  it('keeps raw documentation and source audits out of the global outline', () => {
+    const toc = readFileSync('docs/.vitepress/components/ComponentPageToc.vue', 'utf8')
+    expect(toc).not.toContain("from '../data/componentRouteContext'")
+  })
+
   it('keeps development evidence panels out of final component docs', () => {
     const themeEntry = readFileSync('docs/.vitepress/theme/index.ts', 'utf8')
     const layout = readFileSync('docs/.vitepress/theme/Layout.vue', 'utf8')
@@ -61,10 +72,17 @@ describe('docs theme performance', () => {
     expect(layout).not.toContain('#doc-after')
   })
 
+  it('connects the VitePress base font to the Yok UI preference variable', () => {
+    const customCss = readFileSync('docs/.vitepress/theme/custom.css', 'utf8')
+
+    expect(customCss).toMatch(/--vp-font-family-base:\s*var\(\s*--yok-font-family,/)
+  })
+
   it('splits heavy docs widgets into named build chunks without forcing package cycles', () => {
     const manualChunks = docsConfig.vite?.build?.rollupOptions?.output?.manualChunks
 
     expect(docsConfig.vite?.build?.chunkSizeWarningLimit).toBeLessThanOrEqual(1000)
+    expect(docsConfig.vite?.build?.rollupOptions?.output?.onlyExplicitManualChunks).toBe(true)
     expect(typeof manualChunks).toBe('function')
 
     if (typeof manualChunks !== 'function') {
@@ -82,6 +100,12 @@ describe('docs theme performance', () => {
     expect(manualChunks('/repo/docs/.vitepress/components/IconGallery.vue')).toBe('docs-icons')
     expect(manualChunks('/repo/docs/.vitepress/components/PackageComponents.vue')).toBe('docs-packages')
     expect(manualChunks('/repo/docs/.vitepress/components/ThemeLab.vue')).toBe('docs-theme-lab')
+    for (const path of [
+      '/repo/docs/.vitepress/components/theme-studio/ThemeStudio.vue',
+      '/repo/docs/.vitepress/theme-studio/themeDraftSchema.ts',
+      '/repo/node_modules/.pnpm/zod@4.0.0/node_modules/zod/v4/core/schemas.js',
+      '/repo/node_modules/.pnpm/@vueuse+core@14.0.0_vue@3.5/node_modules/@vueuse/core/dist/index.js'
+    ]) expect(manualChunks(path)).toBe('docs-theme-studio')
     expect(manualChunks('/repo/packages/core/src/components/button/Button.vue')).toBeUndefined()
     expect(manualChunks('/repo/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js')).toBeUndefined()
   })

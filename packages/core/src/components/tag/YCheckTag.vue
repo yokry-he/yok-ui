@@ -150,7 +150,7 @@ function toggleChecked(event: MouseEvent) {
 }
 
 .yok-check-tag--info {
-  --yok-check-tag-color: var(--yok-color-primary);
+  --yok-check-tag-color: var(--yok-semantic-text-link, var(--yok-color-primary));
 }
 
 .yok-check-tag--invalid {

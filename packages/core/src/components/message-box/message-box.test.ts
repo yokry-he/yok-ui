@@ -14,6 +14,23 @@ afterEach(() => {
 })
 
 describe('YMessageBox', () => {
+  it('uses Chinese defaults for built-in controls and variant labels', () => {
+    mount(YMessageBox, {
+      props: {
+        open: true,
+        title: '请输入名称',
+        variant: 'prompt'
+      }
+    })
+
+    expect(document.body.querySelector('.yok-message-box__eyebrow')?.textContent).toBe('输入')
+    expect(document.body.querySelector('.yok-message-box__label')?.textContent).toBe('输入内容')
+    expect(document.body.querySelector('[data-message-box-cancel]')?.textContent?.trim()).toBe('取消')
+    expect(document.body.querySelector('[data-message-box-confirm]')?.textContent?.trim()).toBe('确认')
+    expect(document.body.querySelector('[data-message-box-close]')?.getAttribute('aria-label')).toBe('关闭消息框')
+    expect(document.body.querySelector('.yok-message-box__overlay')?.getAttribute('aria-label')).toBe('关闭消息框')
+  })
+
   it('renders accessible confirm content and emits confirm/cancel actions', async () => {
     const wrapper = mount(YMessageBox, {
       props: {
@@ -78,6 +95,44 @@ describe('YMessageBox', () => {
 })
 
 describe('messageBox service', () => {
+  it('显式容器承载实际对话框，确认后完整清理', async () => {
+    const container = document.createElement('div')
+    document.body.append(container)
+    const done = messageBox.confirm({ title: '确认', container }).catch(result => result)
+    try {
+      expect(container.querySelector('[role=alertdialog]')).toBeTruthy()
+      container.querySelector<HTMLButtonElement>('[data-message-box-confirm]')!.click()
+      await expect(done).resolves.toEqual({ action: 'confirm' })
+      expect(container.childElementCount).toBe(0)
+    } finally {
+      closeAllMessageBoxes()
+      container.remove()
+    }
+  })
+
+  it('uses Chinese service defaults and supports an explicit English locale', async () => {
+    const chinesePromise = messageBox.confirm('是否发布当前版本？')
+
+    expect(document.body.querySelector('.yok-message-box__eyebrow')?.textContent).toBe('确认')
+    expect(document.body.querySelector('[data-message-box-cancel]')?.textContent?.trim()).toBe('取消')
+    expect(document.body.querySelector('[data-message-box-confirm]')?.textContent?.trim()).toBe('确认')
+
+    document.body.querySelector<HTMLButtonElement>('[data-message-box-cancel]')?.click()
+    await expect(chinesePromise).rejects.toEqual({ action: 'cancel' })
+
+    const englishPromise = messageBox.confirm({
+      message: 'Publish this release?',
+      locale: 'en-US'
+    })
+
+    expect(document.body.querySelector('.yok-message-box__eyebrow')?.textContent).toBe('Confirm')
+    expect(document.body.querySelector('[data-message-box-cancel]')?.textContent?.trim()).toBe('Cancel')
+    expect(document.body.querySelector('[data-message-box-confirm]')?.textContent?.trim()).toBe('Confirm')
+
+    document.body.querySelector<HTMLButtonElement>('[data-message-box-confirm]')?.click()
+    await expect(englishPromise).resolves.toEqual({ action: 'confirm' })
+  })
+
   it('resolves confirm and rejects cancel with action payloads', async () => {
     const confirmPromise = messageBox.confirm({
       title: 'Delete draft?',

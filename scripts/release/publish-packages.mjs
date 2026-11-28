@@ -3,9 +3,9 @@ import { mkdir, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  buildReleaseArtifacts,
   createCommandInvocation,
   getReleaseArtifactOutputDirectory,
+  loadReleaseArtifacts,
   redactSensitiveText,
   runCommand,
   validateRegistryUrl
@@ -402,11 +402,41 @@ function validateArtifacts(artifacts, version) {
   return releasePackageNames.map((packageName) => artifactByName.get(packageName))
 }
 
-function createReceipt({ version, tag, registry, provenance, dryRun, receiptPath, startedAt }) {
+function normalizeReleaseContext(context) {
+  const normalized = {}
+
+  for (const key of ['repository', 'commit', 'workflowRef', 'runId', 'runAttempt']) {
+    const value = context?.[key]
+
+    if (value === undefined || value === null || value === '') {
+      normalized[key] = null
+      continue
+    }
+
+    if (typeof value !== 'string' || value.length > 512) {
+      throw new Error(`Release context ${key} must be a string of at most 512 characters`)
+    }
+
+    normalized[key] = redactSensitiveText(value)
+  }
+
+  return normalized
+}
+
+function createReceipt({
+  version,
+  tag,
+  registry,
+  provenance,
+  dryRun,
+  receiptPath,
+  startedAt,
+  source
+}) {
   const registryUrl = new URL(registry)
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     dryRun,
     version,
     tag,
@@ -415,6 +445,11 @@ function createReceipt({ version, tag, registry, provenance, dryRun, receiptPath
     registry: {
       host: registryUrl.host,
       publicUrl: registryUrl.href
+    },
+    source,
+    toolchain: {
+      node: process.version,
+      packageManager: 'pnpm@10.12.1'
     },
     startedAt,
     updatedAt: startedAt,
@@ -483,11 +518,20 @@ export async function publishRelease({
     throw interactiveTerminalError('Local npm publication')
   }
 
-  const buildArtifacts = adapters.buildArtifacts ?? buildReleaseArtifacts
+  // buildArtifacts is kept as a compatibility adapter for existing integrators;
+  // production publication always loads the artifact set created by release:verify.
+  const loadArtifacts = adapters.loadArtifacts ?? adapters.buildArtifacts ?? loadReleaseArtifacts
   const registryLookup = adapters.registryLookup ?? lookupRegistryIntegrity
   const commandRunner = adapters.commandRunner ?? runCommand
   const publishCommand = adapters.publishCommand ?? adapters.commandRunner ?? runInteractiveNpmPublish
   const now = adapters.now ?? (() => new Date())
+  const releaseContext = normalizeReleaseContext(adapters.releaseContext ?? {
+    repository: process.env.GITHUB_REPOSITORY,
+    commit: process.env.GITHUB_SHA,
+    workflowRef: process.env.GITHUB_WORKFLOW_REF,
+    runId: process.env.GITHUB_RUN_ID,
+    runAttempt: process.env.GITHUB_RUN_ATTEMPT
+  })
   const relativeReceiptPath = `outputs/publish/${normalizedVersion}/publish-receipt.json`
   const receiptPath = resolve(workspaceRoot, relativeReceiptPath)
   const writeReceipt = adapters.writeReceipt ?? (
@@ -500,7 +544,8 @@ export async function publishRelease({
     provenance,
     dryRun,
     receiptPath: relativeReceiptPath,
-    startedAt: timestamp(now)
+    startedAt: timestamp(now),
+    source: releaseContext
   })
 
   const persistReceipt = async () => {
@@ -524,14 +569,14 @@ export async function publishRelease({
   let artifacts
 
   try {
-    artifacts = validateArtifacts(await buildArtifacts({
+    artifacts = validateArtifacts(await loadArtifacts({
       version: normalizedVersion,
       outputDir: getReleaseArtifactOutputDirectory(normalizedVersion)
     }), normalizedVersion)
   } catch (error) {
     receipt.failure = {
       stage: 'artifacts',
-      summary: `Failed to build verified artifacts for ${normalizedVersion}`
+      summary: `Failed to load verified artifacts for ${normalizedVersion}`
     }
     await persistReceipt()
     throw new Error(`${receipt.failure.summary}: ${safeErrorMessage(error)}`)

@@ -38,7 +38,7 @@ export const supportMatrixItems: SupportMatrixItem[] = [
     title: 'Vue 3 runtime',
     category: 'runtime',
     status: 'supported',
-    minimum: 'Vue 3.4+',
+    minimum: 'Vue 3.5+',
     docs: ['/guide/installation', '/resources/support'],
     evidence: ['package.json', 'packages/package-install.test.ts', 'pnpm typecheck'],
     detail: 'Yok UI packages are Vue 3 libraries, built with script setup components and workspace Vue type checking.'

@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import {
+  translateYokLocale,
+  useYokConfig,
+  type YokLocaleParams
+} from '../config-provider'
+import {
   addMonths,
   createCalendarCells,
   formatDateValue,
@@ -30,7 +35,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: '',
-  locale: 'en-US',
+  locale: '',
   disabledDate: undefined,
   showAdjacentMonths: true,
   today: undefined
@@ -42,11 +47,18 @@ const emit = defineEmits<{
   'panel-change': [panel: YCalendarPanelChangePayload]
 }>()
 
+const yokConfig = useYokConfig()
+const resolvedLocale = computed(() => props.locale || yokConfig.locale.value)
+function t(key: string, params?: YokLocaleParams) {
+  return props.locale
+    ? translateYokLocale(props.locale, key, params)
+    : yokConfig.t(key, params)
+}
 const initialDate = computed(() => parseDateValue(props.modelValue) ?? props.today ?? new Date())
 const panelDate = ref(new Date(initialDate.value.getFullYear(), initialDate.value.getMonth(), 1))
 const selectedDate = computed(() => parseDateValue(props.modelValue))
-const monthTitle = computed(() => getMonthLabel(panelDate.value, props.locale))
-const weekdayLabels = computed(() => getWeekdayLabels(props.locale))
+const monthTitle = computed(() => getMonthLabel(panelDate.value, resolvedLocale.value))
+const weekdayLabels = computed(() => getWeekdayLabels(resolvedLocale.value))
 const cells = computed(() =>
   createCalendarCells({
     month: panelDate.value,
@@ -112,18 +124,18 @@ function selectCell(cell: YCalendarCell & { hidden?: boolean }) {
 }
 
 function getCellAriaLabel(cell: YCalendarCell) {
-  const dateLabel = new Intl.DateTimeFormat(props.locale, {
+  const dateLabel = new Intl.DateTimeFormat(resolvedLocale.value, {
     month: 'long',
     day: 'numeric',
     year: 'numeric'
   }).format(cell.date)
 
   if (cell.selected) {
-    return `Selected date, ${dateLabel}`
+    return t('calendar.selectedDate', { date: dateLabel })
   }
 
   if (cell.today) {
-    return `Today, ${dateLabel}`
+    return t('calendar.todayDate', { date: dateLabel })
   }
 
   return dateLabel
@@ -131,7 +143,7 @@ function getCellAriaLabel(cell: YCalendarCell) {
 </script>
 
 <template>
-  <section class="yok-calendar" aria-label="Calendar">
+  <section class="yok-calendar" :aria-label="t('calendar.ariaLabel')">
     <header class="yok-calendar__header">
       <slot
         name="header"
@@ -142,14 +154,14 @@ function getCellAriaLabel(cell: YCalendarCell) {
         :select-today="pickToday"
       >
         <h3 class="yok-calendar__title">{{ monthTitle }}</h3>
-        <div class="yok-calendar__actions" aria-label="Calendar controls">
+        <div class="yok-calendar__actions" :aria-label="t('calendar.controls')">
           <button
             class="yok-calendar__action yok-focus-ring"
             type="button"
             data-calendar-action="prev-month"
             @click="movePanel(-1)"
           >
-            Previous
+            {{ t('calendar.previousMonth') }}
           </button>
           <button
             class="yok-calendar__action yok-focus-ring"
@@ -157,7 +169,7 @@ function getCellAriaLabel(cell: YCalendarCell) {
             data-calendar-action="today"
             @click="pickToday"
           >
-            Today
+            {{ t('calendar.today') }}
           </button>
           <button
             class="yok-calendar__action yok-focus-ring"
@@ -165,7 +177,7 @@ function getCellAriaLabel(cell: YCalendarCell) {
             data-calendar-action="next-month"
             @click="movePanel(1)"
           >
-            Next
+            {{ t('calendar.nextMonth') }}
           </button>
         </div>
       </slot>
@@ -315,9 +327,9 @@ function getCellAriaLabel(cell: YCalendarCell) {
 }
 
 .yok-calendar__day--selected {
-  border-color: var(--yok-color-primary);
-  background: color-mix(in srgb, var(--yok-color-primary) 14%, var(--yok-color-surface));
-  color: var(--yok-color-primary);
+  border-color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
   font-weight: 800;
 }
 

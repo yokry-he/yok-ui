@@ -16,6 +16,26 @@ describe('YAutocomplete', () => {
     document.body.innerHTML = ''
   })
 
+  it('uses the active locale for default input and suggestion messages', async () => {
+    const wrapper = mount(YAutocomplete, {
+      props: {
+        modelValue: 'missing',
+        options: []
+      },
+      attachTo: document.body
+    })
+
+    const input = wrapper.get('input')
+
+    expect(input.attributes('placeholder')).toBe('请输入关键词')
+    expect(input.attributes('aria-label')).toBe('自动补全')
+
+    await input.trigger('focus')
+    await nextTick()
+
+    expect(wrapper.get('[role="status"]').text()).toBe('无匹配建议')
+  })
+
   it('filters suggestions while keeping typed text as the model value', async () => {
     const wrapper = mount(YAutocomplete, {
       props: {
@@ -36,7 +56,7 @@ describe('YAutocomplete', () => {
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['auto'])
     expect(wrapper.emitted('search')?.[0]).toEqual(['auto'])
-    expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('Component suggestions')
+    expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('Component的建议列表')
     expect(wrapper.findAll('[role="option"]')).toHaveLength(1)
     expect(wrapper.get('[role="option"]').text()).toContain('Autocomplete')
   })
@@ -75,6 +95,11 @@ describe('YAutocomplete', () => {
     await input.trigger('keydown', { key: 'ArrowDown' })
     expect(wrapper.find('[role="listbox"]').exists()).toBe(true)
     expect(input.attributes('aria-activedescendant')).toContain('button')
+
+    input.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true }))
+    await nextTick()
+    expect(wrapper.emitted('select')).toBeUndefined()
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(true)
 
     await input.trigger('keydown', { key: 'ArrowDown' })
     expect(input.attributes('aria-activedescendant')).toContain('autocomplete')

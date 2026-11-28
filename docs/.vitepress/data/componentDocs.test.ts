@@ -17,6 +17,41 @@ function hasApiRows(componentName: string) {
   )
 }
 
+function firstMarkdownHeading(source: string) {
+  let insideFence = false
+
+  for (const line of source.split('\n')) {
+    if (/^```/.test(line)) {
+      insideFence = !insideFence
+      continue
+    }
+
+    if (!insideFence && /^#\s+/.test(line)) {
+      return line
+    }
+  }
+
+  return ''
+}
+
+function publicMarkdownHeadings(source: string) {
+  const headings: string[] = []
+  let insideFence = false
+
+  for (const line of source.split('\n')) {
+    if (/^```/.test(line)) {
+      insideFence = !insideFence
+      continue
+    }
+
+    if (!insideFence && /^#{1,2}\s+/.test(line)) {
+      headings.push(line)
+    }
+  }
+
+  return headings
+}
+
 describe('component docs integrity', () => {
   it('keeps every component page aligned with demos, API and accessibility docs', () => {
     const componentPages = components.filter((component) => component.docs.startsWith('/components/'))
@@ -29,10 +64,22 @@ describe('component docs integrity', () => {
       const pageSource = readFileSync(docsPathFromRoute(route), 'utf8')
       const pageHasApiData = pageComponents.some((component) => hasApiRows(component.name))
 
+      expect(
+        firstMarkdownHeading(pageSource),
+        `${route} should use a Chinese-first bilingual H1`
+      ).toMatch(/^# [\u3400-\u9fff]/u)
+      publicMarkdownHeadings(pageSource).forEach((heading) => {
+        expect(heading, `${route} should not expose a pure-English public heading`).toMatch(
+          /[\u3400-\u9fff]/u
+        )
+      })
+
       expect(pageSource, `${route} should include an Element Plus-style DocDemo`).toContain('<DocDemo')
       expect(pageSource, `${route} should not embed the old live runner section`).not.toMatch(/<LiveExampleRunner|## Live example/)
       expect(pageSource, `${route} should include a component API heading`).toMatch(/^## .+ API \{#[^}]+\}/m)
-      expect(pageSource, `${route} should include an Accessibility heading`).toMatch(/^## Accessibility/m)
+      expect(pageSource, `${route} should include a Chinese-first accessibility heading`).toMatch(
+        /^## 无障碍访问 Accessibility \{#accessibility\}/m
+      )
 
       if (pageHasApiData) {
         expect(

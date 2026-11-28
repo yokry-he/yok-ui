@@ -24,6 +24,33 @@ describe('color picker helpers', () => {
 })
 
 describe('YColorPicker', () => {
+  it('默认使用中文颜色操作文案，并支持语言包切换', () => {
+    const wrapper = mount(YColorPicker, {
+      props: {
+        modelValue: '#14B8A6',
+        presets: ['#14B8A6']
+      }
+    })
+
+    expect(wrapper.get('input[type="color"]').attributes('aria-label')).toBe('选择颜色')
+    expect(wrapper.get('input[type="text"]').attributes('aria-label')).toBe('颜色值')
+    expect(wrapper.get('.yok-color-picker__clear').attributes('aria-label')).toBe('清空颜色')
+    expect(wrapper.get('.yok-color-picker__presets').attributes('aria-label')).toBe('预设颜色')
+    expect(wrapper.get('.yok-color-picker__preset').attributes('aria-label')).toBe('选择颜色 #14B8A6')
+
+    const englishWrapper = mount({
+      setup() {
+        return () => h(YConfigProvider, { locale: 'en-US' }, () => h(YColorPicker, {
+          modelValue: '#14B8A6',
+          presets: ['#14B8A6']
+        }))
+      }
+    })
+
+    expect(englishWrapper.get('.yok-color-picker__clear').attributes('aria-label')).toBe('Clear color')
+    expect(englishWrapper.get('.yok-color-picker__presets').attributes('aria-label')).toBe('Preset colors')
+  })
+
   it('renders label, value and native color input semantics', () => {
     const wrapper = mount(YColorPicker, {
       props: {
@@ -65,7 +92,7 @@ describe('YColorPicker', () => {
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['#FF4477'])
     expect(wrapper.emitted('update:modelValue')).toHaveLength(1)
-    expect(wrapper.text()).toContain('Use a HEX color')
+    expect(wrapper.text()).toContain('请输入类似 #14B8A6 的 HEX 颜色值')
     expect(textInput.attributes('aria-invalid')).toBe('true')
   })
 
@@ -76,11 +103,11 @@ describe('YColorPicker', () => {
         presets: ['#14B8A6', '#38BDF8']
       }
     })
-    const activePreset = wrapper.get('button[aria-label="Select #38BDF8"]')
+    const activePreset = wrapper.get('button[aria-label="选择颜色 #38BDF8"]')
 
     expect(activePreset.attributes('aria-pressed')).toBe('true')
 
-    await wrapper.get('button[aria-label="Select #14B8A6"]').trigger('click')
+    await wrapper.get('button[aria-label="选择颜色 #14B8A6"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['#14B8A6'])
   })
@@ -93,7 +120,7 @@ describe('YColorPicker', () => {
       }
     })
 
-    await wrapper.get('button[aria-label="Clear color"]').trigger('click')
+    await wrapper.get('.yok-color-picker__clear').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([''])
     expect(wrapper.emitted('clear')).toHaveLength(1)
@@ -107,7 +134,7 @@ describe('YColorPicker', () => {
       }
     })
 
-    await disabledWrapper.get('button[aria-label="Select #38BDF8"]').trigger('click')
+    await disabledWrapper.get('button[aria-label="选择颜色 #38BDF8"]').trigger('click')
 
     expect(disabledWrapper.emitted('update:modelValue')).toBeUndefined()
     expect(disabledWrapper.get('input[type="color"]').attributes('disabled')).toBeDefined()

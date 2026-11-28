@@ -18,9 +18,9 @@ describe('componentVerification', () => {
 
     expect(button?.documented).toBe(true)
     expect(button?.exampleReady).toBe(true)
-    expect(button?.browserVerified).toBe(false)
-    expect(button?.releaseReady).toBe(false)
-    expect(button?.stage).toBe('example-ready')
+    expect(button?.browserVerified).toBe(true)
+    expect(button?.verifiedViewports).toEqual(['desktop', 'mobile', 'tablet'])
+    expect(button?.stage).toBe(button?.releaseReady ? 'release-ready' : 'browser-verified')
   })
 
   it('never marks a component release-ready without browser evidence', () => {
@@ -35,7 +35,8 @@ describe('componentVerification', () => {
     expect(summary.registeredComponents).toBeGreaterThan(100)
     expect(summary.documentedRoutes).toBeGreaterThan(100)
     expect(summary.exampleReadyRoutes).toBeGreaterThan(100)
-    expect(summary.browserVerifiedRoutes).toBe(1)
+    expect(summary.browserVerifiedRoutes).toBeGreaterThan(90)
+    expect(summary.browserVerifiedRoutes).toBeLessThanOrEqual(summary.documentedRoutes)
     expect(summary.releaseReadyComponents).toBeGreaterThan(0)
     expect(summary.releaseReadyComponents).toBeLessThan(summary.registeredComponents)
   })

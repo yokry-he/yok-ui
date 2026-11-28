@@ -145,20 +145,20 @@ function handlePanelLoad(payload: YCascaderLoadPayload) {
 }
 </script>
 
-# Cascader Panel
+# 级联选择面板 Cascader Panel
 
 Cascader Panel 是常驻级联选择面板，适合放进抽屉、配置页、权限矩阵和复杂表单步骤中。它参考 Element Plus CascaderPanel 的使用方式：当层级选择不需要输入框触发器和浮层时，直接把面板嵌入页面。
 
 它和 `YCascader` 共享 `YCascaderOption`、单选路径值、多选路径值、懒加载函数和选择事件载荷；区别是 Panel 不负责浮层定位和输入框展示。
 
-::: tip TIP
+::: tip 提示 TIP
 `YCascaderPanel` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Embedded taxonomy {#cascader-panel-embedded-taxonomy}
+## 嵌入式 Embedded taxonomy {#cascader-panel-embedded-taxonomy}
 
 <DocDemo
-  title="Embedded taxonomy"
+  title="嵌入式 Embedded taxonomy"
   description="常驻面板适合在配置页中直接浏览组件分类，不需要先打开弹层。"
   :code="basicCode"
   :setup="cascaderPanelCodeSetup"
@@ -171,10 +171,10 @@ Cascader Panel 是常驻级联选择面板，适合放进抽屉、配置页、�
   />
 </DocDemo>
 
-## Multiple scopes {#cascader-panel-multiple-scopes}
+## 多范围选择 Multiple scopes {#cascader-panel-multiple-scopes}
 
 <DocDemo
-  title="Multiple scopes"
+  title="多范围选择 Multiple scopes"
   description="多选路径适合权限范围、资源分类和组织空间配置。"
   :code="multipleCode"
   :setup="cascaderPanelCodeSetup"
@@ -188,10 +188,10 @@ Cascader Panel 是常驻级联选择面板，适合放进抽屉、配置页、�
   />
 </DocDemo>
 
-## Lazy panel {#cascader-panel-lazy-panel}
+## 懒加载 Lazy panel {#cascader-panel-lazy-panel}
 
 <DocDemo
-  title="Lazy panel"
+  title="懒加载 Lazy panel"
   description="懒加载面板适合远程资源树，节点展开后再加载子级。"
   :code="lazyCode"
   :setup="cascaderPanelCodeSetup"
@@ -210,11 +210,11 @@ Cascader Panel 是常驻级联选择面板，适合放进抽屉、配置页、�
   </div>
 </DocDemo>
 
-## Cascader Panel API {#cascader-panel-api}
+## 接口说明 Cascader Panel API {#cascader-panel-api}
 
 <ComponentApiSection name="YCascaderPanel" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 根节点使用 `role="group"` 和 `aria-label` 表达常驻级联面板语义。
 - 每一列使用 `role="listbox"`，选项使用 `role="option"`；多选时列会声明 `aria-multiselectable`。

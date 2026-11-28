@@ -73,18 +73,18 @@ const disabledCode = [
 ].join('\n')
 </script>
 
-# Dropdown
+# 下拉菜单 Dropdown
 
 Dropdown 用于承载一组轻量操作。它比直接铺开按钮更节省空间，适合表格行操作、工具栏和卡片右上角菜单。
 
-::: tip TIP
+::: tip 提示 TIP
 `YDropdown` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic actions {#dropdown-basic-actions}
+## 基础用法 Basic actions {#dropdown-basic-actions}
 
 <DocDemo
-  title="Basic actions"
+  title="基础用法 Basic actions"
   description="基础菜单适合表格行、卡片和工具栏的轻量操作；select 事件返回完整菜单项。"
   :code="basicCode"
   :setup="dropdownSetup"
@@ -101,10 +101,10 @@ Dropdown 用于承载一组轻量操作。它比直接铺开按钮更节省空�
   </div>
 </DocDemo>
 
-## Hover and sticky menus {#dropdown-hover-and-sticky-menus}
+## 悬停与吸顶菜单 Hover and sticky menus {#dropdown-hover-and-sticky-menus}
 
 <DocDemo
-  title="Hover and sticky menus"
+  title="悬停与吸顶菜单 Hover and sticky menus"
   description="hover 菜单适合轻量工具栏，hideOnClick=false 适合连续选择多项。"
   :code="hoverCode"
   :setup="dropdownSetup"
@@ -127,10 +127,10 @@ Dropdown 用于承载一组轻量操作。它比直接铺开按钮更节省空�
   </div>
 </DocDemo>
 
-## Disabled actions {#dropdown-disabled-actions}
+## 禁用状态 Disabled actions {#dropdown-disabled-actions}
 
 <DocDemo
-  title="Disabled actions"
+  title="禁用状态 Disabled actions"
   description="整组操作不可用时禁用触发器，而不是暴露一个无法执行的菜单。"
   :code="disabledCode"
   :setup="dropdownSetup"
@@ -143,7 +143,7 @@ Dropdown 用于承载一组轻量操作。它比直接铺开按钮更节省空�
   />
 </DocDemo>
 
-## Usage notes {#dropdown-usage-notes}
+## 使用说明 Usage notes {#dropdown-usage-notes}
 
 - Dropdown 适合承载同一对象的一组轻量命令，不适合放复杂表单或长内容。
 - 表格行、卡片右上角和工具栏末端优先验证 `placement="bottom-end"` 或 `align="end"`，避免菜单溢出视口。
@@ -154,11 +154,11 @@ Dropdown 用于承载一组轻量操作。它比直接铺开按钮更节省空�
 - 常用动作不要全部藏进 Dropdown；高频主操作应保留为可见按钮。
 - 菜单项文案使用动词开头，并保持同一组菜单的语气和粒度一致。
 
-## Dropdown API {#dropdown-api}
+## 接口说明 Dropdown API {#dropdown-api}
 
 <ComponentApiSection name="YDropdown" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 触发器使用 `aria-haspopup="menu"`、`aria-expanded` 和 `aria-controls`。
 - 禁用触发器会设置 `aria-disabled`，并移除菜单关联，避免辅助技术误读为可展开入口。

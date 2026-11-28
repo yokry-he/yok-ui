@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YCarousel'
@@ -40,7 +41,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  ariaLabel: 'Carousel',
+  ariaLabel: '',
   autoplay: false,
   interval: 3000,
   pauseOnHover: true,
@@ -55,8 +56,10 @@ const emit = defineEmits<{
   'update:modelValue': [value: number]
   change: [payload: YCarouselChangePayload]
 }>()
+const yokConfig = useYokConfig()
 
 const internalActiveIndex = ref(0)
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('carousel.ariaLabel'))
 const isControlled = computed(() => props.modelValue !== undefined)
 const activeIndex = computed(() => {
   if (props.items.length === 0) {
@@ -213,7 +216,7 @@ defineExpose({
       `yok-carousel--indicators-${indicatorPosition}`
     ]"
     role="region"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
     :style="{ '--yok-carousel-height': height }"
     @mouseenter="handlePointerEnter"
     @mouseleave="handlePointerLeave"
@@ -234,8 +237,8 @@ defineExpose({
             [`yok-carousel__slide--${item.tone ?? 'primary'}`]: true
           }"
           role="group"
-          aria-roledescription="slide"
-          :aria-label="`Slide ${index + 1} of ${items.length}: ${item.title}`"
+          :aria-roledescription="yokConfig.t('carousel.slideRole')"
+          :aria-label="yokConfig.t('carousel.slide', { current: index + 1, count: items.length, title: item.title })"
           :aria-hidden="index === activeIndex ? 'false' : 'true'"
           v-show="index === activeIndex"
         >
@@ -260,7 +263,7 @@ defineExpose({
           class="yok-carousel__arrow yok-carousel__arrow--previous yok-focus-ring"
           type="button"
           data-carousel-action="previous"
-          aria-label="Previous slide"
+          :aria-label="yokConfig.t('carousel.previous')"
           :disabled="!loop && isAtStart"
           @click="previous"
         >
@@ -270,7 +273,7 @@ defineExpose({
           class="yok-carousel__arrow yok-carousel__arrow--next yok-focus-ring"
           type="button"
           data-carousel-action="next"
-          aria-label="Next slide"
+          :aria-label="yokConfig.t('carousel.next')"
           :disabled="!loop && isAtEnd"
           @click="next"
         >
@@ -283,7 +286,7 @@ defineExpose({
       v-if="showIndicators"
       class="yok-carousel__indicators"
       role="tablist"
-      aria-label="Carousel slides"
+      :aria-label="yokConfig.t('carousel.slides')"
     >
       <button
         v-for="(item, index) in items"
@@ -294,7 +297,7 @@ defineExpose({
         role="tab"
         :aria-selected="index === activeIndex ? 'true' : 'false'"
         :aria-current="index === activeIndex ? 'true' : undefined"
-        :aria-label="`Go to slide ${index + 1}: ${item.title}`"
+        :aria-label="yokConfig.t('carousel.indicator', { index: index + 1, title: item.title })"
         @click="setActiveItem(index)"
       >
         <span class="yok-carousel__indicator-dot" />

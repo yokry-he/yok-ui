@@ -30,41 +30,41 @@ const releaseRules: Record<string, YFormRule | YFormRule[]> = {
 }
 
 const options = [
-  { label: 'Core package', value: 'core' },
-  { label: 'Product package', value: 'product' },
-  { label: 'Admin package', value: 'admin' }
+  { label: '核心包 Core', value: 'core' },
+  { label: '产品包 Product', value: 'product' },
+  { label: '后台包 Admin', value: 'admin' }
 ]
 const aliasOptions = [
-  { label: 'Core package · 基础组件', value: 'core' },
-  { label: 'Product package · 业务组件', value: 'product' },
-  { label: 'Admin package · 管理端组件', value: 'admin' }
+  { label: '核心包 Core · 基础组件', value: 'core' },
+  { label: '产品包 Product · 业务组件', value: 'product' },
+  { label: '后台包 Admin · 管理端组件', value: 'admin' }
 ]
 const disabledOptions = [
-  { label: 'Core package', value: 'core' },
-  { label: 'Product package', value: 'product' },
-  { label: 'Admin package', value: 'admin', disabled: true }
+  { label: '核心包 Core', value: 'core' },
+  { label: '产品包 Product', value: 'product' },
+  { label: '后台包 Admin', value: 'admin', disabled: true }
 ]
 const groupedOptions = [
-  { label: 'Button', value: 'button', group: 'Basic' },
-  { label: 'Divider', value: 'divider', group: 'Basic' },
-  { label: 'Input', value: 'input', group: 'Form' },
-  { label: 'Select', value: 'select', group: 'Form' },
-  { label: 'Tooltip', value: 'tooltip', group: 'Overlay' }
+  { label: '按钮 Button', value: 'button', group: '基础组件 Basic' },
+  { label: '分割线 Divider', value: 'divider', group: '基础组件 Basic' },
+  { label: '输入框 Input', value: 'input', group: '表单组件 Form' },
+  { label: '选择器 Select', value: 'select', group: '表单组件 Form' },
+  { label: '文字提示 Tooltip', value: 'tooltip', group: '弹层 Overlay' }
 ]
 const packageOptions = [
-  { label: 'Component Select', value: 'component-select' },
-  { label: 'Component Cascader', value: 'component-cascader' },
-  { label: 'Component Tree', value: 'component-tree' }
+  { label: '选择器组件 Select', value: 'component-select' },
+  { label: '级联选择器组件 Cascader', value: 'component-cascader' },
+  { label: '树组件 Tree', value: 'component-tree' }
 ]
 const remotePackageOptions = [
-  { label: 'Core package', value: 'core' },
-  { label: 'Product package', value: 'product' },
-  { label: 'Admin package', value: 'admin' },
-  { label: 'Design token package', value: 'design-token' },
-  { label: 'Virtualized select package', value: 'virtualized-select' }
+  { label: '核心包 Core', value: 'core' },
+  { label: '产品包 Product', value: 'product' },
+  { label: '后台包 Admin', value: 'admin' },
+  { label: '设计令牌包 Design Token', value: 'design-token' },
+  { label: '虚拟化选择器包 Virtualized Select', value: 'virtualized-select' }
 ]
 const loadingOptions = [
-  { label: 'Loading from npm registry...', value: 'loading', disabled: true }
+  { label: '正在从 npm 仓库加载...', value: 'loading', disabled: true }
 ]
 function searchRemotePackages(query: string) {
   return new Promise<typeof remotePackageOptions>((resolve) => {
@@ -78,7 +78,7 @@ function searchRemotePackages(query: string) {
   })
 }
 const largeOptions = Array.from({ length: 1000 }, (_, index) => ({
-  label: `Package ${index + 1}`,
+  label: `软件包 ${index + 1}`,
   value: `pkg-${index + 1}`
 }))
 const emptyOptions: typeof options = []
@@ -106,41 +106,41 @@ const selectExampleSetup = [
   "const virtualizedValue = ref('pkg-12')",
   '',
   'const options = [',
-  "  { label: 'Core package', value: 'core' },",
-  "  { label: 'Product package', value: 'product' },",
-  "  { label: 'Admin package', value: 'admin' }",
+  "  { label: '核心包 Core', value: 'core' },",
+  "  { label: '产品包 Product', value: 'product' },",
+  "  { label: '后台包 Admin', value: 'admin' }",
   ']',
   'const aliasOptions = [',
-  "  { label: 'Core package · 基础组件', value: 'core' },",
-  "  { label: 'Product package · 业务组件', value: 'product' },",
-  "  { label: 'Admin package · 管理端组件', value: 'admin' }",
+  "  { label: '核心包 Core · 基础组件', value: 'core' },",
+  "  { label: '产品包 Product · 业务组件', value: 'product' },",
+  "  { label: '后台包 Admin · 管理端组件', value: 'admin' }",
   ']',
   'const disabledOptions = [',
-  "  { label: 'Core package', value: 'core' },",
-  "  { label: 'Product package', value: 'product' },",
-  "  { label: 'Admin package', value: 'admin', disabled: true }",
+  "  { label: '核心包 Core', value: 'core' },",
+  "  { label: '产品包 Product', value: 'product' },",
+  "  { label: '后台包 Admin', value: 'admin', disabled: true }",
   ']',
   'const groupedOptions = [',
-  "  { label: 'Button', value: 'button', group: 'Basic' },",
-  "  { label: 'Divider', value: 'divider', group: 'Basic' },",
-  "  { label: 'Input', value: 'input', group: 'Form' },",
-  "  { label: 'Select', value: 'select', group: 'Form' },",
-  "  { label: 'Tooltip', value: 'tooltip', group: 'Overlay' }",
+  "  { label: '按钮 Button', value: 'button', group: '基础组件 Basic' },",
+  "  { label: '分割线 Divider', value: 'divider', group: '基础组件 Basic' },",
+  "  { label: '输入框 Input', value: 'input', group: '表单组件 Form' },",
+  "  { label: '选择器 Select', value: 'select', group: '表单组件 Form' },",
+  "  { label: '文字提示 Tooltip', value: 'tooltip', group: '弹层 Overlay' }",
   ']',
   'const packageOptions = [',
-  "  { label: 'Component Select', value: 'component-select' },",
-  "  { label: 'Component Cascader', value: 'component-cascader' },",
-  "  { label: 'Component Tree', value: 'component-tree' }",
+  "  { label: '选择器组件 Select', value: 'component-select' },",
+  "  { label: '级联选择器组件 Cascader', value: 'component-cascader' },",
+  "  { label: '树组件 Tree', value: 'component-tree' }",
   ']',
   'const remotePackageOptions = [',
-  "  { label: 'Core package', value: 'core' },",
-  "  { label: 'Product package', value: 'product' },",
-  "  { label: 'Admin package', value: 'admin' },",
-  "  { label: 'Design token package', value: 'design-token' },",
-  "  { label: 'Virtualized select package', value: 'virtualized-select' }",
+  "  { label: '核心包 Core', value: 'core' },",
+  "  { label: '产品包 Product', value: 'product' },",
+  "  { label: '后台包 Admin', value: 'admin' },",
+  "  { label: '设计令牌包 Design Token', value: 'design-token' },",
+  "  { label: '虚拟化选择器包 Virtualized Select', value: 'virtualized-select' }",
   ']',
   'const loadingOptions = [',
-  "  { label: 'Loading from npm registry...', value: 'loading', disabled: true }",
+  "  { label: '正在从 npm 仓库加载...', value: 'loading', disabled: true }",
   ']',
   'function searchRemotePackages(query) {',
   '  return new Promise((resolve) => {',
@@ -154,7 +154,7 @@ const selectExampleSetup = [
   '  })',
   '}',
   'const largeOptions = Array.from({ length: 1000 }, (_, index) => ({',
-  '  label: `Package ${index + 1}`,',
+  '  label: `软件包 ${index + 1}`,',
   '  value: `pkg-${index + 1}`',
   '}))',
   'const emptyOptions = []'
@@ -165,9 +165,9 @@ import { YSelect } from '@yok-ui/core'
 
 const value = ref('')
 const options = [
-  { label: 'Core package', value: 'core' },
-  { label: 'Product package', value: 'product' },
-  { label: 'Admin package', value: 'admin' }
+  { label: '核心包 Core', value: 'core' },
+  { label: '产品包 Product', value: 'product' },
+  { label: '后台包 Admin', value: 'admin' }
 ]`
 
 const disabledOptionsSetup = `import { ref } from 'vue'
@@ -175,9 +175,9 @@ import { YSelect } from '@yok-ui/core'
 
 const value = ref('')
 const disabledOptions = [
-  { label: 'Core package', value: 'core' },
-  { label: 'Product package', value: 'product' },
-  { label: 'Admin package', value: 'admin', disabled: true }
+  { label: '核心包 Core', value: 'core' },
+  { label: '产品包 Product', value: 'product' },
+  { label: '后台包 Admin', value: 'admin', disabled: true }
 ]`
 
 const groupedSetup = `import { ref } from 'vue'
@@ -185,11 +185,11 @@ import { YSelect } from '@yok-ui/core'
 
 const value = ref('select')
 const groupedOptions = [
-  { label: 'Button', value: 'button', group: 'Basic' },
-  { label: 'Divider', value: 'divider', group: 'Basic' },
-  { label: 'Input', value: 'input', group: 'Form' },
-  { label: 'Select', value: 'select', group: 'Form' },
-  { label: 'Tooltip', value: 'tooltip', group: 'Overlay' }
+  { label: '按钮 Button', value: 'button', group: '基础组件 Basic' },
+  { label: '分割线 Divider', value: 'divider', group: '基础组件 Basic' },
+  { label: '输入框 Input', value: 'input', group: '表单组件 Form' },
+  { label: '选择器 Select', value: 'select', group: '表单组件 Form' },
+  { label: '文字提示 Tooltip', value: 'tooltip', group: '弹层 Overlay' }
 ]`
 
 const multipleSetup = `import { ref } from 'vue'
@@ -197,9 +197,9 @@ import { YSelect } from '@yok-ui/core'
 
 const value = ref(['core', 'product'])
 const options = [
-  { label: 'Core package', value: 'core' },
-  { label: 'Product package', value: 'product' },
-  { label: 'Admin package', value: 'admin' }
+  { label: '核心包 Core', value: 'core' },
+  { label: '产品包 Product', value: 'product' },
+  { label: '后台包 Admin', value: 'admin' }
 ]`
 
 const formSetup = [
@@ -217,36 +217,36 @@ const formSetup = [
   '}'
 ].join('\n')
 
-const basicCode = `<YSelect v-model="basicValue" placeholder="Select" :options="options" style="width: 240px" />`
-const optionsCode = `<YSelect v-model="optionsValue" placeholder="Select" :options="aliasOptions" style="width: 240px" />`
-const disabledOptionCode = `<YSelect v-model="disabledOptionValue" placeholder="Select" :options="disabledOptions" style="width: 240px" />`
-const disabledCode = `<YSelect v-model="disabledValue" disabled placeholder="Select" :options="options" style="width: 240px" />`
-const clearableCode = `<YSelect v-model="clearableValue" clearable placeholder="Select" :options="options" style="width: 240px" />`
+const basicCode = `<YSelect v-model="basicValue" placeholder="请选择" :options="options" style="width: 240px" />`
+const optionsCode = `<YSelect v-model="optionsValue" placeholder="请选择" :options="aliasOptions" style="width: 240px" />`
+const disabledOptionCode = `<YSelect v-model="disabledOptionValue" placeholder="请选择" :options="disabledOptions" style="width: 240px" />`
+const disabledCode = `<YSelect v-model="disabledValue" disabled placeholder="请选择" :options="options" style="width: 240px" />`
+const clearableCode = `<YSelect v-model="clearableValue" clearable placeholder="请选择" :options="options" style="width: 240px" />`
 const sizeCode = `<div class="demo-stack demo-stack--inline">
-  <YSelect v-model="sizeValue" size="large" placeholder="Large" :options="options" style="width: 220px" />
-  <YSelect v-model="sizeValue" placeholder="Default" :options="options" style="width: 220px" />
-  <YSelect v-model="sizeValue" size="small" placeholder="Small" :options="options" style="width: 220px" />
+  <YSelect v-model="sizeValue" size="large" placeholder="大尺寸" :options="options" style="width: 220px" />
+  <YSelect v-model="sizeValue" placeholder="默认尺寸" :options="options" style="width: 220px" />
+  <YSelect v-model="sizeValue" size="small" placeholder="小尺寸" :options="options" style="width: 220px" />
 </div>`
-const multipleCode = `<YSelect v-model="multipleValue" multiple clearable placeholder="Select" :options="options" style="width: 320px" />`
-const customLabelCode = `<YSelect v-model="customLabelValue" placeholder="Select" :options="aliasOptions" style="width: 320px" />`
-const groupedCode = `<YSelect v-model="groupedValue" placeholder="Select" :options="groupedOptions" style="width: 280px" />`
+const multipleCode = `<YSelect v-model="multipleValue" multiple clearable placeholder="请选择" :options="options" style="width: 320px" />`
+const customLabelCode = `<YSelect v-model="customLabelValue" placeholder="请选择" :options="aliasOptions" style="width: 320px" />`
+const groupedCode = `<YSelect v-model="groupedValue" placeholder="请选择" :options="groupedOptions" style="width: 280px" />`
 const filterableCode = `<YSelect
   v-model="filterableValue"
   filterable
-  search-placeholder="Search packages"
-  empty-text="No package matches"
-  placeholder="Select"
+  search-placeholder="搜索发布包"
+  empty-text="没有匹配的发布包"
+  placeholder="请选择"
   :options="options"
   style="width: 280px"
 />`
 const remoteCode = `<YSelect
   v-model="remoteValue"
   filterable
-  search-placeholder="Search remote packages"
+  search-placeholder="搜索远程发布包"
   loading-text="Loading remote packages..."
   remote-error-text="Remote search failed"
   :remote-method="searchRemotePackages"
-  placeholder="Select"
+  placeholder="请选择"
   :options="remotePackageOptions"
   style="width: 280px"
 />`
@@ -254,19 +254,19 @@ const creatableCode = `<YSelect
   v-model="creatableValue"
   filterable
   allow-create
-  search-placeholder="Search or create"
-  placeholder="Select"
+  search-placeholder="搜索或创建"
+  placeholder="请选择"
   :options="options"
   style="width: 280px"
 />`
-const valueKeyCode = `<YSelect v-model="valueKeyValue" placeholder="Select" :options="packageOptions" style="width: 280px" />`
+const valueKeyCode = `<YSelect v-model="valueKeyValue" placeholder="请选择" :options="packageOptions" style="width: 280px" />`
 const collapseTagsCode = `<YSelect
   v-model="collapsedValue"
   multiple
   collapse-tags
   :max-collapse-tags="2"
   clearable
-  placeholder="Select"
+  placeholder="请选择"
   :options="options"
   style="width: 360px"
 />`
@@ -274,7 +274,7 @@ const loadingCode = `<YSelect
   v-model="loadingValue"
   loading
   loading-text="正在加载组件..."
-  placeholder="Select"
+  placeholder="请选择"
   :options="loadingOptions"
   style="width: 280px"
 />`
@@ -282,7 +282,7 @@ const emptyCode = `<YSelect
   v-model="emptyValue"
   filterable
   empty-text="没有匹配的组件"
-  placeholder="Select"
+  placeholder="请选择"
   :options="emptyOptions"
   style="width: 280px"
 />`
@@ -293,20 +293,20 @@ const virtualCode = `<YSelect
   :virtual-height="220"
   :virtual-item-height="36"
   :virtual-overscan="2"
-  placeholder="Select"
+  placeholder="请选择"
   :options="largeOptions"
   style="width: 320px"
 />`
 const formCode = [
   '<YForm :model="releaseForm" :rules="releaseRules">',
-  '  <YFormItem prop="packageName" label="Release package" required v-slot="{ error, invalid, labelFor, messageId, validate }">',
+  '  <YFormItem prop="packageName" label="发布包" required v-slot="{ error, invalid, labelFor, messageId, validate }">',
   '    <YSelect',
   '      :id="labelFor"',
   '      :model-value="releaseForm.packageName"',
-  '      placeholder="Choose package"',
+  '      placeholder="请选择包"',
   '      clearable',
   '      filterable',
-  '      search-placeholder="Search release package"',
+  '      search-placeholder="搜索发布包"',
   '      :options="options"',
   '      :error="error"',
   '      :invalid="invalid"',
@@ -318,11 +318,11 @@ const formCode = [
 ].join('\n')
 </script>
 
-# Select 选择器
+# 选择器 Select
 
 当选项过多时，使用下拉菜单展示并选择内容。Yok UI 的 Select 保持 `combobox + listbox` 语义，并通过统一的弹层定位能力处理翻转、视口避让和键盘焦点。
 
-::: tip TIP
+::: tip 提示 TIP
 `YSelect` 会尽量继承容器宽度。用于行内表单、工具栏或窄布局时，建议像 Element Plus 文档中一样为组件或外层容器设置稳定宽度，避免弹层宽度和触发器宽度不一致。
 :::
 
@@ -338,7 +338,7 @@ const formCode = [
   :setup="selectExampleSetup"
   :usage="['v-model', 'options', 'single select']"
 >
-  <YSelect v-model="basicValue" placeholder="Select" :options="options" style="width: 240px" />
+  <YSelect v-model="basicValue" placeholder="请选择" :options="options" style="width: 240px" />
 </DocDemo>
 
 ## Options 属性 {#options-attributes}
@@ -353,7 +353,7 @@ const formCode = [
   :setup="selectExampleSetup"
   :usage="['label', 'value', 'data driven']"
 >
-  <YSelect v-model="optionsValue" placeholder="Select" :options="aliasOptions" style="width: 240px" />
+  <YSelect v-model="optionsValue" placeholder="请选择" :options="aliasOptions" style="width: 240px" />
 </DocDemo>
 
 ## 有禁用选项 {#disabled-option}
@@ -368,7 +368,7 @@ const formCode = [
   :setup="selectExampleSetup"
   :usage="['disabled option', 'listbox']"
 >
-  <YSelect v-model="disabledOptionValue" placeholder="Select" :options="disabledOptions" style="width: 240px" />
+  <YSelect v-model="disabledOptionValue" placeholder="请选择" :options="disabledOptions" style="width: 240px" />
 </DocDemo>
 
 ## 禁用状态 {#disabled}
@@ -383,7 +383,7 @@ const formCode = [
   :setup="selectExampleSetup"
   :usage="['disabled', 'readonly flow']"
 >
-  <YSelect v-model="disabledValue" disabled placeholder="Select" :options="options" style="width: 240px" />
+  <YSelect v-model="disabledValue" disabled placeholder="请选择" :options="options" style="width: 240px" />
 </DocDemo>
 
 ## 可清空 {#clearable}
@@ -398,7 +398,7 @@ const formCode = [
   :setup="selectExampleSetup"
   :usage="['clearable', 'clear event']"
 >
-  <YSelect v-model="clearableValue" clearable placeholder="Select" :options="options" style="width: 240px" />
+  <YSelect v-model="clearableValue" clearable placeholder="请选择" :options="options" style="width: 240px" />
 </DocDemo>
 
 ## 尺寸 {#sizes}
@@ -414,9 +414,9 @@ const formCode = [
   :usage="['size', 'config provider']"
 >
   <div class="demo-stack demo-stack--inline">
-    <YSelect v-model="sizeValue" size="large" placeholder="Large" :options="options" style="width: 220px" />
-    <YSelect v-model="sizeValue" placeholder="Default" :options="options" style="width: 220px" />
-    <YSelect v-model="sizeValue" size="small" placeholder="Small" :options="options" style="width: 220px" />
+    <YSelect v-model="sizeValue" size="large" placeholder="大尺寸" :options="options" style="width: 220px" />
+    <YSelect v-model="sizeValue" placeholder="默认尺寸" :options="options" style="width: 220px" />
+    <YSelect v-model="sizeValue" size="small" placeholder="小尺寸" :options="options" style="width: 220px" />
   </div>
 </DocDemo>
 
@@ -432,7 +432,7 @@ const formCode = [
   :setup="selectExampleSetup"
   :usage="['multiple', 'tags', 'aria-multiselectable']"
 >
-  <YSelect v-model="multipleValue" multiple clearable placeholder="Select" :options="options" style="width: 320px" />
+  <YSelect v-model="multipleValue" multiple clearable placeholder="请选择" :options="options" style="width: 320px" />
 </DocDemo>
 
 ## 自定义模板 {#custom-template}
@@ -447,7 +447,7 @@ Element Plus 使用插槽自定义选项模板；Yok UI 当前版本采用数据
   :setup="selectExampleSetup"
   :usage="['label', 'structured option', 'api honest']"
 >
-  <YSelect v-model="customLabelValue" placeholder="Select" :options="aliasOptions" style="width: 320px" />
+  <YSelect v-model="customLabelValue" placeholder="请选择" :options="aliasOptions" style="width: 320px" />
 </DocDemo>
 
 ## 将选项进行分组 {#option-group}
@@ -462,7 +462,7 @@ Element Plus 使用插槽自定义选项模板；Yok UI 当前版本采用数据
   :setup="selectExampleSetup"
   :usage="['group', 'option category']"
 >
-  <YSelect v-model="groupedValue" placeholder="Select" :options="groupedOptions" style="width: 280px" />
+  <YSelect v-model="groupedValue" placeholder="请选择" :options="groupedOptions" style="width: 280px" />
 </DocDemo>
 
 ## 筛选选项 {#filterable}
@@ -480,9 +480,9 @@ Element Plus 使用插槽自定义选项模板；Yok UI 当前版本采用数据
   <YSelect
     v-model="filterableValue"
     filterable
-    search-placeholder="Search packages"
-    empty-text="No package matches"
-    placeholder="Select"
+    search-placeholder="搜索发布包"
+    empty-text="没有匹配的发布包"
+    placeholder="请选择"
     :options="options"
     style="width: 280px"
   />
@@ -503,11 +503,11 @@ Element Plus 使用插槽自定义选项模板；Yok UI 当前版本采用数据
   <YSelect
     v-model="remoteValue"
     filterable
-    search-placeholder="Search remote packages"
+    search-placeholder="搜索远程发布包"
     loading-text="Loading remote packages..."
     remote-error-text="Remote search failed"
     :remote-method="searchRemotePackages"
-    placeholder="Select"
+    placeholder="请选择"
     :options="remotePackageOptions"
     style="width: 280px"
   />
@@ -529,8 +529,8 @@ Element Plus 使用插槽自定义选项模板；Yok UI 当前版本采用数据
     v-model="creatableValue"
     filterable
     allow-create
-    search-placeholder="Search or create"
-    placeholder="Select"
+    search-placeholder="搜索或创建"
+    placeholder="请选择"
     :options="options"
     style="width: 280px"
   />
@@ -548,7 +548,7 @@ Element Plus 的 `value-key` 用于对象值场景。Yok UI 当前 `YSelectValue
   :setup="selectExampleSetup"
   :usage="['stable value', 'business key']"
 >
-  <YSelect v-model="valueKeyValue" placeholder="Select" :options="packageOptions" style="width: 280px" />
+  <YSelect v-model="valueKeyValue" placeholder="请选择" :options="packageOptions" style="width: 280px" />
 </DocDemo>
 
 ## 自定义标签 {#custom-tag}
@@ -569,7 +569,7 @@ Element Plus 的 `value-key` 用于对象值场景。Yok UI 当前 `YSelectValue
     collapse-tags
     :max-collapse-tags="2"
     clearable
-    placeholder="Select"
+    placeholder="请选择"
     :options="options"
     style="width: 360px"
   />
@@ -591,7 +591,7 @@ Element Plus 的 `value-key` 用于对象值场景。Yok UI 当前 `YSelectValue
     v-model="loadingValue"
     loading
     loading-text="正在加载组件..."
-    placeholder="Select"
+    placeholder="请选择"
     :options="loadingOptions"
     style="width: 280px"
   />
@@ -613,7 +613,7 @@ Element Plus 的 `value-key` 用于对象值场景。Yok UI 当前 `YSelectValue
     v-model="emptyValue"
     filterable
     empty-text="没有匹配的组件"
-    placeholder="Select"
+    placeholder="请选择"
     :options="emptyOptions"
     style="width: 280px"
   />
@@ -638,7 +638,7 @@ Element Plus 的 `value-key` 用于对象值场景。Yok UI 当前 `YSelectValue
     :virtual-height="220"
     :virtual-item-height="36"
     :virtual-overscan="2"
-    placeholder="Select"
+    placeholder="请选择"
     :options="largeOptions"
     style="width: 320px"
   />
@@ -657,14 +657,14 @@ Element Plus 的 `value-key` 用于对象值场景。Yok UI 当前 `YSelectValue
   :usage="['YForm', 'aria-describedby', 'validation']"
 >
   <YForm :model="releaseForm" :rules="releaseRules">
-    <YFormItem prop="packageName" label="Release package" required v-slot="{ error, invalid, labelFor, messageId, validate }">
+    <YFormItem prop="packageName" label="发布包" required v-slot="{ error, invalid, labelFor, messageId, validate }">
       <YSelect
         :id="labelFor"
         :model-value="releaseForm.packageName"
-        placeholder="Choose package"
+        placeholder="请选择包"
         clearable
         filterable
-        search-placeholder="Search release package"
+        search-placeholder="搜索发布包"
         :options="options"
         :error="error"
         :invalid="invalid"
@@ -675,13 +675,13 @@ Element Plus 的 `value-key` 用于对象值场景。Yok UI 当前 `YSelectValue
   </YForm>
 </DocDemo>
 
-## Select API {#select-api}
+## 接口说明 Select API {#select-api}
 
 Yok UI 的 Select API 和示例保持同源维护，以下数据来自组件注册表。
 
 <ComponentApiSection name="YSelect" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 触发器使用 `combobox` 语义，并通过 `aria-expanded`、`aria-controls`、`aria-activedescendant` 关联弹层。
 - 弹层使用 `listbox` 和 `option` 语义，多选状态会同步到 `aria-selected`。

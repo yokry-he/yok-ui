@@ -3,8 +3,8 @@
 }
 
 .yok-focus-ring:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--yok-color-primary) 35%, transparent);
-  outline-offset: 2px;
+  outline: var(--yok-semantic-focus-ring-width, 3px) solid var(--yok-semantic-focus-ring-color, var(--yok-color-primary));
+  outline-offset: var(--yok-semantic-focus-ring-offset, 2px);
 }
 
 .yok-sr-only {

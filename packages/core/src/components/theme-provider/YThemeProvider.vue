@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import type { YokThemeName, YokThemeTokens } from '@yok-ui/themes'
+import type {
+  DeepPartial,
+  YokThemeDefinition,
+  YokThemeDensitySelection,
+  YokThemeFamilyId,
+  YokThemeFontSelection,
+  YokThemeMode,
+  YokThemeMotion,
+  YokThemeName,
+  YokThemeTokens
+} from '@yok-ui/themes'
 import {
   YConfigProvider,
   type YokConfigDensity,
@@ -15,13 +25,15 @@ interface Props {
   density?: YokConfigDensity
   font?: YokFontInput
   tokens?: YokThemeTokens
+  themeFamily?: YokThemeFamilyId
+  themeMode?: YokThemeMode
+  themeDensity?: YokThemeDensitySelection
+  themeFont?: YokThemeFontSelection
+  themeMotion?: YokThemeMotion
+  themeOverrides?: DeepPartial<YokThemeDefinition>
 }
 
-withDefaults(defineProps<Props>(), {
-  theme: 'yok-light',
-  density: 'comfortable',
-  font: 'system'
-})
+defineProps<Props>()
 </script>
 
 <template>
@@ -31,6 +43,12 @@ withDefaults(defineProps<Props>(), {
     :density="density"
     :font="font"
     :tokens="tokens"
+    :theme-family="themeFamily"
+    :theme-mode="themeMode"
+    :theme-density="themeDensity"
+    :theme-font="themeFont"
+    :theme-motion="themeMotion"
+    :theme-overrides="themeOverrides"
   >
     <slot />
   </YConfigProvider>

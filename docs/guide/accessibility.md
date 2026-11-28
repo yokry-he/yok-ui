@@ -1,8 +1,8 @@
-# Accessibility
+# 无障碍访问 Accessibility
 
 Yok UI 的目标是先建立可访问的默认行为，再逐步补齐更复杂的键盘交互和焦点管理。
 
-## Baseline rules
+## 基线规则 Baseline rules
 
 | Area | Rule |
 | --- | --- |
@@ -16,11 +16,11 @@ Yok UI 的目标是先建立可访问的默认行为，再逐步补齐更复杂�
 | Floating dismiss | 点击型非模态弹层支持外部 pointer 和顶层 Escape 关闭，且不会把触发器、弹层内部或更高层弹层内部交互误判为外部点击 |
 | Navigation | `YPagination`、`YBreadcrumb` 和 `YSteps` 使用 `nav`、可命名区域和当前项语义 |
 
-## Component notes
+## 组件说明 Component notes
 
 这些组件说明会同步沉淀到 `.vitepress/data/interactionContracts.ts` 和 `.vitepress/data/accessibilityEvidence.ts`。凡是包含弹层、选择、树、表格、表单错误恢复、命令面板或后台数据操作的组件，都需要登记键盘路径、焦点行为、ARIA 语义和测试证据；否则成熟度看板会把它标记为待补交互契约。
 
-## Evidence model
+## 证据模型 Evidence model
 
 Yok UI 现在把可访问性成熟度拆成两层数据：
 
@@ -37,7 +37,7 @@ Yok UI 现在把可访问性成熟度拆成两层数据：
 3. 为组件实现测试文件；如果是弹层、选择器、表格、树、Transfer、命令面板、表单错误恢复或后台数据操作组件，还必须补 `interactionContracts`。
 4. 运行 `pnpm docs:a11y`，确保成熟度页展示的文档、测试、审计目标和运行时审计核心都保持可用。
 
-## Docs audit targets
+## 文档审计目标 Docs audit targets
 
 官网本身也进入可访问性治理。`docsA11yAuditTargets` 会覆盖：
 
@@ -123,7 +123,7 @@ DOCS_A11Y_BASE_URL=http://127.0.0.1:5179 pnpm docs:a11y:runtime
 | `YVirtualList` | 使用 `role="list"` / `role="listitem"`、`aria-setsize` 和 `aria-posinset` 表达虚拟化后的完整列表位置 |
 | `YTree` | 使用 `role="tree"` / `role="treeitem"`、`aria-level`、`aria-expanded`、`aria-selected`，勾选框使用 `aria-checked` 并支持 mixed 半选状态；异步节点加载暴露 `aria-busy`、`role="status"` 和 `role="alert"`；拖拽模式保留原生 Drag and Drop 与键盘树导航，支持方向键、Home / End、Enter / Space |
 
-## Current gaps
+## 当前差距 Current gaps
 
 | Gap | Planned direction |
 | --- | --- |

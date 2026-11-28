@@ -25,18 +25,18 @@ const errorCode = [
 ].join('\n')
 </script>
 
-# Textarea
+# 文本域 Textarea
 
 Textarea 用于多行文本输入，适合说明、备注、描述和配置内容。
 
-::: tip TIP
+::: tip 提示 TIP
 `YTextarea` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic textarea {#textarea-basic-textarea}
+## 基础用法 Basic textarea {#textarea-basic-textarea}
 
 <DocDemo
-  title="Basic textarea"
+  title="基础用法 Basic textarea"
   description="多行文本输入适合说明、备注和描述字段，helper 用于补充输入期望。"
   :code="basicCode"
   :setup="textareaSetup"
@@ -46,10 +46,10 @@ Textarea 用于多行文本输入，适合说明、备注、描述和配置内�
   <p class="demo-note">Characters: {{ text.length }}</p>
 </DocDemo>
 
-## Error state {#textarea-error-state}
+## 错误状态 Error state {#textarea-error-state}
 
 <DocDemo
-  title="Error state"
+  title="错误状态 Error state"
   description="错误态会同步 aria-invalid，并把错误文案作为可感知反馈。"
   :code="errorCode"
   :setup="textareaSetup"
@@ -63,11 +63,13 @@ Textarea 用于多行文本输入，适合说明、备注、描述和配置内�
   />
 </DocDemo>
 
-## Textarea API {#textarea-api}
+## 接口说明 Textarea API {#textarea-api}
 
 <ComponentApiSection name="YTextarea" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
+
+标签点击后聚焦文本域，辅助说明与错误提示通过 aria-describedby 关联。中文输入法确认候选后更新绑定值。
 
 - `label` 会作为多行输入的可访问名称，避免只依赖 placeholder。
 - `helper` 和 `error` 应与输入框建立描述关系，错误态需要同步 `aria-invalid`。

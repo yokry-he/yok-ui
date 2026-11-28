@@ -15,6 +15,7 @@ import {
   type YDateShortcut
 } from './date'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YDatePickerPanel'
@@ -43,7 +44,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
   ariaLabel: '',
   ariaDescribedby: '',
-  locale: 'en-US',
+  locale: '',
   disabled: false,
   disabledDate: undefined,
   shortcuts: () => [],
@@ -60,8 +61,11 @@ const emit = defineEmits<{
   select: [cell: YDatePickerCell]
   'panel-change': [value: string]
 }>()
+const yokConfig = useYokConfig()
 
 const generatedId = useId()
+const resolvedLocale = computed(() => props.locale || yokConfig.locale.value)
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('datePickerPanel.ariaLabel'))
 const selectedDate = computed(() => parseDateValue(props.modelValue))
 const initialDate = computed(() => selectedDate.value ?? props.today ?? new Date())
 const panelDate = ref(startOfMonth(initialDate.value))
@@ -70,8 +74,8 @@ const activeDate = ref(initialDate.value)
 const panelId = computed(() => props.id || `yok-date-picker-panel-${generatedId}`)
 const labelId = computed(() => props.label ? `${panelId.value}-label` : undefined)
 const errorId = computed(() => `${panelId.value}-error`)
-const monthLabel = computed(() => getMonthLabel(panelDate.value, props.locale))
-const weekdayLabels = computed(() => getWeekdayLabels(props.locale))
+const monthLabel = computed(() => getMonthLabel(panelDate.value, resolvedLocale.value))
+const weekdayLabels = computed(() => getWeekdayLabels(resolvedLocale.value))
 const hasInvalidState = computed(() => props.invalid || Boolean(props.error))
 const describedBy = computed(() => {
   const ids = [props.ariaDescribedby, props.error ? errorId.value : '']
@@ -208,18 +212,18 @@ function getShortcutAriaLabel(shortcut: { label: string; time?: string; descript
 }
 
 function getCellAriaLabel(cell: YDatePickerCell) {
-  const dateLabel = new Intl.DateTimeFormat(props.locale, {
+  const dateLabel = new Intl.DateTimeFormat(resolvedLocale.value, {
     month: 'long',
     day: 'numeric',
     year: 'numeric'
   }).format(cell.date)
 
   if (cell.selected) {
-    return `Selected date, ${dateLabel}`
+    return yokConfig.t('calendar.selectedDate', { date: dateLabel })
   }
 
   if (cell.today) {
-    return `Today, ${dateLabel}`
+    return yokConfig.t('calendar.todayDate', { date: dateLabel })
   }
 
   return dateLabel
@@ -278,7 +282,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
     }"
     role="group"
     :aria-labelledby="label ? labelId : undefined"
-    :aria-label="label ? undefined : ariaLabel || 'Date picker panel'"
+    :aria-label="label ? undefined : resolvedAriaLabel"
     :aria-describedby="describedBy"
     :aria-invalid="hasInvalidState ? 'true' : 'false'"
     @keydown="handleCalendarKeydown"
@@ -288,11 +292,11 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         <span v-if="label" :id="labelId" class="yok-date-picker-panel__label">{{ label }}</span>
         <strong class="yok-date-picker-panel__title">{{ monthLabel }}</strong>
       </div>
-      <div class="yok-date-picker-panel__actions" aria-label="Calendar controls">
+      <div class="yok-date-picker-panel__actions" :aria-label="yokConfig.t('calendar.controls')">
         <button
           class="yok-date-picker-panel__nav yok-focus-ring"
           type="button"
-          aria-label="Previous month"
+          :aria-label="yokConfig.t('datePicker.previousMonth')"
           :disabled="disabled"
           @click="movePanel(-1)"
         >
@@ -301,7 +305,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         <button
           class="yok-date-picker-panel__nav yok-focus-ring"
           type="button"
-          aria-label="Next month"
+          :aria-label="yokConfig.t('datePicker.nextMonth')"
           :disabled="disabled"
           @click="movePanel(1)"
         >
@@ -310,7 +314,12 @@ function handleCalendarKeydown(event: KeyboardEvent) {
       </div>
     </header>
 
-    <div v-if="resolvedShortcuts.length" class="yok-date-picker-panel__shortcuts" role="group" aria-label="Date shortcuts">
+    <div
+      v-if="resolvedShortcuts.length"
+      class="yok-date-picker-panel__shortcuts"
+      role="group"
+      :aria-label="yokConfig.t('datePickerPanel.shortcuts')"
+    >
       <button
         v-for="shortcut in resolvedShortcuts"
         :key="`${shortcut.label}-${shortcut.value}`"

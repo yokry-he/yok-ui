@@ -12,6 +12,7 @@ import {
   type YTableSortOrder,
   type YTableSortPayload
 } from '@yok-ui/core'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 import {
   YBulkActionBar,
   type YBulkActionItem,
@@ -129,9 +130,7 @@ const props = withDefaults(defineProps<Props>(), {
   title: '',
   description: '',
   rowKey: 'id',
-  emptyText: 'No data yet',
   loading: false,
-  loadingText: 'Loading data...',
   caption: '',
   summary: '',
   maxHeight: undefined,
@@ -148,7 +147,6 @@ const props = withDefaults(defineProps<Props>(), {
   selectedRowKeys: undefined,
   bulkActions: () => [],
   bulkActionTitle: '',
-  bulkActionClearText: 'Clear',
   stickyBulkActions: false,
   page: 1,
   pageSize: 10,
@@ -161,7 +159,6 @@ const props = withDefaults(defineProps<Props>(), {
   columnKeys: undefined,
   defaultColumnKeys: () => [],
   showColumnSettings: false,
-  columnResetText: 'Reset columns',
   reorderableColumns: false,
   virtualized: false,
   virtualHeight: 320,
@@ -204,6 +201,11 @@ const internalColumnWidths = ref<Record<string, number>>(getInitialColumnWidths(
 const internalSelectedRowKeys = ref<string[]>(props.selectedRowKeys ? [...props.selectedRowKeys] : [])
 const internalDensity = ref<YDataTableDensity>(props.defaultViewPreference?.density ?? props.defaultDensity)
 const internalFilters = ref<YTableFilterState>(getInitialFilters())
+const { adminText, commonText } = useAdminLocale()
+const resolvedEmptyText = computed(() => commonText(props.emptyText, 'common.noData'))
+const resolvedLoadingText = computed(() => commonText(props.loadingText, 'common.loading'))
+const resolvedBulkActionClearText = computed(() => commonText(props.bulkActionClearText, 'common.clear'))
+const resolvedColumnResetText = computed(() => adminText(props.columnResetText, '重置列设置'))
 const selectedRowKeysValue = computed(() => props.selectedRowKeys ?? internalSelectedRowKeys.value)
 const selectedCount = computed(() => selectedRowKeysValue.value.length)
 const columnKeysValue = computed(() => props.columnKeys ?? props.viewPreference?.columnKeys ?? internalColumnKeys.value)
@@ -346,16 +348,15 @@ const tableSummary = computed(() => {
 
   const visibleCount = visibleData.value.length
   const total = totalValue.value
-  const itemLabel = total === 1 ? 'item' : 'items'
   const selectedSuffix = props.selectable && selectedCount.value
-    ? ` · ${selectedCount.value} selected`
+    ? ` · 已选择 ${selectedCount.value} 项`
     : ''
 
   if (props.pagination) {
-    return `Page ${props.page} · ${visibleCount} shown of ${total} ${itemLabel}${selectedSuffix}`
+    return `第 ${props.page} 页 · 显示 ${visibleCount}/${total} 项${selectedSuffix}`
   }
 
-  return `${visibleCount} shown${selectedSuffix}`
+  return `显示 ${visibleCount} 项${selectedSuffix}`
 })
 
 function createRequestPayload(
@@ -605,21 +606,21 @@ function handleRefresh() {
         :disabled="loading"
         @click="handleRefresh"
       >
-        Refresh
+        刷新
       </button>
     </YDataToolbar>
 
-    <section v-if="shouldShowSettings" class="yok-data-table__settings" aria-label="Table view settings">
+    <section v-if="shouldShowSettings" class="yok-data-table__settings" aria-label="表格视图设置">
       <div v-if="showColumnSettings" class="yok-data-table__setting-group">
         <div class="yok-data-table__setting-head">
-          <strong>Columns</strong>
+          <strong>列设置</strong>
           <button
             class="yok-data-table__column-reset yok-focus-ring"
             type="button"
             :disabled="!canResetColumns"
             @click="resetColumns"
           >
-            {{ columnResetText }}
+            {{ resolvedColumnResetText }}
           </button>
         </div>
         <div
@@ -637,12 +638,12 @@ function handleRefresh() {
             />
             <span>{{ column.label }}</span>
           </label>
-          <span v-if="reorderableColumns" class="yok-data-table__column-moves" aria-label="Column order controls">
+          <span v-if="reorderableColumns" class="yok-data-table__column-moves" aria-label="列顺序控制">
             <button
               class="yok-data-table__column-move yok-focus-ring"
               type="button"
               :disabled="columnIndex === 0"
-              :aria-label="`Move ${column.label} column left`"
+              :aria-label="`将${column.label}列左移`"
               @click="moveColumn(column.key, -1)"
             >
               ↑
@@ -651,7 +652,7 @@ function handleRefresh() {
               class="yok-data-table__column-move yok-focus-ring"
               type="button"
               :disabled="columnIndex === visibleColumns.length - 1"
-              :aria-label="`Move ${column.label} column right`"
+              :aria-label="`将${column.label}列右移`"
               @click="moveColumn(column.key, 1)"
             >
               ↓
@@ -675,8 +676,8 @@ function handleRefresh() {
         </label>
       </div>
       <div v-if="showDensitySettings" class="yok-data-table__setting-group">
-        <strong>Density</strong>
-        <div class="yok-data-table__density-toggle" role="group" aria-label="Table density">
+        <strong>密度</strong>
+        <div class="yok-data-table__density-toggle" role="group" aria-label="表格密度">
           <button
             type="button"
             class="yok-data-table__density-button yok-focus-ring"
@@ -684,7 +685,7 @@ function handleRefresh() {
             :aria-pressed="densityValue === 'comfortable'"
             @click="commitDensity('comfortable')"
           >
-            Comfortable
+            舒适
           </button>
           <button
             type="button"
@@ -693,18 +694,18 @@ function handleRefresh() {
             :aria-pressed="densityValue === 'compact'"
             @click="commitDensity('compact')"
           >
-            Compact
+            紧凑
           </button>
         </div>
       </div>
-      <div v-if="showFilterSummary && hasActiveFilters" class="yok-data-table__setting-group yok-data-table__filter-summary" role="group" aria-label="Active table filters">
-        <strong>Filters</strong>
+      <div v-if="showFilterSummary && hasActiveFilters" class="yok-data-table__setting-group yok-data-table__filter-summary" role="group" aria-label="当前表格筛选条件">
+        <strong>筛选条件</strong>
         <button
           v-for="item in activeFilterItems"
           :key="item.id"
           class="yok-data-table__filter-chip yok-focus-ring"
           type="button"
-          :aria-label="`Clear filter ${item.columnLabel}: ${item.label}`"
+          :aria-label="`清除筛选条件${item.columnLabel}：${item.label}`"
           @click="clearFilterValue(item.column, item.value)"
         >
           <span>{{ item.columnLabel }}: {{ item.label }}</span>
@@ -715,7 +716,7 @@ function handleRefresh() {
           type="button"
           @click="clearAllFilters"
         >
-          Clear all
+          清空全部
         </button>
       </div>
     </section>
@@ -729,8 +730,8 @@ function handleRefresh() {
         :selected-row-keys="selectedRowKeysValue"
         :actions="bulkActions"
         :title="bulkActionTitle"
-        :clear-text="bulkActionClearText"
-        aria-label="Selected table rows"
+        :clear-text="resolvedBulkActionClearText"
+        aria-label="已选表格行"
         @clear="clearSelection"
         @action="handleBulkAction"
       >
@@ -757,7 +758,7 @@ function handleRefresh() {
     <div v-if="errorText" class="yok-data-table__error" role="alert">
       <span class="yok-data-table__error-mark" aria-hidden="true">!</span>
       <span class="yok-data-table__error-copy">
-        <strong class="yok-data-table__error-title">Request failed</strong>
+        <strong class="yok-data-table__error-title">请求失败</strong>
         <span class="yok-data-table__error-text">{{ errorText }}</span>
       </span>
       <button
@@ -767,7 +768,7 @@ function handleRefresh() {
         :disabled="loading"
         @click="handleRefresh"
       >
-        Retry
+        {{ commonText(undefined, 'common.retry') }}
       </button>
     </div>
 
@@ -776,9 +777,9 @@ function handleRefresh() {
         :columns="visibleColumns"
         :data="visibleData"
         :row-key="rowKey"
-        :empty-text="errorText || emptyText"
+        :empty-text="errorText || resolvedEmptyText"
         :loading="loading"
-        :loading-text="loadingText"
+        :loading-text="resolvedLoadingText"
         :caption="tableCaption"
         :summary="tableSummary"
         :max-height="maxHeight"
@@ -823,7 +824,7 @@ function handleRefresh() {
 
     <footer v-if="pagination" class="yok-data-table__footer">
       <p class="yok-data-table__summary">
-        Page {{ page }} · {{ totalValue }} items
+        第 {{ page }} 页 · 共 {{ totalValue }} 项
       </p>
       <YPagination
         :page="page"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 import {
   formatInputNumberValue,
   normalizeInputNumberValue,
@@ -16,6 +16,8 @@ defineOptions({
 
 interface Props {
   modelValue?: YInputNumberValue
+  id?: string
+  ariaDescribedby?: string
   label?: string
   placeholder?: string
   min?: number
@@ -47,6 +49,9 @@ const emit = defineEmits<{
 }>()
 
 const yokConfig = useYokConfig()
+const uid = useId()
+const fieldId = computed(() => props.id || uid)
+const editing = ref(false)
 const inputText = ref(formatInputNumberValue(props.modelValue, props.precision))
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const resolvedDensity = computed(() => yokConfig.density.value)
@@ -59,7 +64,9 @@ const normalizedValue = computed(() => normalizeInputNumberValue({
 const canDecrease = computed(() => !props.disabled && (typeof props.min !== 'number' || (props.modelValue ?? 0) > props.min))
 const canIncrease = computed(() => !props.disabled && (typeof props.max !== 'number' || (props.modelValue ?? 0) < props.max))
 
-watch(() => [props.modelValue, props.precision] as const, () => {
+watch(() => [props.modelValue, props.precision] as const, ([value, precision], [, previousPrecision]) => {
+  // 父级回写相同的数值时保留正在输入的小数，失焦后再补齐精度。
+  if (editing.value && precision === previousPrecision && value === parseInputNumberValue(inputText.value)) return
   inputText.value = formatInputNumberValue(props.modelValue, props.precision)
 })
 
@@ -84,6 +91,7 @@ function handleInput(event: Event) {
 }
 
 function handleBlur() {
+  editing.value = false
   commitValue(parseInputNumberValue(inputText.value))
 }
 
@@ -103,6 +111,8 @@ function stepValue(direction: 1 | -1) {
 }
 
 function handleKeydown(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229) return
+
   if (event.key === 'ArrowUp') {
     event.preventDefault()
     stepValue(1)
@@ -117,7 +127,7 @@ function handleKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <label
+  <div
     class="yok-input-number"
     :class="[
       `yok-input-number--${resolvedSize}`,
@@ -125,10 +135,12 @@ function handleKeydown(event: KeyboardEvent) {
       { 'yok-input-number--disabled': disabled }
     ]"
   >
-    <span v-if="label" class="yok-input-number__label">{{ label }}</span>
+    <label v-if="label" :for="fieldId" class="yok-input-number__label">{{ label }}</label>
     <span class="yok-input-number__control">
       <input
         class="yok-input-number__input yok-focus-ring"
+        :id="fieldId"
+        :aria-describedby="[ariaDescribedby, error && uid + '-error'].filter(Boolean).join(' ') || undefined"
         type="number"
         inputmode="decimal"
         :value="inputText"
@@ -142,6 +154,7 @@ function handleKeydown(event: KeyboardEvent) {
         :aria-valuenow="modelValue ?? undefined"
         :aria-invalid="error ? 'true' : 'false'"
         @input="handleInput"
+        @focus="editing = true"
         @blur="handleBlur"
         @keydown="handleKeydown"
       />
@@ -150,7 +163,7 @@ function handleKeydown(event: KeyboardEvent) {
           class="yok-input-number__button yok-focus-ring"
           type="button"
           :disabled="!canIncrease"
-          aria-label="Increase value"
+          :aria-label="yokConfig.t('inputNumber.increase')"
           @click="stepValue(1)"
         >
           <YInternalIcon name="plus" />
@@ -159,19 +172,20 @@ function handleKeydown(event: KeyboardEvent) {
           class="yok-input-number__button yok-focus-ring"
           type="button"
           :disabled="!canDecrease"
-          aria-label="Decrease value"
+          :aria-label="yokConfig.t('inputNumber.decrease')"
           @click="stepValue(-1)"
         >
           <YInternalIcon name="minus" />
         </button>
       </span>
     </span>
-    <span v-if="error" class="yok-input-number__error" role="alert">{{ error }}</span>
-  </label>
+    <span v-if="error" :id="uid + '-error'" class="yok-input-number__error" role="alert">{{ error }}</span>
+  </div>
 </template>
 
 <style scoped>
 .yok-input-number {
+  min-width: 0;
   display: grid;
   gap: var(--yok-space-2);
   color: var(--yok-color-text);
@@ -194,7 +208,13 @@ function handleKeydown(event: KeyboardEvent) {
   border-radius: var(--yok-radius-md);
   background: var(--yok-color-surface);
   color: var(--yok-color-text);
-  padding: 0 72px 0 var(--yok-space-3);
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: var(--yok-space-3);
+}
+
+.yok-input-number__control:has(.yok-input-number__buttons) .yok-input-number__input {
+  padding-inline-end: 72px;
 }
 
 .yok-input-number--sm .yok-input-number__input {
@@ -203,21 +223,13 @@ function handleKeydown(event: KeyboardEvent) {
 }
 
 .yok-input-number--md .yok-input-number__input {
-  min-height: 38px;
+  min-height: var(--yok-semantic-control-min-height, 38px);
   font-size: 14px;
 }
 
 .yok-input-number--lg .yok-input-number__input {
   min-height: 44px;
   font-size: 15px;
-}
-
-.yok-input-number--compact {
-  gap: var(--yok-space-1);
-}
-
-.yok-input-number--compact.yok-input-number--md .yok-input-number__input {
-  min-height: 34px;
 }
 
 .yok-input-number--compact.yok-input-number--lg .yok-input-number__input {

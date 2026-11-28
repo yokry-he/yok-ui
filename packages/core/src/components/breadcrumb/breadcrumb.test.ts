@@ -16,10 +16,18 @@ describe('YBreadcrumb', () => {
       }
     })
 
-    expect(wrapper.get('nav').attributes('aria-label')).toBe('Breadcrumb')
+    expect(wrapper.get('nav').attributes('aria-label')).toBe('面包屑导航')
     expect(wrapper.findAll('li')).toHaveLength(3)
     expect(wrapper.findAll('a')).toHaveLength(2)
     expect(wrapper.get('[aria-current="page"]').text()).toBe('Breadcrumb')
+  })
+
+  it('优先标记显式当前项，保留后续链接', () => {
+    const wrapper = mount(YBreadcrumb, { props: { items: [
+      { label: '指南', current: true }, { label: '安装', href: '/install' }
+    ] } })
+    expect(wrapper.findAll('[aria-current="page"]')).toHaveLength(1)
+    expect(wrapper.get('a').attributes('href')).toBe('/install')
   })
 
   it('emits selected link items without blocking native navigation', async () => {

@@ -20,6 +20,17 @@ describe('YTextarea', () => {
     expect(wrapper.text()).toContain('Keep it short')
   })
 
+  it('中文输入完成后才更新绑定值', async () => {
+    const wrapper = mount(YTextarea)
+    const input = wrapper.get('textarea')
+    await input.trigger('compositionstart')
+    input.element.value = '发布'
+    await input.trigger('input')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    await input.trigger('compositionend')
+    expect(wrapper.emitted('update:modelValue')).toEqual([['发布']])
+  })
+
   it('supports external form ids and invalid state', () => {
     const wrapper = mount(YTextarea, {
       props: {

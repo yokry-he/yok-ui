@@ -17,13 +17,13 @@ defineEmits<{
 const themes: Array<{ name: YokThemeName; label: string }> = [
   ...builtinThemes.map((theme) => ({
     name: theme.name,
-    label: theme.label
+    label: `${theme.label} ${theme.labelEn}`
   }))
 ]
 </script>
 
 <template>
-  <div class="yok-theme-switcher" aria-label="Theme switcher">
+  <div class="yok-theme-switcher" aria-label="主题切换">
     <button
       v-for="theme in themes"
       :key="theme.name"

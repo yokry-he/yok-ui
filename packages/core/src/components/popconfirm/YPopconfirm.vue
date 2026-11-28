@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useDismissableLayer } from '../../composables/useDismissableLayer'
 import { useFloatingLayer } from '../../composables/useFloatingLayer'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YPopconfirm'
@@ -16,9 +17,13 @@ const props = withDefaults(defineProps<{
 }>(), {
   open: undefined,
   description: '',
-  confirmText: 'Confirm',
-  cancelText: 'Cancel'
+  confirmText: '',
+  cancelText: ''
 })
+
+const yokConfig = useYokConfig()
+const resolvedConfirmText = computed(() => props.confirmText || yokConfig.t('common.confirm'))
+const resolvedCancelText = computed(() => props.cancelText || yokConfig.t('common.cancel'))
 
 const emit = defineEmits<{
   'update:open': [value: boolean]
@@ -87,8 +92,8 @@ function cancel() {
         <strong>{{ title }}</strong>
         <span v-if="description">{{ description }}</span>
         <span class="yok-popconfirm__actions">
-          <button type="button" class="yok-focus-ring" @click="cancel">{{ cancelText }}</button>
-          <button type="button" class="yok-focus-ring yok-popconfirm__confirm" @click="confirm">{{ confirmText }}</button>
+          <button type="button" class="yok-focus-ring" @click="cancel">{{ resolvedCancelText }}</button>
+          <button type="button" class="yok-focus-ring yok-popconfirm__confirm" @click="confirm">{{ resolvedConfirmText }}</button>
         </span>
       </span>
     </Transition>

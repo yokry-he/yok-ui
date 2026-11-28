@@ -19,17 +19,17 @@ const brandPreviewCode = [
 ].join('\n')
 </script>
 
-# @yok-ui/brand
+# 品牌展示包 @yok-ui/brand
 
 Brand 包服务个人主页、作品集、产品官网和模板站。它继承 Yok UI 的轻盈和亲和感，但允许更强的视觉表达。
 
-## Install
+## 安装 Install
 
 ```bash
 pnpm add @yok-ui/brand @yok-ui/core @yok-ui/themes
 ```
 
-## Import
+## 导入 Import
 
 完整引入：
 
@@ -54,14 +54,14 @@ import '@yok-ui/brand/style.css'
 import { YBrandHero, YFeatureGrid, YProfileCard } from '@yok-ui/brand'
 ```
 
-## Components
+## 组件清单 Components
 
 <PackageComponents package-name="@yok-ui/brand" />
 
-## Preview
+## 预览 Preview
 
 <DocDemo
-  title="Brand landing section"
+  title="品牌落地页区块 Brand landing section"
   description="品牌包示例展示更强视觉表达的首屏组合，同时保持和 Core、Product、Admin 同源的设计语言。"
   :code="brandPreviewCode"
   :setup="brandPreviewSetup"

@@ -56,7 +56,7 @@ const hasInvalidState = computed(() => Boolean(props.error || props.invalid))
 const normalizedLength = computed(() => Math.max(1, Math.min(12, Math.floor(props.length))))
 const digits = computed(() => sanitizeValue(props.modelValue).slice(0, normalizedLength.value).split(''))
 const describedby = computed(() => props.ariaDescribedby || undefined)
-const groupAriaLabel = computed(() => props.ariaLabel || props.label || 'Verification code')
+const groupAriaLabel = computed(() => props.ariaLabel || props.label || yokConfig.t('inputOtp.ariaLabel'))
 
 function sanitizeValue(value: string) {
   if (props.mask === 'numeric') {
@@ -189,7 +189,7 @@ function handlePaste(index: number, event: ClipboardEvent) {
         :value="digits[index - 1] || ''"
         :placeholder="placeholder"
         :disabled="disabled"
-        :aria-label="`${groupAriaLabel} digit ${index}`"
+        :aria-label="yokConfig.t('inputOtp.digit', { label: groupAriaLabel, index })"
         :aria-invalid="hasInvalidState ? 'true' : 'false'"
         :aria-describedby="describedby"
         maxlength="1"

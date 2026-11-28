@@ -8,12 +8,15 @@ let messageBoxIdSeed = 0
 <script setup lang="ts">
 import { computed, ref, toRef, watch } from 'vue'
 import { useOverlayA11y } from '../../composables/useOverlayA11y'
+import { useYokTeleportTarget, type YTeleportTarget } from '../../composables/useTeleportTarget'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YMessageBox'
 })
 
 interface Props {
+  teleportTo?: YTeleportTarget
   open: boolean
   title: string
   message?: string
@@ -36,14 +39,14 @@ const props = withDefaults(defineProps<Props>(), {
   message: '',
   tone: 'info',
   variant: 'alert',
-  confirmText: 'OK',
-  cancelText: 'Cancel',
+  confirmText: '',
+  cancelText: '',
   showCancel: undefined,
-  closeText: 'Close message box',
+  closeText: '',
   closeOnOverlay: true,
   closeOnEscape: true,
   promptValue: '',
-  promptLabel: 'Input',
+  promptLabel: '',
   promptPlaceholder: '',
   promptError: '',
   loading: false
@@ -57,15 +60,22 @@ const emit = defineEmits<{
 }>()
 
 const id = `yok-message-box-${++messageBoxIdSeed}`
+const yokConfig = useYokConfig()
 const titleId = `${id}-title`
 const descriptionId = `${id}-description`
 const errorId = `${id}-error`
 const dialogRef = ref<HTMLElement | null>(null)
+const teleportTarget = useYokTeleportTarget(() => props.teleportTo)
 const localPromptValue = ref(props.promptValue)
 
 const isPrompt = computed(() => props.variant === 'prompt')
 const shouldShowCancel = computed(() => props.showCancel ?? props.variant !== 'alert')
 const dialogRole = computed(() => (props.variant === 'alert' && props.tone !== 'danger' ? 'dialog' : 'alertdialog'))
+const resolvedConfirmText = computed(() => props.confirmText || yokConfig.t('common.confirm'))
+const resolvedCancelText = computed(() => props.cancelText || yokConfig.t('common.cancel'))
+const resolvedCloseText = computed(() => props.closeText || yokConfig.t('messageBox.close'))
+const resolvedPromptLabel = computed(() => props.promptLabel || yokConfig.t('messageBox.input'))
+const variantLabel = computed(() => yokConfig.t(`messageBox.${props.variant}`))
 const describedBy = computed(() => {
   const ids = []
 
@@ -129,10 +139,10 @@ function cancel() {
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport :to="teleportTarget ?? 'body'" :disabled="!teleportTarget">
     <Transition name="yok-modal-layer">
       <div v-if="open" class="yok-message-box" :style="layerStyle">
-        <button class="yok-message-box__overlay" type="button" aria-label="Close message box" @click="closeFromOverlay" />
+        <button class="yok-message-box__overlay" type="button" :aria-label="resolvedCloseText" @click="closeFromOverlay" />
         <section
           ref="dialogRef"
           class="yok-message-box__dialog"
@@ -146,13 +156,13 @@ function cancel() {
           <header class="yok-message-box__header">
             <span class="yok-message-box__mark" aria-hidden="true" />
             <div class="yok-message-box__heading">
-              <p class="yok-message-box__eyebrow">{{ variant }}</p>
+              <p class="yok-message-box__eyebrow">{{ variantLabel }}</p>
               <h2 :id="titleId" class="yok-message-box__title">{{ title }}</h2>
             </div>
             <button
               class="yok-message-box__close yok-focus-ring"
               type="button"
-              :aria-label="closeText"
+              :aria-label="resolvedCloseText"
               :disabled="loading"
               data-message-box-close
               @click="$emit('close')"
@@ -163,10 +173,10 @@ function cancel() {
 
           <div class="yok-message-box__body">
             <p v-if="message" :id="descriptionId" class="yok-message-box__message">{{ message }}</p>
-            <p v-else-if="isPrompt" :id="descriptionId" class="yok-sr-only">{{ promptLabel }}</p>
+            <p v-else-if="isPrompt" :id="descriptionId" class="yok-sr-only">{{ resolvedPromptLabel }}</p>
 
             <label v-if="isPrompt" class="yok-message-box__field">
-              <span class="yok-message-box__label">{{ promptLabel }}</span>
+              <span class="yok-message-box__label">{{ resolvedPromptLabel }}</span>
               <input
                 class="yok-message-box__input yok-focus-ring"
                 :value="localPromptValue"
@@ -190,7 +200,7 @@ function cancel() {
               data-message-box-cancel
               @click="cancel"
             >
-              {{ cancelText }}
+              {{ resolvedCancelText }}
             </button>
             <button
               class="yok-message-box__button yok-message-box__button--primary yok-focus-ring"
@@ -201,7 +211,7 @@ function cancel() {
               @click="confirm"
             >
               <span v-if="loading" class="yok-message-box__busy" aria-hidden="true" />
-              {{ confirmText }}
+              {{ resolvedConfirmText }}
             </button>
           </footer>
         </section>

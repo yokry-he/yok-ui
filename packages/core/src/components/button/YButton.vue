@@ -158,6 +158,7 @@ defineExpose({
         'yok-button--circle': circle,
         'yok-button--dashed': resolvedDashed,
         'yok-button--loading': loading,
+        'yok-button--progress': loading && $slots.default && !$slots.icon && !icon && !$slots.loading && !loadingIcon,
         'yok-button--block': block,
         'yok-button--custom': isCustomColor
       }
@@ -194,7 +195,7 @@ defineExpose({
   justify-content: center;
   gap: var(--yok-space-2);
   border: 1px solid transparent;
-  border-radius: var(--yok-radius-md);
+  border-radius: var(--yok-semantic-control-radius, var(--yok-radius-md));
   font-weight: 650;
   letter-spacing: 0;
   color: var(--yok-color-text);
@@ -208,7 +209,7 @@ defineExpose({
 }
 
 .yok-button:hover:not(:disabled) {
-  transform: translateY(-1px);
+  transform: translateY(calc(var(--yok-primitive-motion-distance-feedback, 4px) * -.25));
   box-shadow: var(--yok-shadow-soft);
 }
 
@@ -224,7 +225,7 @@ defineExpose({
 }
 
 .yok-button--md {
-  min-height: 38px;
+  min-height: var(--yok-semantic-control-min-height, 38px);
   padding: 0 var(--yok-space-4);
   font-size: 14px;
 }
@@ -241,28 +242,33 @@ defineExpose({
 }
 
 .yok-button--primary {
-  background: var(--yok-color-primary);
-  color: white;
+  background-color: var(--yok-semantic-action-primary-default, var(--yok-color-primary));
+  background-image: var(--yok-components-button-primary-image, none);
+  color: var(--yok-semantic-action-primary-text, white);
 }
 
 .yok-button--success {
-  background: #16a34a;
-  color: white;
+  color: var(--yok-semantic-status-success);
+  background: color-mix(in srgb, currentColor 10%, var(--yok-color-surface));
+  border-color: color-mix(in srgb, currentColor 35%, var(--yok-color-surface));
 }
 
 .yok-button--info {
-  background: #64748b;
-  color: white;
+  color: var(--yok-semantic-status-info);
+  background: color-mix(in srgb, currentColor 10%, var(--yok-color-surface));
+  border-color: color-mix(in srgb, currentColor 35%, var(--yok-color-surface));
 }
 
 .yok-button--warning {
-  background: #d97706;
-  color: white;
+  color: var(--yok-semantic-status-warning);
+  background: color-mix(in srgb, currentColor 10%, var(--yok-color-surface));
+  border-color: color-mix(in srgb, currentColor 35%, var(--yok-color-surface));
 }
 
 .yok-button--danger {
-  background: #dc2626;
-  color: white;
+  color: var(--yok-semantic-status-danger);
+  background: color-mix(in srgb, currentColor 10%, var(--yok-color-surface));
+  border-color: color-mix(in srgb, currentColor 35%, var(--yok-color-surface));
 }
 
 .yok-button--secondary {
@@ -271,7 +277,8 @@ defineExpose({
 }
 
 .yok-button--variant-secondary {
-  background: var(--yok-color-primarySoft);
+  background: var(--yok-semantic-action-secondary-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-secondary-text, var(--yok-color-text));
   border-color: var(--yok-color-border);
 }
 
@@ -284,23 +291,23 @@ defineExpose({
 .yok-button--plain {
   background: transparent;
   border-color: currentColor;
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-text-link, var(--yok-color-primary));
 }
 
 .yok-button--plain.yok-button--success {
-  color: #15803d;
+  color: var(--yok-semantic-status-success);
 }
 
 .yok-button--plain.yok-button--info {
-  color: #475569;
+  color: var(--yok-semantic-status-info);
 }
 
 .yok-button--plain.yok-button--warning {
-  color: #b45309;
+  color: var(--yok-semantic-status-warning);
 }
 
 .yok-button--plain.yok-button--danger {
-  color: #b91c1c;
+  color: var(--yok-semantic-status-danger);
 }
 
 .yok-button--text,
@@ -309,7 +316,7 @@ defineExpose({
   padding: 0;
   background: transparent;
   border-color: transparent;
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-text-link, var(--yok-color-primary));
 }
 
 .yok-button--text.yok-button--bg {
@@ -380,6 +387,27 @@ defineExpose({
   height: 1em;
 }
 
+.yok-button--progress { position: relative; }
+.yok-button--progress .yok-button__loading {
+  position: absolute;
+  inset-inline: 25%;
+  bottom: 2px;
+  width: auto;
+  height: 2px;
+  pointer-events: none;
+}
+.yok-button--progress .yok-button__spinner {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: currentColor;
+  animation: yok-button-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes yok-button-pulse { to { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  .yok-button--loading .yok-button__spinner { animation: none; }
+}
+
 .yok-button__content {
   display: inline-flex;
   align-items: center;
@@ -397,6 +425,24 @@ defineExpose({
 @keyframes yok-button-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+.yok-button--primary:not(.yok-button--custom, .yok-button--plain, .yok-button--text, .yok-button--link):hover:enabled {
+  background-color: var(--yok-semantic-action-primary-hover, var(--yok-color-primary));
+  box-shadow: var(--yok-components-button-primary-shadow, var(--yok-shadow-soft));
+}
+
+.yok-button--primary:not(.yok-button--custom, .yok-button--plain, .yok-button--text, .yok-button--link):active:enabled {
+  background-color: var(--yok-semantic-action-primary-active, var(--yok-color-primary));
+  transform: translateY(calc(var(--yok-primitive-motion-distance-feedback, 4px) * .25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yok-button:hover:enabled,
+  .yok-button--primary:not(.yok-button--custom, .yok-button--plain, .yok-button--text, .yok-button--link):active:enabled {
+    transform: none;
+    transition: none;
   }
 }
 </style>

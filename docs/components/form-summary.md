@@ -30,18 +30,18 @@ const summaryCode = [
 ].join('\n')
 </script>
 
-# Form Summary
+# 表单摘要 Form Summary
 
 Form Summary 用于聚合表单错误。它通常放在表单顶部或提交按钮附近，帮助用户快速理解当前有哪些字段需要修正，并能直接跳转到对应控件。
 
-::: tip TIP
+::: tip 提示 TIP
 `YFormSummary` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Validation summary {#form-summary-validation-summary}
+## 校验 Validation summary {#form-summary-validation-summary}
 
 <DocDemo
-  title="Validation summary"
+  title="校验 Validation summary"
   description="表单提交失败时用错误摘要聚合字段问题，并让每条错误能跳转到对应控件。"
   :code="summaryCode"
   :setup="summarySetup"
@@ -62,11 +62,11 @@ Form Summary 用于聚合表单错误。它通常放在表单顶部或提交按�
   </div>
 </DocDemo>
 
-## Form Summary API {#form-summary-api}
+## 接口说明 Form Summary API {#form-summary-api}
 
 <ComponentApiSection name="YFormSummary" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 使用 `role="alert"` 和 `aria-live="assertive"` 通知当前错误摘要。
 - 每条错误都渲染为可聚焦按钮，点击后会聚焦 `fieldId` 对应的字段。

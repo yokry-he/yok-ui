@@ -37,20 +37,20 @@ const basicCode = [
 ].join('\n')
 </script>
 
-# Virtual List
+# 虚拟列表 Virtual List
 
 Virtual List 用于大数据量列表，只渲染当前视口附近的项目。它适合命令面板、选项列表、日志列表、资源选择器和后台数据浏览。
 
 当前版本采用固定行高策略，API 更稳定，也更适合作为后续 Select、Command Palette、DataTable 的底层能力。
 
-::: tip TIP
+::: tip 提示 TIP
 `YVirtualList` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Large component inventory {#virtual-list-large-component-inventory}
+## 大数据量 Large component inventory {#virtual-list-large-component-inventory}
 
 <DocDemo
-  title="Large component inventory"
+  title="大数据量 Large component inventory"
   description="虚拟列表只渲染可视区域附近的项目，适合命令面板、选择器和大规模资源列表。"
   :code="basicCode"
   :setup="virtualListSetup"
@@ -73,11 +73,11 @@ Virtual List 用于大数据量列表，只渲染当前视口附近的项目。�
   </YVirtualList>
 </DocDemo>
 
-## Virtual List API {#virtual-list-api}
+## 接口说明 Virtual List API {#virtual-list-api}
 
 <ComponentApiSection name="YVirtualList" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 视口使用 `role="list"` 和可配置的 `aria-label`。
 - 每个渲染项使用 `role="listitem"`，并通过 `aria-posinset` 暴露它在完整列表中的位置。

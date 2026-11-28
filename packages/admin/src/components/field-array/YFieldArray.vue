@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { YButton } from '@yok-ui/core'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YFieldArray'
@@ -34,10 +35,10 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   title: '',
   description: '',
-  addText: 'Add item',
-  removeText: 'Remove item',
-  emptyText: 'No items yet',
-  itemLabel: 'Item',
+  addText: undefined,
+  removeText: undefined,
+  emptyText: undefined,
+  itemLabel: undefined,
   defaultItem: () => ({}),
   itemKey: '',
   min: 0,
@@ -54,6 +55,11 @@ const emit = defineEmits<{
 
 const canAdd = computed(() => !props.disabled && props.modelValue.length < props.max)
 const canRemove = computed(() => !props.disabled && props.modelValue.length > props.min)
+const { adminText, commonText } = useAdminLocale()
+const resolvedAddText = computed(() => adminText(props.addText, '添加项目'))
+const resolvedRemoveText = computed(() => commonText(props.removeText, 'common.remove'))
+const resolvedEmptyText = computed(() => adminText(props.emptyText, '暂无项目'))
+const resolvedItemLabel = computed(() => adminText(props.itemLabel, '项目'))
 
 function cloneItem(item: YFieldArrayItem) {
   return JSON.parse(JSON.stringify(item)) as YFieldArrayItem
@@ -124,7 +130,7 @@ function removeItem(index: number) {
 </script>
 
 <template>
-  <section class="yok-field-array" :aria-label="title || itemLabel">
+  <section class="yok-field-array" :aria-label="title || resolvedItemLabel">
     <header v-if="title || description || $slots.header" class="yok-field-array__header">
       <slot name="header">
         <div class="yok-field-array__copy">
@@ -139,11 +145,11 @@ function removeItem(index: number) {
         :disabled="!canAdd"
         @click="addItem"
       >
-        {{ addText }}
+        {{ resolvedAddText }}
       </YButton>
     </header>
 
-    <p v-if="!modelValue.length" class="yok-field-array__empty">{{ emptyText }}</p>
+    <p v-if="!modelValue.length" class="yok-field-array__empty">{{ resolvedEmptyText }}</p>
 
     <ol v-else class="yok-field-array__list">
       <li
@@ -153,7 +159,7 @@ function removeItem(index: number) {
         :data-item-key="getItemKey(item, index)"
       >
         <div class="yok-field-array__item-header">
-          <strong>{{ itemLabel }} {{ index + 1 }}</strong>
+          <strong>{{ resolvedItemLabel }} {{ index + 1 }}</strong>
           <YButton
             class="yok-field-array__remove"
             type="button"
@@ -162,7 +168,7 @@ function removeItem(index: number) {
             :disabled="!canRemove"
             @click="removeItem(index)"
           >
-            {{ removeText }}
+            {{ resolvedRemoveText }}
           </YButton>
         </div>
         <div class="yok-field-array__item-body">

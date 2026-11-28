@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import { createCodeHighlightLines } from '../utils/codeHighlight'
+import { createDemoSlug } from '../utils/demoId'
 import ExampleSourceActions from './ExampleSourceActions.vue'
 
 interface CodePanel {
@@ -46,15 +47,6 @@ const demoId = computed(() => {
   return titleSlug ? `demo-${titleSlug}` : `demo-${createStableHash(props.title || 'example')}`
 })
 const sourcePanelId = computed(() => `${demoId.value}-source-panel`)
-
-function createDemoSlug(value: string) {
-  return value
-    .trim()
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[^\p{Letter}\p{Number}]+/gu, '-')
-    .replace(/^-+|-+$/g, '')
-}
 
 function indentTemplate(value: string) {
   return value
@@ -142,7 +134,7 @@ const activeCodeLines = computed(() => {
   return createCodeHighlightLines(activeCode.value, activePanel.value)
 })
 const activeCodeLineCount = computed(() => activeCode.value ? activeCode.value.split('\n').length : 0)
-const sourceMetaLabel = computed(() => `Vue SFC source, ${activePanel.value}, ${activeCodeLineCount.value} lines`)
+const sourceMetaLabel = computed(() => `Vue SFC 源代码，${activePanel.value}，共 ${activeCodeLineCount.value} 行`)
 const sourceLanguageOptions = computed(() =>
   codePanels.value.map((panel) => ({
     label: panel.label,
@@ -160,7 +152,7 @@ const sourceActions = computed(() => {
       label: copied.value ? '已复制代码' : '复制代码',
       glyph: '',
       icon: 'copy',
-      text: 'Copy code',
+      text: '复制代码',
       feedback: copied.value,
       feedbackText: '已复制',
       feedbackClassName: 'doc-demo__copied',
@@ -173,7 +165,7 @@ const sourceActions = computed(() => {
       label: sourceStateText.value,
       glyph: '',
       icon: 'code',
-      text: 'Toggle source',
+      text: '切换源代码',
       stateText: sourceStateText.value,
       stateClassName: 'doc-demo__source-state doc-demo__source-state--inline',
       expanded: isCodeOpen.value,
@@ -339,7 +331,7 @@ function fallbackCopy(value: string) {
             <span class="doc-demo__source-meta-separator" aria-hidden="true">/</span>
             <span class="doc-demo__source-meta-item">{{ activePanel }}</span>
             <span class="doc-demo__source-meta-separator" aria-hidden="true">/</span>
-            <span class="doc-demo__source-meta-item">{{ activeCodeLineCount }} lines</span>
+            <span class="doc-demo__source-meta-item">{{ activeCodeLineCount }} 行</span>
           </div>
           <ExampleSourceActions
             data-source-action-layout="element-plus-compact"
@@ -390,7 +382,7 @@ function fallbackCopy(value: string) {
       </button>
 
       <footer v-if="usage.length" class="doc-demo__footer">
-        <div class="doc-demo__usage" aria-label="Usage notes">
+        <div class="doc-demo__usage" aria-label="使用说明">
           <span v-for="item in usage" :key="item">{{ item }}</span>
         </div>
       </footer>

@@ -1,6 +1,6 @@
 {
   "name": "@yok-ui/hooks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Vue 3 composables shared by Yok UI components and applications.",
   "type": "module",
   "license": "MIT",
@@ -26,7 +26,8 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",

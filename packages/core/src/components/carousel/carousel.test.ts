@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YCarousel from './YCarousel.vue'
 
 const items = [
@@ -15,6 +16,21 @@ afterEach(() => {
 })
 
 describe('YCarousel', () => {
+  it('默认使用中文可访问文案并跟随全局语言切换', () => {
+    const zhWrapper = mount(YConfigProvider, {
+      slots: { default: () => h(YCarousel, { items }) }
+    })
+    const enWrapper = mount(YConfigProvider, {
+      props: { locale: 'en-US' },
+      slots: { default: () => h(YCarousel, { items }) }
+    })
+
+    expect(zhWrapper.get('[role="region"]').attributes('aria-label')).toBe('轮播图')
+    expect(zhWrapper.get('[data-carousel-action="previous"]').attributes('aria-label')).toBe('上一张')
+    expect(zhWrapper.get('[role="tablist"]').attributes('aria-label')).toBe('轮播图页签')
+    expect(enWrapper.get('[data-carousel-action="next"]').attributes('aria-label')).toBe('Next slide')
+  })
+
   it('renders the controlled active slide with indicators and arrows', () => {
     const wrapper = mount(YCarousel, {
       props: {
@@ -28,9 +44,9 @@ describe('YCarousel', () => {
     expect(wrapper.attributes('aria-label')).toBe('Yok UI maturity carousel')
     expect(wrapper.get('.yok-carousel__slide--active').text()).toContain('Live examples')
     expect(wrapper.findAll('.yok-carousel__indicator')).toHaveLength(3)
-    expect(wrapper.get('.yok-carousel__indicator[aria-current="true"]').attributes('aria-label')).toBe('Go to slide 2: Live examples')
-    expect(wrapper.get('[data-carousel-action="previous"]').attributes('aria-label')).toBe('Previous slide')
-    expect(wrapper.get('[data-carousel-action="next"]').attributes('aria-label')).toBe('Next slide')
+    expect(wrapper.get('.yok-carousel__indicator[aria-current="true"]').attributes('aria-label')).toBe('转到第 2 张：Live examples')
+    expect(wrapper.get('[data-carousel-action="previous"]').attributes('aria-label')).toBe('上一张')
+    expect(wrapper.get('[data-carousel-action="next"]').attributes('aria-label')).toBe('下一张')
   })
 
   it('emits model updates and change payloads when navigating', async () => {
@@ -47,7 +63,7 @@ describe('YCarousel', () => {
     expect(wrapper.emitted('change')?.[0]).toEqual([{ current: 1, previous: 0, item: items[1] }])
 
     await wrapper.setProps({ modelValue: 1 })
-    await wrapper.get('.yok-carousel__indicator[aria-label="Go to slide 3: Accessibility"]').trigger('click')
+    await wrapper.get('.yok-carousel__indicator[aria-label="转到第 3 张：Accessibility"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([2])
     expect(wrapper.emitted('change')?.at(-1)).toEqual([{ current: 2, previous: 1, item: items[2] }])

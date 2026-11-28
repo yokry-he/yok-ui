@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useYokConfig } from '@yok-ui/core'
+
 defineOptions({
   name: 'YLogoCloud'
 })
@@ -6,15 +9,19 @@ defineOptions({
 interface Props {
   title?: string
   logos: string[]
+  ariaLabel?: string
 }
 
-withDefaults(defineProps<Props>(), {
-  title: ''
+const props = withDefaults(defineProps<Props>(), {
+  title: '',
+  ariaLabel: ''
 })
+const yokConfig = useYokConfig()
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('logoCloud.ariaLabel'))
 </script>
 
 <template>
-  <section class="yok-logo-cloud" aria-label="Logo cloud">
+  <section class="yok-logo-cloud" :aria-label="resolvedAriaLabel">
     <p v-if="title">{{ title }}</p>
     <div class="yok-logo-cloud__items">
       <span v-for="logo in logos" :key="logo">{{ logo }}</span>

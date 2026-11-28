@@ -65,12 +65,12 @@ describe('YDateRangePicker', () => {
       }
     })
 
-    expect(wrapper.get('input').element.value).toBe('2026-06-13 to 2026-06-20')
+    expect(wrapper.get('input').element.value).toBe('2026-06-13 至 2026-06-20')
 
     await wrapper.get('input').trigger('click')
 
     expect(wrapper.get('input').attributes('aria-expanded')).toBe('true')
-    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toContain('date range calendar')
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('2026年6月日期范围日历')
     expect(wrapper.get('[role="dialog"]').attributes('style')).toContain('position: fixed')
     expect(wrapper.findAll('[aria-selected="true"]')).toHaveLength(2)
   })
@@ -109,7 +109,7 @@ describe('YDateRangePicker', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Clear date range"]').trigger('click')
+    await wrapper.get('[aria-label="清空日期范围"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[]])
     expect(wrapper.emitted('clear')).toHaveLength(1)
@@ -132,7 +132,7 @@ describe('YDateRangePicker', () => {
     expect(wrapper.get('#booking-window-error').attributes('role')).toBe('alert')
 
     await input.trigger('click')
-    await wrapper.get('[aria-label="Close date range calendar"]').trigger('click')
+    await wrapper.get('[aria-label="关闭日期范围日历"]').trigger('click')
 
     expect(wrapper.emitted('visibleChange')).toEqual([[true], [false]])
   })
@@ -151,7 +151,7 @@ describe('YDateRangePicker', () => {
 
     await wrapper.get('input').trigger('click')
 
-    expect(wrapper.get('[aria-label="Date range shortcuts"]').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="日期范围快捷选项"]').exists()).toBe(true)
     expect(getButtonByText(wrapper, 'Blocked').attributes('disabled')).toBeDefined()
     expect(getButtonByText(wrapper, 'Disabled').attributes('disabled')).toBeDefined()
 
@@ -215,9 +215,9 @@ describe('YDateRangePicker', () => {
     })
 
     await wrapper.get('input').trigger('click')
-    await wrapper.get('[aria-label="Next month"]').trigger('click')
+    await wrapper.get('[aria-label="下个月"]').trigger('click')
 
-    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toContain('July')
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('2026年7月日期范围日历')
 
     await wrapper.get('[data-active-date="true"]').trigger('keydown', { key: 'Enter' })
     await wrapper.get('[data-active-date="true"]').trigger('keydown', { key: 'ArrowRight' })

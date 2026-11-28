@@ -1,5 +1,5 @@
 import { onBeforeUnmount, unref, watch, type MaybeRef, type Ref } from 'vue'
-import { isTargetInsideHigherLayer, useLayerStack, type YLayerType } from './useLayerStack'
+import { useLayerStack, type YLayerType } from './useLayerStack'
 
 interface UseDismissableLayerOptions {
   open: Ref<boolean>
@@ -36,7 +36,7 @@ export function useDismissableLayer(options: UseDismissableLayerOptions) {
     if (
       containsEventTarget(options.reference.value, event.target) ||
       containsEventTarget(options.floating.value, event.target) ||
-      isTargetInsideHigherLayer(layer.layerId, event.target)
+      layer.isTargetInsideHigherLayer(event.target)
     ) {
       return
     }
@@ -45,7 +45,7 @@ export function useDismissableLayer(options: UseDismissableLayerOptions) {
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (!options.open.value || !shouldCloseOnEscape() || event.key !== 'Escape' || !layer.isTopLayer.value) {
+    if (event.isComposing || event.keyCode === 229 || !options.open.value || !shouldCloseOnEscape() || event.key !== 'Escape' || !layer.isTopLayer.value) {
       return
     }
 

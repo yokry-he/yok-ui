@@ -20,6 +20,7 @@ interface UseFloatingLayerOptions {
   shiftPadding?: number
   strategy?: Strategy
   middleware?: Ref<Middleware[]>
+  fitAvailableHeight?: boolean
   matchReferenceWidth?: boolean
 }
 
@@ -35,10 +36,16 @@ export function useFloatingLayer(
       shift({ padding: options.shiftPadding ?? 8 })
     ]
 
-    if (options.matchReferenceWidth) {
+    if (options.matchReferenceWidth || options.fitAvailableHeight) {
       middlewareList.push(size({
-        apply({ elements, rects }) {
-          elements.floating.style.setProperty('--yok-floating-reference-width', `${rects.reference.width}px`)
+        padding: options.shiftPadding ?? 8,
+        apply({ elements, rects, availableHeight }) {
+          if (options.matchReferenceWidth) {
+            elements.floating.style.setProperty('--yok-floating-reference-width', `${rects.reference.width}px`)
+          }
+          if (options.fitAvailableHeight) {
+            elements.floating.style.maxHeight = `${Math.max(0, Math.floor(availableHeight))}px`
+          }
         }
       }))
     }

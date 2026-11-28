@@ -14,18 +14,18 @@ const basicCode = [
 ].join('\n')
 </script>
 
-# Brand Hero
+# 品牌首屏 Brand Hero
 
 Brand Hero 用于个人主页、作品集或产品官网首屏，承载品牌名、主张、说明和主要操作。
 
-::: tip TIP
+::: tip 提示 TIP
 `YBrandHero` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Product hero {#brand-hero-product-hero}
+## 产品展示 Product hero {#brand-hero-product-hero}
 
 <DocDemo
-  title="Product hero"
+  title="产品展示 Product hero"
   description="品牌首屏应直接展示品牌名、主张和两个清晰动作，适合个人主页和轻量产品站。"
   :code="basicCode"
   :setup="brandHeroSetup"
@@ -40,11 +40,11 @@ Brand Hero 用于个人主页、作品集或产品官网首屏，承载品牌名
   />
 </DocDemo>
 
-## Brand Hero API {#brand-hero-api}
+## 接口说明 Brand Hero API {#brand-hero-api}
 
 <ComponentApiSection name="YBrandHero" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - `title` 通常应作为页面首屏主标题，页面中不要再重复另一个同级主标题。
 - 主要和次要动作使用真实 button 语义，并通过事件交给业务层处理跳转。

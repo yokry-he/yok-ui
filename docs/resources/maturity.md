@@ -1,4 +1,4 @@
-# Maturity
+# 成熟度 Maturity
 
 Maturity 页面用于持续追踪 Yok UI 的真实交付状态。这里不会把组件登记、文档存在或示例存在直接等同于浏览器验证；公开指标只从当前 registry、DocDemo 源码质量和最近一次运行时审计报告中推导。
 
@@ -8,7 +8,7 @@ Maturity 页面用于持续追踪 Yok UI 的真实交付状态。这里不会把
 
 <VerificationDashboard />
 
-## How to read this page
+## 如何阅读本页 How to read this page
 
 <div class="docs-card-grid">
   <section class="docs-card">
@@ -25,7 +25,7 @@ Maturity 页面用于持续追踪 Yok UI 的真实交付状态。这里不会把
   </section>
 </div>
 
-## Audit command
+## 审计命令 Audit command
 
 ```bash
 pnpm docs:a11y

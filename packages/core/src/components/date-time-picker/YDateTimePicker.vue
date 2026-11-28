@@ -59,7 +59,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
   ariaLabel: '',
   ariaDescribedby: '',
-  placeholder: 'Select date and time',
+  placeholder: '',
   disabled: false,
   clearable: true,
   locale: '',
@@ -98,6 +98,7 @@ const errorId = computed(() => `${fieldId.value}-error`)
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const resolvedDensity = computed(() => yokConfig.density.value)
 const resolvedLocale = computed(() => props.locale || yokConfig.locale.value)
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('dateTimePicker.placeholder'))
 const isInvalid = computed(() => props.invalid || Boolean(props.error))
 const describedBy = computed(() => [props.ariaDescribedby, props.error ? errorId.value : ''].filter(Boolean).join(' ') || undefined)
 const monthLabel = computed(() => getMonthLabel(visibleMonth.value, resolvedLocale.value))
@@ -113,19 +114,22 @@ const minuteOptions = computed(() => createMinuteOptions(props.minuteStep))
 const activeOption = computed(() => createTimeOption(draftHour.value, draftMinute.value, props.disabledTime))
 const draftValue = computed(() => combineDateTimeValue(draftDate.value, formatTimeValue(draftHour.value, draftMinute.value)))
 const resolvedShortcuts = computed(() => props.shortcuts.map((shortcut) => createDateTimeShortcut(shortcut)))
-const dialogLabel = computed(() => props.label ? `${props.label} date and time` : 'Choose date and time')
+const dialogLabel = computed(() => props.label
+  ? yokConfig.t('dateTimePicker.dialog', { label: props.label })
+  : yokConfig.t('dateTimePicker.choose'))
 
 const { floatingStyles } = useFloatingLayer(controlRef, panelRef, {
   open,
   placement: computed(() => 'bottom-start'),
-  offset: 8
+  offset: 8,
+  fitAvailableHeight: true
 })
 
 const { layerStyle } = useDismissableLayer({
   open,
   reference: controlRef,
   floating: panelRef,
-  onDismiss: closePanel
+  onDismiss: event => closePanel(event.type === 'keydown')
 })
 
 watch(() => props.modelValue, (value) => {
@@ -189,9 +193,9 @@ function openPanel() {
   open.value = true
 }
 
-function closePanel() {
+function closePanel(restoreFocus = true) {
   open.value = false
-  inputRef.value?.focus()
+  if (restoreFocus) inputRef.value?.focus()
 }
 
 function togglePanel() {
@@ -347,7 +351,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
         type="text"
         readonly
         :value="modelValue"
-        :placeholder="placeholder"
+        :placeholder="resolvedPlaceholder"
         :disabled="disabled"
         :aria-label="ariaLabel || undefined"
         :aria-describedby="describedBy"
@@ -362,7 +366,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
         class="yok-date-time-picker__trigger yok-focus-ring"
         type="button"
         :disabled="disabled"
-        :aria-label="open ? 'Close date and time picker' : 'Open date and time picker'"
+        :aria-label="yokConfig.t(open ? 'dateTimePicker.close' : 'dateTimePicker.open')"
         @click="togglePanel"
       >
         <YInternalIcon name="clock" />
@@ -372,7 +376,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
         class="yok-date-time-picker__clear yok-focus-ring"
         type="button"
         :disabled="disabled"
-        aria-label="Clear date and time"
+        :aria-label="yokConfig.t('dateTimePicker.clear')"
         @click="clearValue"
       >
         <YInternalIcon name="close" />
@@ -391,7 +395,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
         :style="[floatingStyles, layerStyle]"
         @keydown="handlePanelKeydown"
       >
-        <div v-if="resolvedShortcuts.length" class="yok-date-time-picker__shortcuts" role="group" aria-label="Date time shortcuts">
+        <div v-if="resolvedShortcuts.length" class="yok-date-time-picker__shortcuts" role="group" :aria-label="yokConfig.t('dateTimePicker.shortcuts')">
           <button
             v-for="shortcut in resolvedShortcuts"
             :key="`${shortcut.label}-${shortcut.value}`"
@@ -407,13 +411,13 @@ function handlePanelKeydown(event: KeyboardEvent) {
         </div>
 
         <div class="yok-date-time-picker__body">
-          <section class="yok-date-time-picker__calendar" aria-label="Date">
+          <section class="yok-date-time-picker__calendar" :aria-label="yokConfig.t('dateTimePicker.calendar')">
             <div class="yok-date-time-picker__panel-header">
-              <button class="yok-date-time-picker__nav yok-focus-ring" type="button" aria-label="Previous month" @click="moveMonth(-1)">
+              <button class="yok-date-time-picker__nav yok-focus-ring" type="button" :aria-label="yokConfig.t('datePicker.previousMonth')" @click="moveMonth(-1)">
                 <YInternalIcon name="chevronLeft" />
               </button>
               <strong>{{ monthLabel }}</strong>
-              <button class="yok-date-time-picker__nav yok-focus-ring" type="button" aria-label="Next month" @click="moveMonth(1)">
+              <button class="yok-date-time-picker__nav yok-focus-ring" type="button" :aria-label="yokConfig.t('datePicker.nextMonth')" @click="moveMonth(1)">
                 <YInternalIcon name="chevronRight" />
               </button>
             </div>
@@ -446,9 +450,9 @@ function handlePanelKeydown(event: KeyboardEvent) {
             </div>
           </section>
 
-          <section class="yok-date-time-picker__time" aria-label="Time">
+          <section class="yok-date-time-picker__time" :aria-label="yokConfig.t('dateTimePicker.time')">
             <div class="yok-date-time-picker__time-columns">
-              <div class="yok-date-time-picker__time-column" role="listbox" aria-label="Hours">
+              <div class="yok-date-time-picker__time-column" role="listbox" :aria-label="yokConfig.t('dateTimePicker.hours')">
                 <button
                   v-for="hour in hourOptions"
                   :key="hour"
@@ -462,7 +466,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
                   {{ String(hour).padStart(2, '0') }}
                 </button>
               </div>
-              <div class="yok-date-time-picker__time-column" role="listbox" aria-label="Minutes">
+              <div class="yok-date-time-picker__time-column" role="listbox" :aria-label="yokConfig.t('dateTimePicker.minutes')">
                 <button
                   v-for="minute in minuteOptions"
                   :key="minute"
@@ -481,14 +485,14 @@ function handlePanelKeydown(event: KeyboardEvent) {
         </div>
 
         <div class="yok-date-time-picker__footer">
-          <span>{{ draftValue || placeholder }}</span>
+          <span>{{ draftValue || resolvedPlaceholder }}</span>
           <button
             class="yok-date-time-picker__confirm yok-focus-ring"
             type="button"
             :disabled="!draftValue || activeOption.disabled"
             @click="commitValue"
           >
-            Set date time
+            {{ yokConfig.t('dateTimePicker.confirm') }}
           </button>
         </div>
       </div>
@@ -498,7 +502,7 @@ function handlePanelKeydown(event: KeyboardEvent) {
 
 <style scoped>
 .yok-date-time-picker {
-  --yok-date-time-picker-input-min-height: 38px;
+  --yok-date-time-picker-input-min-height: var(--yok-semantic-control-min-height, 38px);
   --yok-date-time-picker-input-font-size: 14px;
   --yok-date-time-picker-action-size: 30px;
   --yok-date-time-picker-action-inset: 4px;
@@ -595,6 +599,9 @@ function handlePanelKeydown(event: KeyboardEvent) {
 }
 
 .yok-date-time-picker__panel {
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  overflow-y: auto;
   z-index: var(--yok-zIndex-floating, 1000);
   display: grid;
   width: min(560px, calc(100vw - 32px));

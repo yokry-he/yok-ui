@@ -20,6 +20,7 @@ import type {
   YFormValue,
   YSelectOption
 } from '@yok-ui/core'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YSchemaForm'
@@ -84,9 +85,9 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   title: '',
   description: '',
-  submitText: 'Submit',
-  resetText: 'Reset',
-  summaryTitle: 'Please fix the following fields',
+  submitText: undefined,
+  resetText: undefined,
+  summaryTitle: undefined,
   labelWidth: '',
   density: 'comfortable',
   disabled: false,
@@ -110,6 +111,10 @@ const validationResult = ref<YFormValidateResult>({
   valid: true,
   errors: []
 })
+const { adminText, commonText } = useAdminLocale()
+const resolvedSubmitText = computed(() => commonText(props.submitText, 'common.submit'))
+const resolvedResetText = computed(() => commonText(props.resetText, 'common.reset'))
+const resolvedSummaryTitle = computed(() => adminText(props.summaryTitle, '请修正以下字段'))
 
 watch(
   () => props.modelValue,
@@ -469,7 +474,7 @@ defineExpose({
       <YFormSummary
         v-if="showSummary"
         :errors="summaryItems"
-        :title="summaryTitle"
+        :title="resolvedSummaryTitle"
       />
 
       <div class="yok-schema-form__grid">
@@ -624,8 +629,8 @@ defineExpose({
 
       <footer class="yok-schema-form__actions">
         <slot name="actions">
-          <YButton type="button" variant="primary" @click="submitForm">{{ submitText }}</YButton>
-          <YButton type="button" variant="ghost" @click="handleReset">{{ resetText }}</YButton>
+          <YButton type="button" variant="primary" @click="submitForm">{{ resolvedSubmitText }}</YButton>
+          <YButton type="button" variant="ghost" @click="handleReset">{{ resolvedResetText }}</YButton>
         </slot>
       </footer>
     </YForm>

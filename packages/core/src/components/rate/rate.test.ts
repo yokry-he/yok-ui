@@ -36,9 +36,9 @@ describe('YRate', () => {
     })
 
     expect(wrapper.text()).toContain('Satisfaction')
-    expect(wrapper.text()).toContain('3 of 5')
+    expect(wrapper.text()).toContain('3 分，共 5 分')
     expect(wrapper.get('[role="radiogroup"]').attributes('aria-label')).toBe('Satisfaction')
-    expect(getRateButton(wrapper, '3 of 5').attributes('aria-checked')).toBe('true')
+    expect(getRateButton(wrapper, '3 分，共 5 分').attributes('aria-checked')).toBe('true')
   })
 
   it('commits full ratings and clears when clicking the same value', async () => {
@@ -48,9 +48,9 @@ describe('YRate', () => {
       }
     })
 
-    await getRateButton(wrapper, '4 of 5').trigger('click')
+    await getRateButton(wrapper, '4 分，共 5 分').trigger('click')
     await wrapper.setProps({ modelValue: 4 })
-    await getRateButton(wrapper, '4 of 5').trigger('click')
+    await getRateButton(wrapper, '4 分，共 5 分').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([4])
     expect(wrapper.emitted('change')?.[0]).toEqual([4])
@@ -66,7 +66,7 @@ describe('YRate', () => {
       }
     })
 
-    await getRateButton(wrapper, '2.5 of 5').trigger('click')
+    await getRateButton(wrapper, '2.5 分，共 5 分').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([2.5])
   })
@@ -79,11 +79,20 @@ describe('YRate', () => {
       }
     })
 
-    await getRateButton(wrapper, '0.5 of 5').trigger('keydown', { key: 'ArrowRight' })
-    await getRateButton(wrapper, '0.5 of 5').trigger('keydown', { key: 'End' })
+    await getRateButton(wrapper, '0.5 分，共 5 分').trigger('keydown', { key: 'ArrowRight' })
+    await getRateButton(wrapper, '0.5 分，共 5 分').trigger('keydown', { key: 'End' })
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([2.5])
     expect(wrapper.emitted('update:modelValue')?.[1]).toEqual([5])
+  })
+
+  it('满分时重复按 End 会保留分值，Tab 入口位于已选项', async () => {
+    const wrapper = mount(YRate, { props: { modelValue: 5, allowHalf: true } })
+    const selected = getRateButton(wrapper, '5 分，共 5 分')
+    expect(selected.attributes('tabindex')).toBe('0')
+    expect(wrapper.findAll('[tabindex="0"]')).toHaveLength(1)
+    await selected.trigger('keydown', { key: 'End' })
+    expect(wrapper.emitted('update:modelValue')).toEqual([[5]])
   })
 
   it('does not emit when readonly or disabled', async () => {
@@ -100,8 +109,8 @@ describe('YRate', () => {
       }
     })
 
-    await getRateButton(readonlyWrapper, '4 of 5').trigger('click')
-    await getRateButton(disabledWrapper, '4 of 5').trigger('click')
+    await getRateButton(readonlyWrapper, '4 分，共 5 分').trigger('click')
+    await getRateButton(disabledWrapper, '4 分，共 5 分').trigger('click')
 
     expect(readonlyWrapper.emitted('update:modelValue')).toBeUndefined()
     expect(disabledWrapper.emitted('update:modelValue')).toBeUndefined()
@@ -136,7 +145,17 @@ describe('YRate', () => {
 
     expect(wrapper.classes()).toContain('yok-rate--large')
     expect(wrapper.text()).toContain('Great')
-    expect(getRateButton(wrapper, '4 of 5, Great').attributes('title')).toBe('Great')
-    expect(getRateButton(wrapper, '5 of 5, Excellent').attributes('title')).toBe('Excellent')
+    expect(getRateButton(wrapper, '4 分，共 5 分，Great').attributes('title')).toBe('Great')
+    expect(getRateButton(wrapper, '5 分，共 5 分，Excellent').attributes('title')).toBe('Excellent')
+  })
+
+  it('uses the Chinese language pack for the default group label', () => {
+    const wrapper = mount(YRate, {
+      props: {
+        modelValue: 1
+      }
+    })
+
+    expect(wrapper.get('[role="radiogroup"]').attributes('aria-label')).toBe('评分')
   })
 })

@@ -55,7 +55,7 @@ describe('liveExamples', () => {
     ]))
     expect(buttonRow).toMatchObject({
       preset: 'button',
-      title: 'Button',
+      title: '按钮 Button',
       componentName: 'YButton',
       docs: '/components/button',
       modeLabel: 'Guided workflow',

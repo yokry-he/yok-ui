@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YNotification'
@@ -16,17 +18,21 @@ interface Props {
   closeLabel?: string
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   tone: 'info',
   title: '',
   closable: true,
   role: 'status',
-  closeLabel: 'Close notification'
+  closeLabel: ''
 })
 
 defineEmits<{
   close: []
 }>()
+
+const toneIcons = { info: 'info', success: 'check', warning: 'warning', danger: 'error' } as const
+const yokConfig = useYokConfig()
+const resolvedCloseLabel = computed(() => props.closeLabel || yokConfig.t('notification.close'))
 </script>
 
 <template>
@@ -36,7 +42,7 @@ defineEmits<{
     :role="role"
     aria-atomic="true"
   >
-    <span class="yok-notification__mark" aria-hidden="true" />
+    <span class="yok-notification__mark" aria-hidden="true"><YInternalIcon :name="toneIcons[tone]" /></span>
     <div class="yok-notification__content">
       <h3 v-if="title" class="yok-notification__title">{{ title }}</h3>
       <div class="yok-notification__body">
@@ -47,7 +53,7 @@ defineEmits<{
       v-if="closable"
       class="yok-notification__close yok-focus-ring"
       type="button"
-      :aria-label="closeLabel"
+      :aria-label="resolvedCloseLabel"
       @click.stop="$emit('close')"
     >
       <YInternalIcon name="close" />
@@ -62,6 +68,8 @@ defineEmits<{
   gap: var(--yok-space-3);
   width: 100%;
   max-width: 380px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   border: 1px solid var(--yok-color-border);
   border-radius: var(--yok-radius-lg);
   background: var(--yok-color-surface);
@@ -71,12 +79,12 @@ defineEmits<{
 }
 
 .yok-notification__mark {
-  width: 10px;
-  height: 10px;
-  margin-top: 7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
-  background: currentColor;
-  flex: 0 0 10px;
+  background: color-mix(in srgb, currentColor 12%, var(--yok-color-surface));
 }
 
 .yok-notification__content {
@@ -131,5 +139,8 @@ defineEmits<{
 
 .yok-notification--danger {
   color: var(--yok-color-danger);
+}
+@media (pointer: coarse) {
+  .yok-notification__close { width: 44px; height: 44px; }
 }
 </style>

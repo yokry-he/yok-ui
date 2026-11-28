@@ -49,8 +49,8 @@ const basicCode = [
   '<template>',
   '  <YMention',
   '    v-model="value"',
-  '    label="Release note"',
-  '    placeholder="Type @ to mention"',
+  '    label="发布说明"',
+  '    placeholder="输入 @ 提及成员"',
   '    clearable',
   '    :options="options"',
   '  />',
@@ -83,8 +83,8 @@ const stateSetup = [
   '}'
 ].join('\n')
 
-const stateCode = `<YMention v-model="loadingValue" label="Remote teammate" loading-text="Searching teammates..." remote-error-text="Failed to load remote mentions" :remote-method="searchRemoteMentions" :options="options" />
-<YMention v-model="emptyValue" label="Empty mention" empty-text="No teammate matched" clearable :options="options" />`
+const stateCode = `<YMention v-model="loadingValue" label="远程成员" loading-text="Searching teammates..." remote-error-text="Failed to load remote mentions" :remote-method="searchRemoteMentions" :options="options" />
+<YMention v-model="emptyValue" label="空提及结果" empty-text="没有匹配的成员" clearable :options="options" />`
 
 const formSetup = [
   "import { reactive } from 'vue'",
@@ -109,11 +109,11 @@ const formSetup = [
 
 const formCode = [
   '<YForm :model="releaseForm" :rules="releaseRules">',
-  '  <YFormItem prop="note" label="Release note" required v-slot="{ error, invalid, labelFor, messageId, validate }">',
+  '  <YFormItem prop="note" label="发布说明" required v-slot="{ error, invalid, labelFor, messageId, validate }">',
   '    <YMention',
   '      :id="labelFor"',
   '      :model-value="releaseForm.note"',
-  '      placeholder="Mention reviewers with @"',
+  '      placeholder="使用 @ 提及评审人"',
   '      clearable',
   '      prefix="@,#"',
   '      :options="options"',
@@ -127,36 +127,36 @@ const formCode = [
 ].join('\n')
 </script>
 
-# Mention
+# 提及 Mention
 
 Mention 用于在多行文本中快速提及成员、主题或对象。它适合评论、发布说明、协作审核和后台工单备注；如果用户只能从固定集合中选择一个值，应使用 `YSelect` 或 `YAutocomplete`。
 
-::: tip TIP
+::: tip 提示 TIP
 `YMention` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Team mention {#mention-team-mention}
+## 团队 Team mention {#mention-team-mention}
 
 <DocDemo
-  title="Team mention"
+  title="团队 Team mention"
   description="输入 @ 后展示成员建议；选择建议会替换当前 token，并保留 textarea 中其他文本。"
   :code="basicCode"
   :usage="['v-model', 'options', 'prefix', 'select', 'search']"
 >
   <YMention
     v-model="value"
-    label="Release note"
-    placeholder="Type @ to mention"
+    label="发布说明"
+    placeholder="输入 @ 提及成员"
     clearable
     :options="options"
   />
   <p class="demo-note">Current note: {{ value || 'empty' }}</p>
 </DocDemo>
 
-## Remote search and empty states {#mention-loading-and-empty-states}
+## 远程搜索与空状态 Remote search and empty states {#mention-loading-and-empty-states}
 
 <DocDemo
-  title="Remote search and empty states"
+  title="远程搜索与空状态 Remote search and empty states"
   description="远程搜索成员时通过 remoteMethod 接收当前 token 和 prefix；组件会处理加载、失败和过期请求，空结果保留原始文本。"
   :code="stateCode"
   :setup="stateSetup"
@@ -165,7 +165,7 @@ Mention 用于在多行文本中快速提及成员、主题或对象。它适合
   <div class="docs-demo-grid">
     <YMention
       v-model="loadingValue"
-      label="Remote teammate"
+      label="远程成员"
       loading-text="Searching teammates..."
       remote-error-text="Failed to load remote mentions"
       :remote-method="searchRemoteMentions"
@@ -173,29 +173,29 @@ Mention 用于在多行文本中快速提及成员、主题或对象。它适合
     />
     <YMention
       v-model="emptyValue"
-      label="Empty mention"
-      empty-text="No teammate matched"
+      label="空提及结果"
+      empty-text="没有匹配的成员"
       clearable
       :options="options"
     />
   </div>
 </DocDemo>
 
-## Form Validation {#mention-form-validation}
+## 表单校验 Form validation {#mention-form-validation}
 
 <DocDemo
-  title="Form validation"
+  title="表单校验 Form validation"
   description="Mention 在多行文本中插入 token，校验要跟随 textarea 内容变化并同步错误语义。"
   :code="formCode"
   :setup="formSetup"
   :usage="['YFormItem', 'textarea combobox', 'mention token']"
 >
   <YForm :model="releaseForm" :rules="releaseRules">
-    <YFormItem prop="note" label="Release note" required v-slot="{ error, invalid, labelFor, messageId, validate }">
+    <YFormItem prop="note" label="发布说明" required v-slot="{ error, invalid, labelFor, messageId, validate }">
       <YMention
         :id="labelFor"
         :model-value="releaseForm.note"
-        placeholder="Mention reviewers with @"
+        placeholder="使用 @ 提及评审人"
         clearable
         prefix="@,#"
         :options="options"
@@ -208,11 +208,11 @@ Mention 用于在多行文本中快速提及成员、主题或对象。它适合
   </YForm>
 </DocDemo>
 
-## Mention API {#mention-api}
+## 接口说明 Mention API {#mention-api}
 
 <ComponentApiSection name="YMention" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - textarea 使用 `role="combobox"`、`aria-autocomplete="list"`、`aria-expanded`、`aria-controls` 和 `aria-activedescendant`。
 - 建议面板使用 `role="listbox"`，建议项使用 `role="option"` 和 `aria-selected`。

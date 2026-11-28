@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { YTag } from '@yok-ui/core'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YStatusTimeline'
@@ -30,12 +31,14 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   activeValue: '',
-  ariaLabel: 'Status timeline',
+  ariaLabel: undefined,
   size: 'md',
   reverse: false
 })
 
 const orderedItems = computed(() => props.reverse ? [...props.items].reverse() : props.items)
+const { adminText } = useAdminLocale()
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '状态时间线'))
 
 function getTone(item: YStatusTimelineItem, index: number): YStatusTimelineTone {
   if (item.tone) {
@@ -51,7 +54,7 @@ function getTone(item: YStatusTimelineItem, index: number): YStatusTimelineTone 
 </script>
 
 <template>
-  <section class="yok-status-timeline" :class="`yok-status-timeline--${size}`" :aria-label="ariaLabel">
+  <section class="yok-status-timeline" :class="`yok-status-timeline--${size}`" :aria-label="resolvedAriaLabel">
     <ol class="yok-status-timeline__list">
       <li
         v-for="(item, index) in orderedItems"

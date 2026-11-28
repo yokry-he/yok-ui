@@ -89,19 +89,19 @@ const checkboxFormCode = [
 ].join('\n')
 </script>
 
-# Checkbox
+# 多选框 Checkbox
 
 Checkbox 用于多选、确认和偏好设置。它保留原生 input 语义，同时使用 Yok UI 的视觉样式。
 
-::: tip TIP
+::: tip 提示 TIP
 `YCheckbox` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic checkbox {#checkbox-basic-checkbox}
+## 基础用法 Basic checkbox {#checkbox-basic-checkbox}
 
 <DocDemo
   id="checkbox-basic"
-  title="Basic checkbox"
+  title="基础用法 Basic checkbox"
   description="用于确认、偏好设置和单个布尔选项，保留原生 checkbox 语义。"
   :code="basicCheckboxCode"
   :setup="basicCheckboxSetup"
@@ -113,11 +113,11 @@ Checkbox 用于多选、确认和偏好设置。它保留原生 input 语义，�
   />
 </DocDemo>
 
-## Checkbox Group {#checkbox-checkbox-group}
+## 多选框组 Checkbox Group {#checkbox-checkbox-group}
 
 <DocDemo
   id="checkbox-group"
-  title="Checkbox group"
+  title="多选框组 Checkbox group"
   description="用 fieldset 聚合多选项，并用 max 控制本次最多可选数量。"
   :code="checkboxGroupCode"
   :setup="checkboxGroupSetup"
@@ -131,11 +131,11 @@ Checkbox 用于多选、确认和偏好设置。它保留原生 input 语义，�
   />
 </DocDemo>
 
-## Form Validation {#checkbox-form-validation}
+## 表单校验 Form validation {#checkbox-form-validation}
 
 <DocDemo
   id="checkbox-form-validation"
-  title="Form validation"
+  title="表单校验 Form validation"
   description="与 FormItem 配合时，把 invalid 和 messageId 传给 CheckboxGroup，并在 change 后触发表单校验。"
   :code="checkboxFormCode"
   :setup="checkboxFormSetup"
@@ -157,11 +157,11 @@ Checkbox 用于多选、确认和偏好设置。它保留原生 input 语义，�
   </YForm>
 </DocDemo>
 
-## Checkbox API {#checkbox-api}
+## 接口说明 Checkbox API {#checkbox-api}
 
 <ComponentApiSection :names="['YCheckbox', 'YCheckboxGroup']" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 组件保留原生 checkbox 语义，支持 Space 切换。
 - `label` 是主要可访问名称，`description` 用于补充说明。

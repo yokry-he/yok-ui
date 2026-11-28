@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { YButton, YDatePicker, YDateRangePicker, YInput, YSelect } from '@yok-ui/core'
 import type { YDateRangeShortcut, YDateRangeValue, YDateShortcut, YSelectValue } from '@yok-ui/core'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YSearchForm'
@@ -55,15 +56,10 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   title: '',
   description: '',
-  submitText: 'Search',
-  resetText: 'Reset',
-  collapseText: 'Collapse',
-  expandText: 'More filters',
   collapsedCount: 3,
   collapsible: true,
   defaultCollapsed: true,
-  density: 'comfortable',
-  ariaLabel: 'Search form'
+  density: 'comfortable'
 })
 
 const emit = defineEmits<{
@@ -82,6 +78,12 @@ interface AsyncOptionsState {
 const collapsed = ref(props.defaultCollapsed)
 const asyncOptionsState = ref<Record<string, AsyncOptionsState>>({})
 let optionsRequestVersion = 0
+const { adminText, commonText } = useAdminLocale()
+const resolvedSubmitText = computed(() => commonText(props.submitText, 'common.search'))
+const resolvedResetText = computed(() => commonText(props.resetText, 'common.reset'))
+const resolvedCollapseText = computed(() => adminText(props.collapseText, '收起'))
+const resolvedExpandText = computed(() => adminText(props.expandText, '更多筛选'))
+const resolvedAriaLabel = computed(() => adminText(props.ariaLabel, '搜索表单'))
 const visibleFields = computed(() => props.fields.filter((field) => !field.hidden))
 const visibleFieldKeys = computed(() => visibleFields.value.map((field) => field.key))
 const shouldShowCollapse = computed(() => props.collapsible && visibleFields.value.length > props.collapsedCount)
@@ -99,10 +101,10 @@ const activeFieldCount = computed(() => {
 })
 const summaryText = computed(() => {
   if (!activeFieldCount.value) {
-    return 'No filters applied'
+    return '未应用筛选条件'
   }
 
-  return `${activeFieldCount.value} filter${activeFieldCount.value > 1 ? 's' : ''} applied`
+  return `已应用 ${activeFieldCount.value} 项筛选条件`
 })
 
 function isActiveValue(value: YSearchFormValue | undefined) {
@@ -236,7 +238,7 @@ watch(() => props.fields, (fields) => {
           [field.key]: {
             options: [],
             loading: false,
-            error: 'Failed to load presets'
+            error: '筛选预设加载失败'
           }
         }
       })
@@ -248,7 +250,7 @@ watch(() => props.fields, (fields) => {
   <form
     class="yok-search-form"
     :class="`yok-search-form--${density}`"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
     @submit.prevent="handleSearch"
   >
     <header v-if="title || description || $slots.header" class="yok-search-form__header">
@@ -289,7 +291,7 @@ watch(() => props.fields, (fields) => {
               class="yok-search-form__field-status"
               role="status"
             >
-              Loading presets
+              {{ commonText(undefined, 'common.loading') }}
             </p>
             <p
               v-else-if="getSelectOptionsError(field)"
@@ -331,8 +333,8 @@ watch(() => props.fields, (fields) => {
 
     <footer class="yok-search-form__actions">
       <div class="yok-search-form__primary-actions">
-        <YButton type="submit" variant="primary">{{ submitText }}</YButton>
-        <YButton type="button" variant="ghost" @click="handleReset">{{ resetText }}</YButton>
+        <YButton type="submit" variant="primary">{{ resolvedSubmitText }}</YButton>
+        <YButton type="button" variant="ghost" @click="handleReset">{{ resolvedResetText }}</YButton>
         <YButton
           v-if="shouldShowCollapse"
           type="button"
@@ -340,7 +342,7 @@ watch(() => props.fields, (fields) => {
           :aria-expanded="collapsed ? 'false' : 'true'"
           @click="toggleCollapsed"
         >
-          {{ collapsed ? expandText : collapseText }}
+          {{ collapsed ? resolvedExpandText : resolvedCollapseText }}
         </YButton>
       </div>
       <div v-if="$slots.actions" class="yok-search-form__extra-actions">

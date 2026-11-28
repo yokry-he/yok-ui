@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { YSelect, type YSelectSize } from '../select'
+import { useYokConfig } from '../config-provider'
 import { createTimeSelectOptions, type YTimeSelectFormat } from './time-select'
 
 defineOptions({
@@ -33,7 +34,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
   ariaLabel: '',
   ariaDescribedby: '',
-  placeholder: 'Select time',
+  placeholder: '',
   disabled: false,
   clearable: true,
   start: '00:00',
@@ -53,7 +54,9 @@ const emit = defineEmits<{
   visibleChange: [open: boolean]
 }>()
 
+const yokConfig = useYokConfig()
 const options = computed(() => createTimeSelectOptions(props))
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('timeSelect.placeholder'))
 </script>
 
 <template>
@@ -64,7 +67,7 @@ const options = computed(() => createTimeSelectOptions(props))
       :options="options"
       :label="label"
       :aria-label="ariaLabel"
-      :placeholder="placeholder"
+      :placeholder="resolvedPlaceholder"
       :error="error"
       :invalid="invalid"
       :aria-describedby="ariaDescribedby"

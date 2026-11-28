@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YImage'
@@ -45,6 +46,7 @@ const emit = defineEmits<{
   'update:previewOpen': [open: boolean]
 }>()
 
+const yokConfig = useYokConfig()
 const hasLoaded = ref(false)
 const hasError = ref(false)
 const internalPreviewOpen = ref(false)
@@ -60,8 +62,16 @@ const imageStyle = computed(() => ({
   '--yok-image-height': props.height,
   '--yok-image-radius': props.radius
 }))
-const loadingLabel = computed(() => (props.alt ? `${props.alt} loading` : 'Image loading'))
-const errorLabel = computed(() => (props.alt ? `${props.alt} failed to load` : 'Image failed to load'))
+const loadingLabel = computed(() => props.alt
+  ? yokConfig.t('image.loadingWithAlt', { alt: props.alt })
+  : yokConfig.t('image.loading'))
+const errorLabel = computed(() => props.alt
+  ? yokConfig.t('image.errorWithAlt', { alt: props.alt })
+  : yokConfig.t('image.error'))
+const previewLabel = computed(() => props.alt
+  ? yokConfig.t('image.previewWithAlt', { alt: props.alt })
+  : yokConfig.t('image.preview'))
+const closePreviewLabel = computed(() => yokConfig.t('image.closePreview'))
 
 function clampIndex(index: number) {
   return Math.max(0, Math.min(index, Math.max(sourceList.value.length - 1, 0)))
@@ -150,11 +160,11 @@ onBeforeUnmount(() => {
       v-if="canPreview"
       class="yok-image__button"
       type="button"
-      :aria-label="alt ? `Preview ${alt}` : 'Preview image'"
+      :aria-label="previewLabel"
       @click="openPreview"
     >
       <span v-if="!hasLoaded && !hasError" class="yok-image__placeholder" role="status" :aria-label="loadingLabel">
-        <slot name="placeholder">Loading...</slot>
+        <slot name="placeholder">{{ yokConfig.t('image.loadingText') }}</slot>
       </span>
       <img
         v-if="!hasError"
@@ -169,7 +179,7 @@ onBeforeUnmount(() => {
 
     <template v-else>
       <span v-if="!hasLoaded && !hasError" class="yok-image__placeholder" role="status" :aria-label="loadingLabel">
-        <slot name="placeholder">Loading...</slot>
+        <slot name="placeholder">{{ yokConfig.t('image.loadingText') }}</slot>
       </span>
       <img
         v-if="!hasError"
@@ -183,7 +193,7 @@ onBeforeUnmount(() => {
     </template>
 
     <div v-if="hasError" class="yok-image__error" role="img" :aria-label="errorLabel">
-      <slot name="error">Image unavailable</slot>
+      <slot name="error">{{ yokConfig.t('image.unavailable') }}</slot>
     </div>
 
     <div
@@ -191,12 +201,12 @@ onBeforeUnmount(() => {
       class="yok-image-preview"
       role="dialog"
       aria-modal="true"
-      :aria-label="alt ? `Preview ${alt}` : 'Image preview'"
+      :aria-label="previewLabel"
     >
       <button
         class="yok-image-preview__backdrop"
         type="button"
-        aria-label="Close image preview"
+        :aria-label="closePreviewLabel"
         @click.stop.prevent="closePreview"
       />
       <div class="yok-image-preview__panel" @click.stop>
@@ -208,7 +218,7 @@ onBeforeUnmount(() => {
           class="yok-image-preview__close"
           type="button"
           data-image-preview-close
-          aria-label="Close image preview"
+          :aria-label="closePreviewLabel"
           @click.stop.prevent="closePreview"
         >
           <YInternalIcon name="close" />

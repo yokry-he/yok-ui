@@ -99,18 +99,18 @@ function focusDescription() {
 }
 </script>
 
-# Form
+# 表单 Form
 
 Form 负责管理表单数据、校验规则和字段错误。它参考主流组件库的 `rules`、`validate`、`validateField`、`resetFields` 模式，适合配置页、创建流程和后台筛选表单。
 
-::: tip TIP
+::: tip 提示 TIP
 `YForm` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Validation flow {#form-validation-flow}
+## 校验 Validation flow {#form-validation-flow}
 
 <DocDemo
-  title="Validation flow"
+  title="校验 Validation flow"
   description="Form 管理校验生命周期，FormItem 把 label、错误、描述 id 交给具体输入控件。"
   :code="formCode"
   :usage="['rules', 'validate', 'resetFields', 'FormSummary']"
@@ -155,11 +155,11 @@ Form 负责管理表单数据、校验规则和字段错误。它参考主流组
   </YForm>
 </DocDemo>
 
-## Form API {#form-api}
+## 接口说明 Form API {#form-api}
 
 <ComponentApiSection name="YForm" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - `YForm` 使用原生 `form` 与 `fieldset`，提交时会阻止浏览器默认刷新并触发校验。
 - `YFormItem` 的 slot 会提供 `labelFor`、`messageId`、`error`、`invalid`、`validate` 和 `clearValidate`，建议把 id 与状态传给输入控件，并在 change / blur 后调用对应触发器校验。

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YTable'
@@ -104,9 +105,9 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   rowKey: 'id',
-  emptyText: 'No data yet',
+  emptyText: '',
   loading: false,
-  loadingText: 'Loading data...',
+  loadingText: '',
   caption: '',
   summary: '',
   maxHeight: undefined,
@@ -153,6 +154,7 @@ const DEFAULT_FIXED_COLUMN_WIDTH = 160
 const SELECTION_COLUMN_WIDTH = 44
 const EXPAND_COLUMN_WIDTH = 44
 
+const yokConfig = useYokConfig()
 const internalSelectedRowKeys = ref<string[]>([...props.defaultSelectedRowKeys])
 const internalExpandedRowKeys = ref<string[]>([...props.defaultExpandedRowKeys])
 const internalSortKey = ref(props.defaultSortKey)
@@ -187,6 +189,8 @@ const selectionCellStyle = computed(() => shouldFixSelectionColumn.value ? { lef
 const normalizedVirtualHeight = computed(() => Math.max(1, props.virtualHeight))
 const normalizedVirtualRowHeight = computed(() => Math.max(1, props.virtualRowHeight))
 const normalizedVirtualOverscan = computed(() => Math.max(0, props.virtualOverscan))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('table.empty'))
+const resolvedLoadingText = computed(() => props.loadingText || yokConfig.t('table.loading'))
 
 function getColumnWidthPx(column: YTableColumn) {
   const resizedWidth = columnWidthsValue.value[column.key]
@@ -290,7 +294,10 @@ function getActiveFilterCount(column: YTableColumn) {
 function getFilterLabel(column: YTableColumn) {
   const count = getActiveFilterCount(column)
 
-  return count ? `${column.label}: ${count} filter${count === 1 ? '' : 's'} selected` : `${column.label}: open filters`
+  return yokConfig.t(count ? 'table.filterSelected' : 'table.openFilter', {
+    label: column.label,
+    count
+  })
 }
 
 function normalizeFilterValues(column: YTableColumn, values: YTableFilterValue[]) {
@@ -534,7 +541,7 @@ const resolvedSummary = computed(() => {
   const rowCount = sortedData.value.length
 
   if (!props.selectable && canVirtualizeRows.value) {
-    return `${rowCount} row${rowCount === 1 ? '' : 's'}`
+    return yokConfig.t('table.rows', { count: rowCount })
   }
 
   if (!props.selectable) {
@@ -544,8 +551,8 @@ const resolvedSummary = computed(() => {
   const selectedCount = selectedRowKeysValue.value.length
 
   return selectedCount
-    ? `${selectedCount} selected · ${rowCount} row${rowCount === 1 ? '' : 's'}`
-    : `${rowCount} row${rowCount === 1 ? '' : 's'}`
+    ? yokConfig.t('table.selectedSummary', { selected: selectedCount, count: rowCount })
+    : yokConfig.t('table.rows', { count: rowCount })
 })
 
 function commitSelectedRowKeys(keys: string[]) {
@@ -650,10 +657,10 @@ function getAriaSort(column: YTableColumn) {
 
 function getSortLabel(column: YTableColumn) {
   if (sortKeyValue.value !== column.key || !sortOrderValue.value) {
-    return 'Sort'
+    return yokConfig.t('table.sort')
   }
 
-  return sortOrderValue.value === 'asc' ? 'Ascending' : 'Descending'
+  return yokConfig.t(sortOrderValue.value === 'asc' ? 'table.ascending' : 'table.descending')
 }
 
 function isRowSelected(row: YTableRow, rowIndex: number) {
@@ -738,7 +745,7 @@ defineExpose({
               :style="expandCellStyle"
               scope="col"
             >
-              <span class="yok-table__sr-only">Expand row</span>
+              <span class="yok-table__sr-only">{{ yokConfig.t('table.expandColumn') }}</span>
             </th>
             <th
               v-if="selectable"
@@ -750,7 +757,7 @@ defineExpose({
               <input
                 class="yok-table__checkbox yok-focus-ring"
                 type="checkbox"
-                aria-label="Select all visible rows"
+                :aria-label="yokConfig.t('table.selectAll')"
                 :checked="allVisibleSelected"
                 :indeterminate="someVisibleSelected && !allVisibleSelected"
                 @change="toggleAllVisible(($event.target as HTMLInputElement).checked)"
@@ -769,7 +776,7 @@ defineExpose({
                   v-if="layout.column.sortable"
                   class="yok-table__sort-button yok-focus-ring"
                   type="button"
-                  :aria-label="`${layout.column.label}: ${getSortLabel(layout.column)}`"
+                  :aria-label="yokConfig.t('table.sortLabel', { label: layout.column.label, order: getSortLabel(layout.column) })"
                   @click="sortColumn(layout.column)"
                 >
                   <span>{{ layout.column.label }}</span>
@@ -806,7 +813,7 @@ defineExpose({
                       :disabled="!getActiveFilterCount(layout.column)"
                       @click="clearColumnFilter(layout.column)"
                     >
-                      Clear
+                      {{ yokConfig.t('table.clearFilters') }}
                     </button>
                   </div>
                 </details>
@@ -815,7 +822,7 @@ defineExpose({
                 v-if="isColumnResizable(layout.column)"
                 class="yok-table__resize-handle yok-focus-ring"
                 type="button"
-                :aria-label="`Resize ${layout.column.label} column`"
+                :aria-label="yokConfig.t('table.resizeColumn', { label: layout.column.label })"
                 @pointerdown="startColumnResize(layout.column, $event)"
               />
             </th>
@@ -834,8 +841,9 @@ defineExpose({
             :key="getRowKey(row, virtualRange.start + localRowIndex)"
           >
             <tr
+              class="yok-table__data-row"
               :data-row-key="getRowKey(row, virtualRange.start + localRowIndex)"
-              :class="{ 'yok-table__row--striped': striped && (virtualRange.start + localRowIndex) % 2 === 1 }"
+              :class="{ 'yok-table__row--selected': selectable && isRowSelected(row, virtualRange.start + localRowIndex), 'yok-table__row--striped': striped && (virtualRange.start + localRowIndex) % 2 === 1 }"
             >
               <td
                 v-if="expandable"
@@ -846,7 +854,7 @@ defineExpose({
                 <button
                   class="yok-table__expand-button yok-focus-ring"
                   type="button"
-                  :aria-label="`${isRowExpanded(row, virtualRange.start + localRowIndex) ? 'Collapse' : 'Expand'} ${getRowLabel(row, virtualRange.start + localRowIndex)} details`"
+                  :aria-label="yokConfig.t(isRowExpanded(row, virtualRange.start + localRowIndex) ? 'table.collapseDetails' : 'table.expandDetails', { label: getRowLabel(row, virtualRange.start + localRowIndex) })"
                   :aria-expanded="isRowExpanded(row, virtualRange.start + localRowIndex) ? 'true' : 'false'"
                   :aria-controls="getExpandedRowId(row, virtualRange.start + localRowIndex)"
                   @click="toggleExpandedRow(row, virtualRange.start + localRowIndex)"
@@ -863,7 +871,7 @@ defineExpose({
                 <input
                   class="yok-table__checkbox yok-focus-ring"
                   type="checkbox"
-                  :aria-label="`Select ${getRowLabel(row, virtualRange.start + localRowIndex)}`"
+                  :aria-label="yokConfig.t('table.selectRow', { label: getRowLabel(row, virtualRange.start + localRowIndex) })"
                   :checked="isRowSelected(row, virtualRange.start + localRowIndex)"
                   @change="toggleRow(row, virtualRange.start + localRowIndex, ($event.target as HTMLInputElement).checked)"
                 />
@@ -871,6 +879,7 @@ defineExpose({
               <td
                 v-for="layout in columnLayouts"
                 :key="layout.column.key"
+                class="yok-table__data-cell"
                 :class="layout.className"
                 :style="layout.style"
               >
@@ -910,16 +919,16 @@ defineExpose({
         <slot
           name="empty"
           :loading="loading"
-          :empty-text="emptyText"
-          :loading-text="loadingText"
+          :empty-text="resolvedEmptyText"
+          :loading-text="resolvedLoadingText"
           :columns="columns"
         >
-          {{ loading ? loadingText : emptyText }}
+          {{ loading ? resolvedLoadingText : resolvedEmptyText }}
         </slot>
       </div>
       <div v-if="loading && sortedData.length" class="yok-table__loading" role="status" aria-live="polite">
         <span class="yok-table__loading-dot" aria-hidden="true" />
-        <span>{{ loadingText }}</span>
+        <span>{{ resolvedLoadingText }}</span>
       </div>
     </div>
     <div v-if="resolvedSummary" class="yok-table__summary" role="status" aria-live="polite">
@@ -956,7 +965,7 @@ defineExpose({
 
 .yok-table table {
   width: 100%;
-  min-width: 560px;
+  min-width: var(--yok-table-min-width, 560px);
   border-collapse: collapse;
 }
 
@@ -1291,6 +1300,13 @@ defineExpose({
 .yok-table__row--striped .yok-table__expand-cell--fixed,
 .yok-table__row--striped .yok-table__cell--fixed {
   background: color-mix(in srgb, var(--yok-color-surfaceMuted) 58%, var(--yok-color-surface));
+}
+
+.yok-table__data-row:focus-within > :is(.yok-table__data-cell, .yok-table__selection-cell, .yok-table__expand-cell) {
+  background: color-mix(in srgb, var(--yok-semantic-focus-ring-color) 8%, var(--yok-color-surface));
+}
+.yok-table__row--selected > :is(.yok-table__data-cell, .yok-table__selection-cell, .yok-table__expand-cell) {
+  background: var(--yok-semantic-action-selected-background);
 }
 
 .yok-table__expanded-row td {

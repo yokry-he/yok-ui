@@ -34,6 +34,20 @@ describe('slider helpers', () => {
 })
 
 describe('YSlider', () => {
+  it('默认使用中文范围滑块可访问名称', () => {
+    const wrapper = mount(YSlider, {
+      props: {
+        modelValue: [20, 80],
+        range: true
+      }
+    })
+
+    const inputs = wrapper.findAll('input[type="range"]')
+
+    expect(inputs[0].attributes('aria-label')).toBe('滑块最小值')
+    expect(inputs[1].attributes('aria-label')).toBe('滑块最大值')
+  })
+
   it('renders label, formatted value and aria attributes', () => {
     const wrapper = mount(YSlider, {
       props: {
@@ -90,8 +104,8 @@ describe('YSlider', () => {
 
     expect(inputs).toHaveLength(2)
     expect(wrapper.text()).toContain('30 - 70')
-    expect(inputs[0].attributes('aria-label')).toBe('Budget range minimum')
-    expect(inputs[1].attributes('aria-label')).toBe('Budget range maximum')
+    expect(inputs[0].attributes('aria-label')).toBe('Budget range最小值')
+    expect(inputs[1].attributes('aria-label')).toBe('Budget range最大值')
 
     await inputs[0].setValue('86')
 

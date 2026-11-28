@@ -29,6 +29,15 @@ describe('YInputTag', () => {
     expect(input.attributes('aria-label')).toBe('Skills')
   })
 
+  it('中文选词期间保留草稿，确认后再添加标签', async () => {
+    const wrapper = mount(YInputTag, { props: { inputValue: '设计' } })
+    const input = wrapper.get('input')
+    await input.trigger('keydown', { key: 'Enter', isComposing: true })
+    expect(wrapper.emitted('add')).toBeUndefined()
+    await input.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('add')).toEqual([['设计']])
+  })
+
   it('prevents duplicates, max count overflow and custom validation failures', async () => {
     const wrapper = mount(YInputTag, {
       props: {
@@ -48,7 +57,7 @@ describe('YInputTag', () => {
     expect(wrapper.emitted('invalid')?.[0]).toEqual([{
       reason: 'duplicate',
       value: 'Vue',
-      message: 'Tag already exists.'
+      message: '标签已存在。'
     }])
 
     await wrapper.setProps({ modelValue: ['Vue'] })
@@ -68,7 +77,7 @@ describe('YInputTag', () => {
     expect(wrapper.emitted('invalid')?.at(-1)).toEqual([{
       reason: 'max',
       value: 'YDocs',
-      message: 'Maximum 2 tags.'
+      message: '最多可添加 2 个标签。'
     }])
   })
 
@@ -80,7 +89,7 @@ describe('YInputTag', () => {
       }
     })
 
-    await wrapper.get('button[aria-label="Remove Core"]').trigger('click')
+    await wrapper.get('button[aria-label="移除 Core"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['Admin']])
     expect(wrapper.emitted('remove')?.[0]).toEqual(['Core'])

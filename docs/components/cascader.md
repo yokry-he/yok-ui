@@ -156,24 +156,24 @@ const cascaderCodeSetup = [
 ].join('\n')
 
 const basicCode = [
-  '<YCascader v-model="region" :options="options" label="Region" />'
+  '<YCascader v-model="region" :options="options" label="地区" />'
 ].join('\n')
 
 const disabledCode = [
   '<YCascader',
   '  v-model="disabledPath"',
   '  :options="categoryOptions"',
-  '  label="Component category"',
-  '  placeholder="Choose category"',
+  '  label="组件分类"',
+  '  placeholder="请选择分类"',
   '/>'
 ].join('\n')
 
 const multipleCode = [
-  '<YCascader v-model="accessScopes" :options="categoryOptions" label="Scopes" multiple />'
+  '<YCascader v-model="accessScopes" :options="categoryOptions" label="权限范围" multiple />'
 ].join('\n')
 
 const customSlotCode = [
-  '<YCascader v-model="customPath" :options="categoryOptions" label="Component path">',
+  '<YCascader v-model="customPath" :options="categoryOptions" label="组件路径">',
   '  <template #option="{ option, level }">',
   '    <YTag tone="info">L{{ level + 1 }}</YTag>',
   '    <span>{{ option.label }}</span>',
@@ -185,8 +185,8 @@ const lazyCode = [
   '<YCascader',
   '  v-model="remotePath"',
   '  :options="remoteOptions"',
-  '  label="Remote component"',
-  '  placeholder="Load package tree"',
+  '  label="远程组件"',
+  '  placeholder="加载包目录树"',
   '  lazy',
   '  :load="loadRemoteOptions"',
   '  @load="handleLazyLoad"',
@@ -223,33 +223,33 @@ function handleLazyLoadError(payload: YCascaderLoadErrorPayload) {
 }
 </script>
 
-# Cascader
+# 级联选择器 Cascader
 
 Cascader 用于选择层级路径，例如地区、分类、组织结构、权限范围和资源目录。
 
 当前版本支持单选路径和多选叶子路径：单选使用 `string[]`，多选使用 `string[][]`，只在叶子节点提交或切换选择。组件的浮层定位、翻转和视口避让统一由 `@floating-ui/vue` 承担，和 Select、Tooltip、Popover 等弹层组件保持同一套行为基础。
 
-::: tip TIP
+::: tip 提示 TIP
 `YCascader` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Basic path {#cascader-basic-path}
+## 基础用法 Basic path {#cascader-basic-path}
 
 <DocDemo
-  title="Basic path"
+  title="基础用法 Basic path"
   description="基础路径选择适合地区、组织层级和资源目录。选中后会提交完整路径值。"
   :code="basicCode"
   :setup="cascaderCodeSetup"
   :usage="['single path', 'v-model', 'Floating UI']"
 >
-  <YCascader v-model="region" :options="options" label="Region" />
+  <YCascader v-model="region" :options="options" label="地区" />
   <p class="demo-note">Selected: {{ region.join(' / ') }}</p>
 </DocDemo>
 
-## Disabled branch {#cascader-disabled-branch}
+## 禁用状态 Disabled branch {#cascader-disabled-branch}
 
 <DocDemo
-  title="Disabled branch"
+  title="禁用状态 Disabled branch"
   description="禁用分支适合未开放权限、灰度功能或不可选分类；用户仍能理解路径结构，但不能选中该分支。"
   :code="disabledCode"
   :setup="cascaderCodeSetup"
@@ -258,17 +258,17 @@ Cascader 用于选择层级路径，例如地区、分类、组织结构、权�
   <YCascader
     v-model="disabledPath"
     :options="categoryOptions"
-    label="Component category"
-    placeholder="Choose category"
+    label="组件分类"
+    placeholder="请选择分类"
     @change="handleCategoryChange"
   />
   <p class="demo-note">{{ cascaderState }}</p>
 </DocDemo>
 
-## Multiple leaf paths {#cascader-multiple-leaf-paths}
+## 多条叶子路径 Multiple leaf paths {#cascader-multiple-leaf-paths}
 
 <DocDemo
-  title="Multiple leaf paths"
+  title="多条叶子路径 Multiple leaf paths"
   description="多选模式只切换叶子节点，避免中间节点产生含混权限值，适合权限范围和资源授权。"
   :code="multipleCode"
   :setup="cascaderCodeSetup"
@@ -277,23 +277,23 @@ Cascader 用于选择层级路径，例如地区、分类、组织结构、权�
   <YCascader
     v-model="accessScopes"
     :options="categoryOptions"
-    label="Scopes"
+    label="权限范围"
     multiple
     @change="handleAccessChange"
   />
   <p class="demo-note">{{ accessState }}</p>
 </DocDemo>
 
-## Custom option slot {#cascader-custom-option-slot}
+## 自定义内容 Custom option slot {#cascader-custom-option-slot}
 
 <DocDemo
-  title="Custom option slot"
+  title="自定义内容 Custom option slot"
   description="通过 option 插槽补充层级标记、图标或状态标签，但仍复用组件内置的键盘、选中和禁用逻辑。"
   :code="customSlotCode"
   :setup="cascaderCodeSetup"
   :usage="['option slot', 'level', 'option']"
 >
-  <YCascader v-model="customPath" :options="categoryOptions" label="Component path">
+  <YCascader v-model="customPath" :options="categoryOptions" label="组件路径">
     <template #option="{ option, level }">
       <span class="demo-inline">
         <YTag tone="info">L{{ level + 1 }}</YTag>
@@ -303,10 +303,10 @@ Cascader 用于选择层级路径，例如地区、分类、组织结构、权�
   </YCascader>
 </DocDemo>
 
-## Async loading {#cascader-async-loading}
+## 异步加载 Async loading {#cascader-async-loading}
 
 <DocDemo
-  title="Async loading"
+  title="异步加载 Async loading"
   description="启用 lazy 后，没有 children 且未声明 isLeaf 的选项会先触发 load。加载成功后子级会进入内部选项树，失败时节点保持可重试。"
   :code="lazyCode"
   :setup="cascaderCodeSetup"
@@ -315,8 +315,8 @@ Cascader 用于选择层级路径，例如地区、分类、组织结构、权�
   <YCascader
     v-model="remotePath"
     :options="remoteOptions"
-    label="Remote component"
-    placeholder="Load package tree"
+    label="远程组件"
+    placeholder="加载包目录树"
     lazy
     :load="loadRemoteOptions"
     @load="handleLazyLoad"
@@ -325,7 +325,7 @@ Cascader 用于选择层级路径，例如地区、分类、组织结构、权�
   <p class="demo-note">{{ remoteState }}</p>
 </DocDemo>
 
-## Usage notes {#cascader-usage-notes}
+## 使用说明 Usage notes {#cascader-usage-notes}
 
 - 单选 Cascader 适合用户需要明确到一条末级路径的场景，例如地区、分类、组织和资源目录。
 - 多选 Cascader 适合权限授权、资源范围和批量分类，当前实现只允许切换叶子节点，便于后端保存稳定路径值。
@@ -335,11 +335,11 @@ Cascader 用于选择层级路径，例如地区、分类、组织结构、权�
 - 如果同一页面同时存在 Select、Tooltip、Popover、Cascader 等弹层，它们会共享浮层基础设施和 z-index 栈，避免遮挡顺序失控。
 - 远程层级数据使用 `lazy` 与 `load`，远程叶子节点应显式设置 `isLeaf: true`，避免组件继续把该节点视为可展开分支。
 
-## Cascader API {#cascader-api}
+## 接口说明 Cascader API {#cascader-api}
 
 <ComponentApiSection name="YCascader" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 输入框使用原生 `input`，设置 `aria-expanded`、`aria-controls` 和 `aria-haspopup="dialog"`。
 - 面板使用 `role="dialog"`。

@@ -22,10 +22,10 @@ defineEmits<{
   <section id="live-example-event-log" class="live-example-runner__event-log" aria-live="polite">
     <header>
       <div>
-        <span>Event log</span>
-        <strong>{{ eventLogs.length ? `${eventLogs.length} captured` : 'Waiting' }}</strong>
+        <span>事件日志</span>
+        <strong>{{ eventLogs.length ? `已捕获 ${eventLogs.length} 条` : '等待事件' }}</strong>
       </div>
-      <nav class="live-example-runner__event-actions" aria-label="Event log actions">
+      <nav class="live-example-runner__event-actions" aria-label="事件日志操作">
         <button
           type="button"
           class="live-example-runner__event-repro-copy"

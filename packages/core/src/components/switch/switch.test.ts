@@ -41,7 +41,7 @@ describe('YSwitch', () => {
     expect(wrapper.text()).toContain('Off')
     expect(wrapper.text()).toContain('Keep component docs updated.')
     expect(button.attributes('aria-invalid')).toBe('true')
-    expect(button.attributes('aria-describedby')).toBe('sync-error')
+    expect(button.attributes('aria-describedby')?.split(' ')).toEqual(expect.arrayContaining(['sync-error', wrapper.get('[role="alert"]').attributes('id')]))
     expect(button.attributes('aria-busy')).toBe('true')
     expect(wrapper.get('[role="alert"]').text()).toBe('Enable sync before publishing.')
 

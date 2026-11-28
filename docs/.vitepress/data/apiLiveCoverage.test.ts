@@ -14,7 +14,7 @@ describe('apiLiveCoverage', () => {
     })
 
     expect(coverage.status).toBe('covered')
-    expect(coverage.label).toBe('Example')
+    expect(coverage.label).toBe('示例')
     expect(coverage.href).toBe('#button-basic-usage')
   })
 
@@ -90,24 +90,24 @@ describe('apiLiveCoverage', () => {
       description: '触发方式。'
     })
 
-    expect(profileName.label).toBe('Live prop')
+    expect(profileName.label).toBe('在线属性')
     expect(profileName.status).toBe('covered')
-    expect(avatarAlt.label).toBe('Scenario')
+    expect(avatarAlt.label).toBe('场景')
     expect(avatarAlt.scenario?.key).toBe('image-avatar')
-    expect(avatarSrcSet.label).toBe('Scenario')
+    expect(avatarSrcSet.label).toBe('场景')
     expect(avatarSrcSet.scenario?.key).toBe('image-avatar')
-    expect(avatarGroupSpacing.label).toBe('Live prop')
+    expect(avatarGroupSpacing.label).toBe('在线属性')
     expect(avatarGroupSpacing.status).toBe('covered')
-    expect(backtopOffset.label).toBe('Live prop')
-    expect(textStrong.label).toBe('Live prop')
-    expect(codeLanguage.label).toBe('Live prop')
-    expect(spaceDirection.label).toBe('Live prop')
-    expect(featureData.label).toBe('Live prop')
-    expect(paginationTotal.label).toBe('Live prop')
-    expect(paginationNextText.label).toBe('Live prop')
-    expect(paginationSiblingCount.label).toBe('Live prop')
-    expect(statisticPrefix.label).toBe('Live prop')
-    expect(popoverTrigger.label).toBe('Live prop')
+    expect(backtopOffset.label).toBe('在线属性')
+    expect(textStrong.label).toBe('在线属性')
+    expect(codeLanguage.label).toBe('在线属性')
+    expect(spaceDirection.label).toBe('在线属性')
+    expect(featureData.label).toBe('在线属性')
+    expect(paginationTotal.label).toBe('在线属性')
+    expect(paginationNextText.label).toBe('在线属性')
+    expect(paginationSiblingCount.label).toBe('在线属性')
+    expect(statisticPrefix.label).toBe('在线属性')
+    expect(popoverTrigger.label).toBe('在线属性')
   })
 
   it('links API rows to matching workflow scenarios when scenario evidence exists', () => {
@@ -118,7 +118,7 @@ describe('apiLiveCoverage', () => {
     })
 
     expect(coverage.status).toBe('covered')
-    expect(coverage.label).toBe('Scenario')
+    expect(coverage.label).toBe('场景')
     expect(coverage.href).toMatch(/^#live-example\?scenario=.+/)
     expect(coverage.scenario?.key).toBe('active-filters')
     expect(coverage.detail).toContain('筛选摘要')
@@ -132,7 +132,7 @@ describe('apiLiveCoverage', () => {
     })
 
     expect(coverage.status).toBe('covered')
-    expect(coverage.label).toBe('Example')
+    expect(coverage.label).toBe('示例')
     expect(coverage.href).toBe('#select-basic-usage')
     expect(coverage.detail).toContain('基础用法')
     expect(coverage.docDemo).toEqual({
@@ -163,17 +163,17 @@ describe('apiLiveCoverage', () => {
       description: '当 type 为 password 时显示密码可见性切换按钮。'
     })
 
-    expect(buttonVariant.label).toBe('Example')
+    expect(buttonVariant.label).toBe('示例')
     expect(buttonVariant.href).toBe('#button-basic-usage')
     expect(buttonVariant.docDemo).toEqual({
       id: 'button-basic-usage',
       title: '基础用法'
     })
-    expect(buttonSize.label).toBe('Example')
+    expect(buttonSize.label).toBe('示例')
     expect(buttonSize.href).toBe('#button-sizes')
-    expect(inputType.label).toBe('Example')
+    expect(inputType.label).toBe('示例')
     expect(inputType.href).toBe('#demo-clearable-search-and-count')
-    expect(inputShowPassword.label).toBe('Example')
+    expect(inputShowPassword.label).toBe('示例')
     expect(inputShowPassword.href).toBe('#demo-password')
   })
 
@@ -194,11 +194,11 @@ describe('apiLiveCoverage', () => {
       description: '是否显示条纹行。'
     })
 
-    expect(uploadDownloadable.label).toBe('Example')
+    expect(uploadDownloadable.label).toBe('示例')
     expect(uploadDownloadable.href).toBe('#demo-picture-list-actions')
-    expect(uploadSortable.label).toBe('Example')
+    expect(uploadSortable.label).toBe('示例')
     expect(uploadSortable.href).toBe('#demo-picture-list-actions')
-    expect(tableStriped.label).toBe('Example')
+    expect(tableStriped.label).toBe('示例')
     expect(tableStriped.href).toBe('#demo-selectable-table')
   })
 
@@ -239,19 +239,19 @@ describe('apiLiveCoverage', () => {
       description: '拖拽放置约束。'
     })
 
-    expect(nodes.label).toBe('Scenario')
+    expect(nodes.label).toBe('场景')
     expect(nodes.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(expandedKeys.label).toBe('Scenario')
+    expect(expandedKeys.label).toBe('场景')
     expect(expandedKeys.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(defaultExpandedKeys.label).toBe('Scenario')
+    expect(defaultExpandedKeys.label).toBe('场景')
     expect(defaultExpandedKeys.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(checkedKeys.label).toBe('Scenario')
+    expect(checkedKeys.label).toBe('场景')
     expect(checkedKeys.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(defaultCheckedKeys.label).toBe('Scenario')
+    expect(defaultCheckedKeys.label).toBe('场景')
     expect(defaultCheckedKeys.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(draggable.label).toBe('Scenario')
+    expect(draggable.label).toBe('场景')
     expect(draggable.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(allowDrop.label).toBe('Scenario')
+    expect(allowDrop.label).toBe('场景')
     expect(allowDrop.href).toMatch(/^#live-example\?scenario=.+/)
   })
 
@@ -282,15 +282,15 @@ describe('apiLiveCoverage', () => {
       description: '快捷范围。'
     })
 
-    expect(datePlaceholder.label).toBe('Scenario')
+    expect(datePlaceholder.label).toBe('场景')
     expect(datePlaceholder.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(dateLocale.label).toBe('Scenario')
+    expect(dateLocale.label).toBe('场景')
     expect(dateLocale.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(dateShortcuts.label).toBe('Scenario')
+    expect(dateShortcuts.label).toBe('场景')
     expect(dateShortcuts.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(rangeSeparator.label).toBe('Scenario')
+    expect(rangeSeparator.label).toBe('场景')
     expect(rangeSeparator.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(rangeShortcuts.label).toBe('Scenario')
+    expect(rangeShortcuts.label).toBe('场景')
     expect(rangeShortcuts.href).toMatch(/^#live-example\?scenario=.+/)
   })
 
@@ -311,11 +311,11 @@ describe('apiLiveCoverage', () => {
       description: '标签宽度。'
     })
 
-    expect(model.label).toBe('Scenario')
+    expect(model.label).toBe('场景')
     expect(model.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(rules.label).toBe('Scenario')
+    expect(rules.label).toBe('场景')
     expect(rules.href).toMatch(/^#live-example\?scenario=.+/)
-    expect(labelWidth.label).toBe('Scenario')
+    expect(labelWidth.label).toBe('场景')
     expect(labelWidth.href).toMatch(/^#live-example\?scenario=.+/)
   })
 
@@ -326,7 +326,7 @@ describe('apiLiveCoverage', () => {
       description: '命令列表。'
     })
 
-    expect(commands.label).toBe('Scenario')
+    expect(commands.label).toBe('场景')
     expect(commands.href).toMatch(/^#live-example\?scenario=.+/)
   })
 
@@ -718,9 +718,9 @@ describe('apiLiveCoverage', () => {
     expect(closeOnOverlay.href).toMatch(/^#live-example\?scenario=.+/)
     expect(closeOnEscape.href).toMatch(/^#live-example\?scenario=.+/)
     expect(close.status).toBe('covered')
-    expect(close.label).toBe('Event log')
-    expect(defaultSlot.label).toBe('Slot source')
-    expect(footerSlot.label).toBe('Slot source')
+    expect(close.label).toBe('事件日志')
+    expect(defaultSlot.label).toBe('插槽源码')
+    expect(footerSlot.label).toBe('插槽源码')
   })
 
   it('links workflow content, form and table utility props to concrete scenarios', () => {
@@ -865,7 +865,7 @@ describe('apiLiveCoverage', () => {
     })
 
     expect(coverage.status).toBe('missing')
-    expect(coverage.label).toBe('Needs live')
+    expect(coverage.label).toBe('需要在线示例')
     expect(coverage.href).toBe('#live-example')
   })
 
@@ -892,14 +892,14 @@ describe('apiLiveCoverage', () => {
     })
 
     expect(eventCoverage.status).toBe('covered')
-    expect(eventCoverage.label).toBe('Event log')
+    expect(eventCoverage.label).toBe('事件日志')
     expect(eventCoverage.href).toBe('#live-example-event-log')
     expect(slotCoverage.status).toBe('covered')
-    expect(slotCoverage.label).toBe('Slot source')
+    expect(slotCoverage.label).toBe('插槽源码')
     expect(typeCoverage.status).toBe('covered')
-    expect(typeCoverage.label).toBe('Type map')
+    expect(typeCoverage.label).toBe('类型映射')
     expect(methodCoverage.status).toBe('covered')
-    expect(methodCoverage.label).toBe('Method plan')
+    expect(methodCoverage.label).toBe('方法计划')
     expect(methodCoverage.href).toBe('#live-example-test-plan')
   })
 
@@ -930,6 +930,6 @@ describe('apiLiveCoverage', () => {
     expect(summary.slotSourceRows).toBeGreaterThan(0)
     expect(summary.typeMapRows).toBeGreaterThan(0)
     expect(summary.nextQueue.length).toBeLessThanOrEqual(8)
-    expect(button?.rows.some((item) => item.row.name === 'variant' && item.coverage.label === 'Example')).toBe(true)
+    expect(button?.rows.some((item) => item.row.name === 'variant' && item.coverage.label === '示例')).toBe(true)
   })
 })

@@ -85,7 +85,7 @@ describe('YTimeSelect', () => {
     expect(wrapper.findAll('[role="option"]')[0].attributes('aria-disabled')).toBe('true')
     expect(wrapper.findAll('[role="option"]')[1].attributes('aria-disabled')).toBe('true')
 
-    await wrapper.get('[aria-label="Clear selection"]').trigger('click')
+    await wrapper.get('[aria-label="清空选择"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([''])
     expect(wrapper.emitted('clear')).toHaveLength(1)

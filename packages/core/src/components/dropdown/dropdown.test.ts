@@ -242,3 +242,18 @@ describe('YDropdown', () => {
     expect(wrapper.get('.yok-dropdown__trigger').attributes('aria-disabled')).toBe('true')
   })
 })
+
+it('中文候选取消和禁用 Escape 时均保留菜单', async () => {
+  const wrapper = mount(YDropdown, { attachTo: document.body, props: {
+    label: '快速选择', items: [{ label: '全部', value: 'all' }]
+  } })
+  await wrapper.get('.yok-dropdown__trigger').trigger('click')
+  const menu = wrapper.get('[role="menu"]')
+  menu.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', isComposing: true, bubbles: true }))
+  await nextTick()
+  expect(wrapper.find('[role="menu"]').exists()).toBe(true)
+  await wrapper.setProps({ closeOnEscape: false })
+  await menu.trigger('keydown', { key: 'Escape' })
+  expect(wrapper.find('[role="menu"]').exists()).toBe(true)
+  wrapper.unmount()
+})

@@ -1,21 +1,12 @@
 import { defineAsyncComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
+import { yokPreferencesInjectionKey } from '@yok-ui/core'
+import { createDocsPreferences } from './docsPreferences'
 import ComponentApiSection from '../components/ComponentApiSection.vue'
 import DocDemo from '../components/DocDemo.vue'
 import Layout from './Layout.vue'
 import { registerAsyncYokComponents } from './yokAsyncComponents'
-import '@yok-ui/themes/yok-light.css'
-import '@yok-ui/themes/yok-clean.css'
-import '@yok-ui/themes/yok-candy.css'
-import '@yok-ui/themes/yok-mint.css'
-import '@yok-ui/themes/yok-ocean.css'
-import '@yok-ui/themes/yok-sakura.css'
-import '@yok-ui/themes/yok-lavender.css'
-import '@yok-ui/themes/yok-sunrise.css'
-import '@yok-ui/themes/yok-forest.css'
-import '@yok-ui/themes/yok-ink.css'
-import '@yok-ui/themes/yok-peach.css'
-import '@yok-ui/themes/yok-slate.css'
+import '@yok-ui/themes/all.css'
 import '@yok-ui/core/styles/base.css'
 import './custom.css'
 
@@ -23,6 +14,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    app.provide(yokPreferencesInjectionKey, createDocsPreferences())
     registerAsyncYokComponents(app)
 
     app.component('ComponentApiSection', ComponentApiSection)

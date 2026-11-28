@@ -59,7 +59,7 @@ describe('YDatePicker', () => {
     await wrapper.get('input').trigger('click')
 
     expect(wrapper.get('input').attributes('aria-expanded')).toBe('true')
-    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toContain('June')
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('2026年6月日历')
     expect(wrapper.get('[role="dialog"]').attributes('style')).toContain('position: fixed')
     expect(wrapper.get('[aria-selected="true"]').attributes('aria-label')).toBe('2026-06-13')
   })
@@ -87,7 +87,7 @@ describe('YDatePicker', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Clear date"]').trigger('click')
+    await wrapper.get('[aria-label="清空日期"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([''])
     expect(wrapper.emitted('clear')).toHaveLength(1)
@@ -110,7 +110,7 @@ describe('YDatePicker', () => {
     expect(wrapper.get('#release-date-error').attributes('role')).toBe('alert')
 
     await input.trigger('click')
-    await wrapper.get('[aria-label="Close calendar"]').trigger('click')
+    await wrapper.get('[aria-label="关闭日历"]').trigger('click')
 
     expect(wrapper.emitted('visibleChange')).toEqual([[true], [false]])
   })
@@ -130,7 +130,7 @@ describe('YDatePicker', () => {
 
     await wrapper.get('input').trigger('click')
 
-    expect(wrapper.get('[aria-label="Date shortcuts"]').exists()).toBe(true)
+    expect(wrapper.get('[aria-label="日期快捷选项"]').exists()).toBe(true)
     expect(getButtonByText(wrapper, 'Disabled').attributes('disabled')).toBeDefined()
     expect(getButtonByText(wrapper, 'Weekend').attributes('disabled')).toBeDefined()
 
@@ -195,9 +195,9 @@ describe('YDatePicker', () => {
     })
 
     await wrapper.get('input').trigger('click')
-    await wrapper.get('[aria-label="Next month"]').trigger('click')
+    await wrapper.get('[aria-label="下个月"]').trigger('click')
 
-    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toContain('July')
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('2026年7月日历')
 
     await wrapper.get('[data-active-date="true"]').trigger('keydown', { key: 'ArrowRight' })
 
@@ -241,13 +241,13 @@ describe('YDatePicker', () => {
       attachTo: document.body
     })
 
-    await wrapper.get('[aria-label="Open calendar"]').trigger('click')
+    await wrapper.get('[aria-label="打开日历"]').trigger('click')
     expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
 
-    await wrapper.get('[aria-label="Close calendar"]').trigger('click')
+    await wrapper.get('[aria-label="关闭日历"]').trigger('click')
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
 
-    await wrapper.get('[aria-label="Open calendar"]').trigger('click')
+    await wrapper.get('[aria-label="打开日历"]').trigger('click')
     document.body.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
     await nextTick()
 

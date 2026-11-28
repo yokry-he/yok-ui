@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import LiveExampleMatrix from './LiveExampleMatrix.vue'
 
@@ -27,5 +28,14 @@ describe('LiveExampleMatrix', () => {
     expect(wrapper.get('.live-example-matrix__table').attributes('aria-label')).toContain('@yok-ui/admin')
     expect(wrapper.text()).toContain('YDataTable')
     expect(wrapper.text()).not.toContain('YButton')
+  })
+
+  it('在窄屏将矩阵改为单列，避免固定列宽撑破页面', () => {
+    const styles = readFileSync('docs/.vitepress/theme/custom.css', 'utf8')
+    const narrowScreenStyles = styles.slice(styles.indexOf('@media (max-width: 640px)'))
+
+    expect(narrowScreenStyles).toMatch(
+      /\.live-example-matrix__hero,[\s\S]*?\.live-example-matrix__row\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/
+    )
   })
 })

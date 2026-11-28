@@ -39,6 +39,7 @@ describe('YNotification', () => {
     expect(wrapper.classes()).toContain('yok-notification--success')
     expect(wrapper.text()).toContain('Build complete')
     expect(wrapper.text()).toContain('Docs build finished.')
+    expect(wrapper.get('button').attributes('aria-label')).toBe('关闭通知')
 
     await wrapper.get('button').trigger('click')
 
@@ -76,6 +77,7 @@ describe('notification service', () => {
     expect(stack).not.toBeNull()
     expect(stack?.textContent).toContain('Published')
     expect(stack?.textContent).toContain('Calendar docs are live.')
+    expect(stack?.querySelector('button')?.getAttribute('aria-label')).toBe('关闭通知')
 
     handle.close()
 

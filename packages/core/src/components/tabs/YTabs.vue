@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, useId, watch } from 'vue'
+import { useYokConfig } from '../config-provider'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
 
 defineOptions({
@@ -47,11 +48,12 @@ const emit = defineEmits<{
   close: [value: string]
 }>()
 
-const generatedId = `yok-tabs-${Math.random().toString(36).slice(2, 8)}`
+const config = useYokConfig()
+const generatedId = `yok-tabs-${useId()}`
 const rootId = computed(() => props.id || generatedId)
 const enabledTabs = computed(() => props.tabs.filter((tab) => !tab.disabled))
 const activeTab = computed(() =>
-  props.tabs.find((tab) => tab.value === props.modelValue) ??
+  enabledTabs.value.find((tab) => tab.value === props.modelValue) ??
   enabledTabs.value[0] ??
   props.tabs[0]
 )
@@ -85,7 +87,7 @@ function isFocusable(tab: YTabItem) {
     return false
   }
 
-  if (focusedValue.value) {
+  if (enabledTabs.value.some(item => item.value === focusedValue.value)) {
     return focusedValue.value === tab.value
   }
 
@@ -174,6 +176,18 @@ function getNextTab(key: string) {
 }
 
 function handleTabKeydown(event: KeyboardEvent, tab: YTabItem) {
+  if (event.key === 'Delete' && tab.closable && !tab.disabled) {
+    event.preventDefault()
+    const next = getNextTab(props.orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown')
+    emit('close', tab.value)
+    void nextTick(() => {
+      if (next && !props.tabs.some(item => item.value === tab.value)) {
+        focusedValue.value = next.value
+        tabButtonRefs.value[next.value]?.focus()
+      }
+    })
+    return
+  }
   const nextTab = getNextTab(event.key)
 
   if (nextTab) {
@@ -210,38 +224,39 @@ function handleClose(event: MouseEvent, tab: YTabItem) {
       :aria-label="ariaLabel"
       :aria-orientation="orientation"
     >
-      <button
-        v-for="tab in tabs"
-        :key="tab.value"
-        :ref="(element) => setTabButtonRef(tab.value, element as HTMLButtonElement | null)"
-        class="yok-tabs__tab yok-focus-ring"
-        :class="{ 'yok-tabs__tab--active': isActive(tab), 'yok-tabs__tab--closable': tab.closable }"
-        type="button"
-        role="tab"
-        :data-tab-value="tab.value"
-        :id="getTabId(tab.value)"
-        :aria-selected="isActive(tab) ? 'true' : 'false'"
-        :aria-controls="panelId"
-        :tabindex="isFocusable(tab) ? 0 : -1"
-        :disabled="tab.disabled"
-        @click="handleTabClick(tab)"
-        @keydown="handleTabKeydown($event, tab)"
-      >
-        <span v-if="tab.icon" class="yok-tabs__tab-icon" aria-hidden="true">{{ tab.icon }}</span>
-        <span class="yok-tabs__tab-label">{{ tab.label }}</span>
-        <span v-if="typeof tab.badge !== 'undefined'" class="yok-tabs__tab-badge">{{ tab.badge }}</span>
-        <span
+      <div v-for="tab in tabs" :key="tab.value" class="yok-tabs__item" role="presentation">
+        <button
+          :ref="(element) => setTabButtonRef(tab.value, element as HTMLButtonElement | null)"
+          class="yok-tabs__tab yok-focus-ring"
+          :class="{ 'yok-tabs__tab--active': isActive(tab), 'yok-tabs__tab--closable': tab.closable }"
+          type="button"
+          role="tab"
+          :data-tab-value="tab.value"
+          :id="getTabId(tab.value)"
+          :aria-selected="isActive(tab) ? 'true' : 'false'"
+          :aria-controls="panelId"
+          :tabindex="isFocusable(tab) ? 0 : -1"
+          :disabled="tab.disabled"
+          @click="handleTabClick(tab)"
+          @keydown="handleTabKeydown($event, tab)"
+        >
+          <span v-if="tab.icon" class="yok-tabs__tab-icon" aria-hidden="true">{{ tab.icon }}</span>
+          <span class="yok-tabs__tab-label">{{ tab.label }}</span>
+          <span v-if="typeof tab.badge !== 'undefined'" class="yok-tabs__tab-badge">{{ tab.badge }}</span>
+        </button>
+        <button
           v-if="tab.closable"
           class="yok-tabs__tab-close"
-          role="button"
+          type="button"
+          :disabled="tab.disabled"
           tabindex="-1"
           :data-tab-close="tab.value"
-          :aria-label="`Close ${tab.label}`"
+          :aria-label="`${config.t('common.close')} ${tab.label}`"
           @click="handleClose($event, tab)"
         >
           <YInternalIcon name="close" />
-        </span>
-      </button>
+        </button>
+      </div>
     </div>
     <div
       :id="panelId"
@@ -329,8 +344,8 @@ function handleClose(event: MouseEvent, tab: YTabItem) {
 }
 
 .yok-tabs__tab--active {
-  background: var(--yok-color-surface);
-  color: var(--yok-color-text);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-surface));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
   box-shadow: var(--yok-shadow-soft);
 }
 
@@ -341,7 +356,7 @@ function handleClose(event: MouseEvent, tab: YTabItem) {
 
 .yok-tabs--line .yok-tabs__tab--active {
   background: transparent;
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-primary));
   box-shadow: inset 0 -2px var(--yok-color-primary);
 }
 
@@ -352,7 +367,7 @@ function handleClose(event: MouseEvent, tab: YTabItem) {
 
 .yok-tabs--card .yok-tabs__tab--active {
   border-color: color-mix(in srgb, var(--yok-color-primary) 35%, var(--yok-color-border));
-  background: var(--yok-color-surface);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-surface));
 }
 
 .yok-tabs__tab:disabled {
@@ -379,7 +394,7 @@ function handleClose(event: MouseEvent, tab: YTabItem) {
   min-width: 20px;
   border-radius: var(--yok-radius-pill);
   background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-primary));
   font-size: 12px;
   font-weight: 800;
   line-height: 1;
@@ -393,7 +408,21 @@ function handleClose(event: MouseEvent, tab: YTabItem) {
   color: var(--yok-color-textMuted);
 }
 
-.yok-tabs__tab-close:hover {
+.yok-tabs__item { position: relative; display: flex; min-width: 0; }
+.yok-tabs__item .yok-tabs__tab { flex: 1; }
+.yok-tabs__item .yok-tabs__tab--closable { padding-inline-end: 32px; }
+.yok-tabs__tab-close {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.yok-tabs__tab-close:hover:enabled {
   background: color-mix(in srgb, var(--yok-color-danger) 12%, transparent);
   color: var(--yok-color-danger);
 }

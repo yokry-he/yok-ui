@@ -1,5 +1,7 @@
 import { mount } from '@vue/test-utils'
+import { h } from 'vue'
 import { describe, expect, it } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YStatistic from './YStatistic.vue'
 
 describe('YStatistic', () => {
@@ -63,8 +65,26 @@ describe('YStatistic', () => {
     })
 
     expect(wrapper.attributes('aria-busy')).toBe('true')
-    expect(wrapper.get('[role="status"]').text()).toContain('Loading statistic')
+    expect(wrapper.get('[role="status"]').text()).toContain('正在加载统计数据')
     expect(wrapper.find('.yok-statistic__value').exists()).toBe(false)
+  })
+
+  it('uses provider locale defaults and keeps an explicit accessible name', () => {
+    const localized = mount({
+      setup() {
+        return () => h(YConfigProvider, { locale: 'en-US' }, () => h(YStatistic, { loading: true }))
+      }
+    })
+    const explicit = mount(YStatistic, {
+      props: {
+        value: 24,
+        ariaLabel: '活跃用户数量'
+      }
+    })
+
+    expect(localized.get('section').attributes('aria-label')).toBe('Statistic')
+    expect(localized.get('[role="status"]').text()).toContain('Loading statistic')
+    expect(explicit.attributes('aria-label')).toBe('活跃用户数量')
   })
 
   it('supports tone class and content slots', () => {

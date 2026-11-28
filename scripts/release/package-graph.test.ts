@@ -13,7 +13,7 @@ import {
 const expectedReleaseLevels = [
   ['@yok-ui/themes', '@yok-ui/hooks', '@yok-ui/icons', '@yok-ui/resolver'],
   ['@yok-ui/core'],
-  ['@yok-ui/product', '@yok-ui/admin', '@yok-ui/brand']
+  ['@yok-ui/product', '@yok-ui/admin', '@yok-ui/brand', '@yok-ui/i18n']
 ]
 
 const dependencyFields = [
@@ -149,7 +149,7 @@ describe('release package graph', () => {
     for (const releasePackage of packages) {
       const { directory, manifest } = releasePackage
 
-      expect(manifest.version, `${manifest.name} should start at the public baseline version`).toBe('0.1.0')
+      expect(manifest.version, `${manifest.name} should match the release version`).toBe('0.2.0')
       expect(manifest.publishConfig?.access, `${manifest.name} should publish publicly`).toBe('public')
       expect(manifest.repository).toEqual({
         type: 'git',

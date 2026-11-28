@@ -30,7 +30,7 @@ describe('YUpload', () => {
     expect(wrapper.text()).toContain('PNG or JPG only.')
     expect(wrapper.get('input').attributes('accept')).toBe('.png,.jpg')
     expect(wrapper.get('input').attributes('multiple')).toBeDefined()
-    expect(wrapper.get('[role="status"]').text()).toBe('No files selected yet')
+    expect(wrapper.get('[role="status"]').text()).toBe('暂未选择文件')
   })
 
   it('emits selected files as upload file metadata', async () => {
@@ -116,8 +116,8 @@ describe('YUpload', () => {
     expect(emittedFiles.map((file) => file.name)).toEqual(['first.png', 'second.jpeg'])
     expect(wrapper.emitted('reject')?.[0]).toEqual([[rejectedPdf], 'accept'])
     expect(wrapper.text()).toContain('guide.pdf')
-    expect(wrapper.text()).toContain('Unsupported file type. Use .png,image/jpeg.')
-    expect(wrapper.get('[aria-label="Rejected files"]').attributes('role')).toBe('alert')
+    expect(wrapper.text()).toContain('不支持该文件类型，请选择 .png,image/jpeg 格式的文件。')
+    expect(wrapper.get('[aria-label="未通过校验的文件"]').attributes('role')).toBe('alert')
   })
 
   it('rejects files over maxSize before adding them to the model', async () => {
@@ -136,7 +136,7 @@ describe('YUpload', () => {
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toEqual([])
     expect(wrapper.emitted('reject')?.[0]).toEqual([[largeFile], 'size'])
     expect(wrapper.text()).toContain('large.txt')
-    expect(wrapper.text()).toContain('Max file size is 4 B.')
+    expect(wrapper.text()).toContain('单个文件最大为 4 B。')
   })
 
   it('uses beforeUpload to block a file with a custom reason', async () => {
@@ -211,7 +211,7 @@ describe('YUpload', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Retry release.zip"]').trigger('click')
+    await wrapper.get('[aria-label="重试上传 release.zip"]').trigger('click')
     await flushPromises()
 
     expect(wrapper.emitted('retry')?.[0]?.[0]).toEqual(failedFile)
@@ -241,7 +241,7 @@ describe('YUpload', () => {
     const uploadingFile = (wrapper.emitted('update:modelValue')?.at(-1)?.[0] as YUploadFile[])[0]
 
     await wrapper.setProps({ modelValue: [uploadingFile] })
-    await wrapper.get('[aria-label="Cancel release.zip"]').trigger('click')
+    await wrapper.get('[aria-label="取消上传 release.zip"]').trigger('click')
 
     expect(abort).toHaveBeenCalledTimes(1)
     expect(wrapper.emitted('abort')?.[0]?.[0]).toEqual(uploadingFile)
@@ -249,7 +249,7 @@ describe('YUpload', () => {
       expect.objectContaining({
         name: 'release.zip',
         status: 'error',
-        message: 'Upload canceled.'
+        message: '已取消上传。'
       })
     ])
   })
@@ -274,8 +274,8 @@ describe('YUpload', () => {
 
     expect(wrapper.get('img').attributes('src')).toBe('/assets/thumb.png')
 
-    await wrapper.get('[aria-label="Preview preview.png"]').trigger('click')
-    await wrapper.get('[aria-label="Download preview.png"]').trigger('click')
+    await wrapper.get('[aria-label="预览 preview.png"]').trigger('click')
+    await wrapper.get('[aria-label="下载 preview.png"]').trigger('click')
 
     expect(wrapper.emitted('preview')?.[0]).toEqual([file])
     expect(wrapper.emitted('download')?.[0]).toEqual([file])
@@ -294,13 +294,13 @@ describe('YUpload', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Move two.png up"]').trigger('click')
+    await wrapper.get('[aria-label="上移 two.png"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toEqual([files[1], files[0]])
     expect(wrapper.emitted('reorder')?.[0]).toEqual([[files[1], files[0]]])
 
     await wrapper.setProps({ modelValue: [files[1], files[0]] })
-    await wrapper.get('[aria-label="Clear all files"]').trigger('click')
+    await wrapper.get('[aria-label="清空全部文件"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([])
     expect(wrapper.emitted('clear')?.[0]).toEqual([[files[1], files[0]]])
@@ -396,9 +396,9 @@ describe('YUpload', () => {
     await wrapper.get('input').trigger('change')
 
     expect(wrapper.text()).toContain('next.pdf')
-    expect(wrapper.text()).toContain('Max 1 file. Remove one item before adding more.')
+    expect(wrapper.text()).toContain('最多可选择 1 个文件，请先移除一个文件后再添加。')
 
-    await wrapper.get('[aria-label="Dismiss next.pdf"]').trigger('click')
+    await wrapper.get('[aria-label="移除未通过校验的文件 next.pdf"]').trigger('click')
 
     expect(wrapper.text()).not.toContain('next.pdf')
     expect(wrapper.emitted('dismissReject')?.[0]).toEqual([
@@ -469,7 +469,7 @@ describe('YUpload', () => {
       }
     })
 
-    await wrapper.get('[aria-label="Remove one.png"]').trigger('click')
+    await wrapper.get('[aria-label="移除 one.png"]').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toEqual([files[1]])
     expect(wrapper.emitted('remove')?.[0]).toEqual([files[0], [files[1]]])

@@ -10,7 +10,8 @@
       "@yok-ui/core": ["packages/core/src"],
       "@yok-ui/product": ["packages/product/src"],
       "@yok-ui/hooks": ["packages/hooks/src"],
-      "@yok-ui/icons": ["packages/icons/src"]
+      "@yok-ui/icons": ["packages/icons/src"],
+      "@yok-ui/i18n": ["packages/i18n/src"]
     },
     "strict": true,
     "jsx": "preserve",

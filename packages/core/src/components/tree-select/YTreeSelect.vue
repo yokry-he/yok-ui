@@ -56,7 +56,7 @@ const props = withDefaults(defineProps<Props>(), {
   id: '',
   modelValue: '',
   label: '',
-  placeholder: 'Select a node',
+  placeholder: '',
   error: '',
   invalid: false,
   ariaDescribedby: '',
@@ -69,8 +69,8 @@ const props = withDefaults(defineProps<Props>(), {
   checkStrictly: false,
   expandedKeys: undefined,
   defaultExpandedKeys: () => [],
-  emptyText: 'No matching nodes',
-  searchPlaceholder: 'Search nodes',
+  emptyText: '',
+  searchPlaceholder: '',
   treeAriaLabel: '',
   size: undefined
 })
@@ -97,11 +97,14 @@ const itemRefs = ref<HTMLElement[]>([])
 const query = ref('')
 const activeKey = ref('')
 const internalExpandedKeys = ref<string[]>([...props.defaultExpandedKeys])
-const pendingFocus = ref<'tree' | 'search' | null>(null)
+const pendingActiveTarget = ref<'selected' | 'first' | 'last' | null>(null)
 
 const fieldId = computed(() => props.id || `yok-tree-select-${generatedId}`)
 const resolvedSize = computed(() => props.size ?? treeSelectSizeByConfig[yokConfig.size.value])
 const resolvedDensity = computed(() => yokConfig.density.value)
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('treeSelect.placeholder'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('treeSelect.empty'))
+const resolvedSearchPlaceholder = computed(() => props.searchPlaceholder || yokConfig.t('treeSelect.searchPlaceholder'))
 const labelId = computed(() => `${fieldId.value}-label`)
 const treeId = computed(() => `${fieldId.value}-tree`)
 const selectedValues = computed(() =>
@@ -162,7 +165,7 @@ const flatNodes = computed(() => flattenTree({
   expandedKeys: effectiveExpandedKeys.value,
   selectedKey: props.multiple ? '' : String(props.modelValue || '')
 }))
-const selectableFlatNodes = computed(() => flatNodes.value.filter((node) => isNodeSelectable(node)))
+const navigableFlatNodes = computed(() => flatNodes.value.filter((node) => !node.disabled))
 const activeNode = computed(() => flatNodes.value.find((node) => node.key === activeKey.value))
 const selectedNode = computed(() =>
   props.multiple || !props.modelValue
@@ -191,10 +194,12 @@ const collapsedSelectedCount = computed(() =>
     : 0
 )
 const hasSelection = computed(() => selectedNodes.value.length > 0)
-const displayText = computed(() => selectedNode.value?.label || props.placeholder)
+const displayText = computed(() => selectedNode.value?.label || resolvedPlaceholder.value)
 const hasInvalidState = computed(() => Boolean(props.error) || props.invalid)
 const describedBy = computed(() => props.ariaDescribedby || undefined)
-const resolvedTreeAriaLabel = computed(() => props.treeAriaLabel || `${props.label || 'Tree select'} options`)
+const resolvedTreeAriaLabel = computed(() => props.treeAriaLabel || yokConfig.t('treeSelect.options', {
+  label: props.label || yokConfig.t('treeSelect.ariaLabel')
+}))
 const activeDescendantId = computed(() => open.value && activeKey.value ? `${fieldId.value}-node-${activeKey.value}` : undefined)
 
 const { floatingStyles } = useFloatingLayer(triggerRef, panelRef, {
@@ -208,7 +213,7 @@ const { layerStyle } = useDismissableLayer({
   open,
   reference: triggerRef,
   floating: panelRef,
-  onDismiss: closeAndFocusTrigger
+  onDismiss: event => event.type === 'keydown' ? closeAndFocusTrigger() : setOpen(false)
 })
 
 function isNodeSelectable(flatNode: YTreeFlatNode) {
@@ -261,28 +266,55 @@ function focusTrigger() {
   void nextTick(() => triggerRef.value?.focus())
 }
 
-function focusActive() {
+function focusActiveHost() {
   void nextTick(() => {
-    const activeIndex = flatNodes.value.findIndex((node) => node.key === activeKey.value)
-    itemRefs.value[activeIndex]?.focus()
+    if (props.filterable) {
+      searchRef.value?.focus()
+      return
+    }
+
+    triggerRef.value?.focus()
   })
 }
 
 function setActiveKey(key: string) {
-  activeKey.value = key
-  focusActive()
-}
-
-function focusFirstTreeItem() {
-  const firstNode = flatNodes.value[0]
-
-  if (firstNode) {
-    setActiveKey(firstNode.key)
+  if (key && !navigableFlatNodes.value.some((node) => node.key === key)) {
+    return
   }
+
+  activeKey.value = key
+  void nextTick(() => {
+    const activeIndex = flatNodes.value.findIndex((node) => node.key === key)
+    itemRefs.value[activeIndex]?.scrollIntoView?.({ block: 'nearest' })
+  })
 }
 
-function openAndFocus(target: 'tree' | 'search' = props.filterable ? 'search' : 'tree') {
-  pendingFocus.value = target
+function activateTarget(target: 'selected' | 'first' | 'last') {
+  const nodes = navigableFlatNodes.value
+
+  if (nodes.length === 0) {
+    setActiveKey('')
+    return
+  }
+
+  if (target === 'last') {
+    setActiveKey(nodes.at(-1)?.key ?? '')
+    return
+  }
+
+  if (target === 'selected') {
+    const selected = props.multiple ? selectedValues.value[0] : String(props.modelValue || '')
+    if (selected && nodes.some((node) => node.key === selected)) {
+      setActiveKey(selected)
+      return
+    }
+  }
+
+  setActiveKey(nodes[0]?.key ?? '')
+}
+
+function openAndActivate(target: 'selected' | 'first' | 'last' = 'selected') {
+  pendingActiveTarget.value = target
   setOpen(true)
 }
 
@@ -367,26 +399,126 @@ function selectNode(flatNode: YTreeFlatNode) {
   focusTrigger()
 }
 
-function moveActive(amount: number) {
-  const nodes = flatNodes.value
-  const currentIndex = Math.max(0, nodes.findIndex((node) => node.key === activeKey.value))
-  const nextNode = nodes[Math.min(Math.max(0, currentIndex + amount), nodes.length - 1)]
+function moveActive(amount: 1 | -1) {
+  const nodes = navigableFlatNodes.value
+  const currentIndex = nodes.findIndex((node) => node.key === activeKey.value)
+  const nextIndex = currentIndex === -1
+    ? amount === 1 ? 0 : nodes.length - 1
+    : Math.min(Math.max(0, currentIndex + amount), nodes.length - 1)
+  const nextNode = nodes[nextIndex]
 
   if (nextNode) {
     setActiveKey(nextNode.key)
   }
 }
 
+function moveToFirstChild(node: YTreeFlatNode) {
+  const nodeIndex = flatNodes.value.findIndex((item) => item.key === node.key)
+  const followingNodes = flatNodes.value.slice(nodeIndex + 1)
+  const subtreeEnd = followingNodes.findIndex((item) => item.level <= node.level)
+  const descendants = subtreeEnd === -1
+    ? followingNodes
+    : followingNodes.slice(0, subtreeEnd)
+  const firstChild = descendants.find((item) =>
+    !item.disabled && item.level === node.level + 1
+  )
+
+  if (firstChild) {
+    setActiveKey(firstChild.key)
+  }
+}
+
+function moveToParent(node: YTreeFlatNode) {
+  const nodeIndex = flatNodes.value.findIndex((item) => item.key === node.key)
+  const parent = flatNodes.value
+    .slice(0, nodeIndex)
+    .reverse()
+    .find((item) => !item.disabled && item.level === node.level - 1)
+
+  if (parent) {
+    setActiveKey(parent.key)
+  }
+}
+
+function handleTreeNavigationKey(event: KeyboardEvent) {
+  const node = activeNode.value
+
+  if (!node) {
+    return false
+  }
+
+  if (event.key === 'ArrowDown') {
+    moveActive(1)
+    return true
+  }
+
+  if (event.key === 'ArrowUp') {
+    moveActive(-1)
+    return true
+  }
+
+  if (event.key === 'Home') {
+    activateTarget('first')
+    return true
+  }
+
+  if (event.key === 'End') {
+    activateTarget('last')
+    return true
+  }
+
+  if (event.key === 'ArrowRight') {
+    if (node.hasChildren && !node.expanded) {
+      toggleNode(node, true)
+    } else if (node.hasChildren && node.expanded) {
+      moveToFirstChild(node)
+    }
+    return true
+  }
+
+  if (event.key === 'ArrowLeft') {
+    if (node.hasChildren && node.expanded) {
+      toggleNode(node, false)
+    } else if (node.level > 1) {
+      moveToParent(node)
+    }
+    return true
+  }
+
+  if (event.key === 'Enter' || event.key === ' ') {
+    selectNode(node)
+    return true
+  }
+
+  return false
+}
+
 function handleTriggerKeydown(event: KeyboardEvent) {
   if (['Enter', ' '].includes(event.key)) {
     event.preventDefault()
-    open.value ? closeAndFocusTrigger() : openAndFocus()
+    if (!open.value) {
+      openAndActivate('selected')
+    } else if (handleTreeNavigationKey(event)) {
+      return
+    }
     return
   }
 
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+  if (event.key === 'ArrowDown') {
     event.preventDefault()
-    openAndFocus('tree')
+    open.value ? moveActive(1) : openAndActivate('selected')
+    return
+  }
+
+  if (event.key === 'ArrowUp') {
+    event.preventDefault()
+    open.value ? moveActive(-1) : openAndActivate('last')
+    return
+  }
+
+  if (open.value && ['Home', 'End', 'ArrowRight', 'ArrowLeft'].includes(event.key)) {
+    event.preventDefault()
+    handleTreeNavigationKey(event)
     return
   }
 
@@ -397,77 +529,29 @@ function handleTriggerKeydown(event: KeyboardEvent) {
 }
 
 function handleSearchKeydown(event: KeyboardEvent) {
-  if (event.key === 'ArrowDown') {
-    event.preventDefault()
-    focusFirstTreeItem()
-    return
-  }
-
-  if (event.key === 'Enter') {
-    const firstSelectable = selectableFlatNodes.value[0]
-    if (firstSelectable) {
-      event.preventDefault()
-      selectNode(firstSelectable)
-    }
-    return
-  }
-
-  if (event.key === 'Escape') {
-    event.preventDefault()
-    closeAndFocusTrigger()
-  }
-}
-
-function handleTreeKeydown(event: KeyboardEvent) {
-  const node = activeNode.value
-
-  if (!node) {
-    return
-  }
+  if (event.isComposing || event.keyCode === 229) return
 
   if (event.key === 'ArrowDown') {
     event.preventDefault()
+    event.stopPropagation()
     moveActive(1)
     return
   }
 
   if (event.key === 'ArrowUp') {
     event.preventDefault()
+    event.stopPropagation()
     moveActive(-1)
     return
   }
 
-  if (event.key === 'Home') {
-    event.preventDefault()
-    setActiveKey(flatNodes.value[0]?.key ?? '')
-    return
-  }
-
-  if (event.key === 'End') {
-    event.preventDefault()
-    setActiveKey(flatNodes.value.at(-1)?.key ?? '')
-    return
-  }
-
-  if (event.key === 'ArrowRight') {
-    event.preventDefault()
-    if (node.hasChildren && !node.expanded) {
-      toggleNode(node, true)
+  if (event.key === 'Enter') {
+    const currentNode = activeNode.value
+    if (currentNode) {
+      event.preventDefault()
+      event.stopPropagation()
+      selectNode(currentNode)
     }
-    return
-  }
-
-  if (event.key === 'ArrowLeft') {
-    event.preventDefault()
-    if (node.hasChildren && node.expanded) {
-      toggleNode(node, false)
-    }
-    return
-  }
-
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault()
-    selectNode(node)
     return
   }
 
@@ -482,23 +566,15 @@ watch(open, (isOpen) => {
 
   if (!isOpen) {
     itemRefs.value = []
-    pendingFocus.value = null
+    pendingActiveTarget.value = null
+    activeKey.value = ''
     query.value = ''
     return
   }
 
   void nextTick(() => {
-    const selected = props.multiple ? selectedValues.value[0] : String(props.modelValue || '')
-    activeKey.value = selected && flatNodes.value.some((node) => node.key === selected)
-      ? selected
-      : flatNodes.value[0]?.key ?? ''
-
-    if (pendingFocus.value === 'search' && props.filterable) {
-      searchRef.value?.focus()
-      return
-    }
-
-    focusActive()
+    activateTarget(pendingActiveTarget.value ?? 'selected')
+    focusActiveHost()
   })
 })
 
@@ -506,10 +582,20 @@ watch(query, (value) => {
   emit('search', value)
   itemRefs.value = []
   void nextTick(() => {
-    if (!flatNodes.value.some((node) => node.key === activeKey.value)) {
-      activeKey.value = flatNodes.value[0]?.key ?? ''
+    if (!navigableFlatNodes.value.some((node) => node.key === activeKey.value)) {
+      activateTarget('first')
     }
   })
+})
+
+watch(navigableFlatNodes, (nodes) => {
+  if (!open.value) {
+    return
+  }
+
+  if (!nodes.some((node) => node.key === activeKey.value)) {
+    setActiveKey(nodes[0]?.key ?? '')
+  }
 })
 </script>
 
@@ -533,13 +619,13 @@ watch(query, (value) => {
         aria-haspopup="tree"
         :aria-expanded="open ? 'true' : 'false'"
         :aria-controls="treeId"
-        :aria-activedescendant="activeDescendantId"
+        :aria-activedescendant="open && !filterable ? activeDescendantId : undefined"
         :aria-labelledby="label ? `${labelId} ${fieldId}` : undefined"
-        :aria-label="label ? undefined : placeholder"
+        :aria-label="label ? undefined : resolvedPlaceholder"
         :aria-invalid="hasInvalidState ? 'true' : 'false'"
         :aria-disabled="disabled ? 'true' : 'false'"
         :aria-describedby="describedBy"
-        @click="setOpen(!open)"
+        @click="open ? closeAndFocusTrigger() : openAndActivate('selected')"
         @keydown="handleTriggerKeydown"
       >
         <span v-if="multiple && selectedNodes.length" class="yok-tree-select__tags">
@@ -549,7 +635,7 @@ watch(query, (value) => {
               class="yok-tree-select__tag-remove"
               type="button"
               tabindex="-1"
-              :aria-label="`Remove ${node.label}`"
+              :aria-label="yokConfig.t('treeSelect.remove', { label: node.label })"
               @click="removeNode(node, $event)"
             >
               <YInternalIcon name="close" />
@@ -558,7 +644,7 @@ watch(query, (value) => {
           <span
             v-if="collapsedSelectedCount"
             class="yok-tree-select__tag yok-tree-select__tag-summary"
-            :aria-label="`${collapsedSelectedCount} more selected nodes`"
+            :aria-label="yokConfig.t('treeSelect.moreSelected', { count: collapsedSelectedCount })"
           >
             +{{ collapsedSelectedCount }}
           </span>
@@ -574,7 +660,7 @@ watch(query, (value) => {
         v-if="clearable && hasSelection && !disabled"
         class="yok-tree-select__clear yok-focus-ring"
         type="button"
-        aria-label="Clear selection"
+        :aria-label="yokConfig.t('treeSelect.clear')"
         @click="clearSelection"
       >
         <YInternalIcon name="close" />
@@ -588,16 +674,20 @@ watch(query, (value) => {
         :style="[floatingStyles, layerStyle]"
       >
         <label v-if="filterable" class="yok-tree-select__search">
-          <span class="yok-tree-select__search-label">{{ searchPlaceholder }}</span>
+          <span class="yok-tree-select__search-label">{{ resolvedSearchPlaceholder }}</span>
           <input
             ref="searchRef"
             v-model="query"
             class="yok-tree-select__search-input yok-focus-ring"
             type="search"
             role="searchbox"
-            :placeholder="searchPlaceholder"
-            :aria-label="searchPlaceholder"
+            :placeholder="resolvedSearchPlaceholder"
+            :aria-label="resolvedSearchPlaceholder"
             :aria-controls="treeId"
+            :aria-activedescendant="activeDescendantId"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-haspopup="tree"
             autocomplete="off"
             @keydown="handleSearchKeydown"
           >
@@ -610,7 +700,6 @@ watch(query, (value) => {
           role="tree"
           :aria-label="resolvedTreeAriaLabel"
           :aria-multiselectable="multiple ? 'true' : undefined"
-          @keydown="handleTreeKeydown"
         >
           <div
             v-for="flatNode in flatNodes"
@@ -620,6 +709,7 @@ watch(query, (value) => {
             class="yok-tree-select__item yok-focus-ring"
             :class="{
               'yok-tree-select__item--selected': isNodeSelected(flatNode.key),
+              'yok-tree-select__item--active': activeKey === flatNode.key,
               'yok-tree-select__item--disabled': flatNode.disabled,
               'yok-tree-select__item--branch': flatNode.hasChildren,
               'yok-tree-select__item--readonly-branch': flatNode.hasChildren && !checkStrictly
@@ -630,16 +720,20 @@ watch(query, (value) => {
             :aria-selected="isNodeSelected(flatNode.key) ? 'true' : 'false'"
             :aria-disabled="flatNode.disabled ? 'true' : undefined"
             :data-tree-select-key="flatNode.key"
-            :tabindex="activeKey === flatNode.key ? 0 : -1"
+            tabindex="-1"
             :style="{ '--yok-tree-select-level': flatNode.level }"
-            @click="selectNode(flatNode)"
+            @click="setActiveKey(flatNode.key); selectNode(flatNode)"
+            @pointermove="!flatNode.disabled && setActiveKey(flatNode.key)"
           >
             <button
               v-if="flatNode.hasChildren"
               class="yok-tree-select__toggle yok-focus-ring"
               type="button"
+              tabindex="-1"
               :disabled="flatNode.disabled"
-              :aria-label="flatNode.expanded ? `Collapse ${flatNode.label}` : `Expand ${flatNode.label}`"
+              :aria-label="flatNode.expanded
+                ? yokConfig.t('treeSelect.collapse', { label: flatNode.label })
+                : yokConfig.t('treeSelect.expand', { label: flatNode.label })"
               @click.stop="toggleNode(flatNode)"
             >
               <YInternalIcon :name="flatNode.expanded ? 'minus' : 'chevronRight'" />
@@ -651,7 +745,7 @@ watch(query, (value) => {
             </span>
           </div>
         </div>
-        <span v-else class="yok-tree-select__empty" role="status">{{ emptyText }}</span>
+        <span v-else class="yok-tree-select__empty" role="status">{{ resolvedEmptyText }}</span>
       </div>
     </Transition>
     <span v-if="error" class="yok-tree-select__error" role="alert">{{ error }}</span>
@@ -660,7 +754,7 @@ watch(query, (value) => {
 
 <style scoped>
 .yok-tree-select {
-  --yok-tree-select-control-min-height: 38px;
+  --yok-tree-select-control-min-height: var(--yok-semantic-control-min-height, 38px);
   --yok-tree-select-control-padding-inline: var(--yok-space-3);
   --yok-tree-select-font-size: 14px;
   --yok-tree-select-option-min-height: 36px;
@@ -882,9 +976,14 @@ watch(query, (value) => {
   background: var(--yok-color-primarySoft);
 }
 
+.yok-tree-select__item--active {
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yok-color-primary) 46%, transparent);
+}
+
 .yok-tree-select__item--selected {
-  background: color-mix(in srgb, var(--yok-color-primarySoft) 74%, var(--yok-color-surface));
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
   font-weight: 820;
 }
 

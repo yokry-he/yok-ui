@@ -14,17 +14,17 @@ const productPreviewCode = [
 ].join('\n')
 </script>
 
-# @yok-ui/product
+# 效率工具包 @yok-ui/product
 
 Product 包服务个人产品、效率工具、开发者工具和轻量 SaaS 页面。
 
-## Install
+## 安装 Install
 
 ```bash
 pnpm add @yok-ui/product @yok-ui/core @yok-ui/themes
 ```
 
-## Import
+## 导入 Import
 
 完整引入：
 
@@ -49,14 +49,14 @@ import '@yok-ui/product/style.css'
 import { YCodeBlock, YCommandPalette, YCopyButton, YThemeSwitcher } from '@yok-ui/product'
 ```
 
-## Components
+## 组件清单 Components
 
 <PackageComponents package-name="@yok-ui/product" />
 
-## Preview
+## 预览 Preview
 
 <DocDemo
-  title="Product install helper"
+  title="Product 安装助手 Product install helper"
   description="产品包的文档示例直接提供安装命令、复制入口和主题切换预览。"
   :code="productPreviewCode"
   :setup="productPreviewSetup"

@@ -1,32 +1,42 @@
-# Installation
+# 安装 Yok UI 0.2.0
 
-Yok UI 使用分包安装。最小组合是 themes + core，需要具体场景时再加 product、admin 或 brand。和主流 Vue 组件库一样，Yok UI 同时支持全量注册、分包注册和按需导入。
+在 Vue 3.5 项目中安装核心组件和主题样式。npm 上的 9 个 `@yok-ui/*` 包均已发布为 `0.2.0`。
 
 ```bash
-pnpm add @yok-ui/core @yok-ui/themes
+npm install @yok-ui/core@0.2.0 @yok-ui/themes@0.2.0
+# 使用 pnpm
+pnpm add @yok-ui/core@0.2.0 @yok-ui/themes@0.2.0
 ```
 
-## Compatibility
+从 0.1.0 升级时，请同步更新项目已直接依赖的 Yok UI 包，尤其是核心包与主题包。完成下方「全量注册」后，可在 App.vue 中放入 `<YButton>保存</YButton>` 验证组件与样式。
 
-Yok UI 面向 Vue 3.4+ 和现代浏览器。浏览器基线为 Chrome 85+、Edge 85+、Firefox 79+、Safari 14.1+，不支持 IE。完整运行时、SSR、构建工具、CSS 变量和自动导入边界见 [Support Matrix](/resources/support)。
+需要跟随 Vue I18n 切换组件语言时，另行安装适配包：
 
-## Package presets
+```bash
+npm install @yok-ui/i18n@0.2.0 vue-i18n@^11
+```
+
+## 兼容性 Compatibility
+
+Yok UI 面向 Vue 3.5.x 或更高的 3.x 版本 和现代浏览器。浏览器基线为 Chrome 85+、Edge 85+、Firefox 79+、Safari 14.1+，不支持 IE。完整运行时、SSR、构建工具、CSS 变量和自动导入边界见 [Support Matrix](/resources/support)。
+
+## 包预设 Package presets
 
 ```bash
 # personal product
-pnpm add @yok-ui/core @yok-ui/product @yok-ui/themes
+pnpm add @yok-ui/core@0.2.0 @yok-ui/product@0.2.0 @yok-ui/themes@0.2.0
 
 # admin console
-pnpm add @yok-ui/core @yok-ui/admin @yok-ui/themes
+pnpm add @yok-ui/core@0.2.0 @yok-ui/admin@0.2.0 @yok-ui/themes@0.2.0
 
 # brand website
-pnpm add @yok-ui/core @yok-ui/brand @yok-ui/themes
+pnpm add @yok-ui/core@0.2.0 @yok-ui/brand@0.2.0 @yok-ui/themes@0.2.0
 
 # full system
-pnpm add @yok-ui/core @yok-ui/product @yok-ui/admin @yok-ui/brand @yok-ui/themes
+pnpm add @yok-ui/core@0.2.0 @yok-ui/product@0.2.0 @yok-ui/admin@0.2.0 @yok-ui/brand@0.2.0 @yok-ui/themes@0.2.0
 ```
 
-## Styles
+## 样式 Styles
 
 ```ts
 import '@yok-ui/themes/yok-light.css'
@@ -38,9 +48,9 @@ import '@yok-ui/admin/style.css'
 import '@yok-ui/brand/style.css'
 ```
 
-主题包只提供 token CSS。`@yok-ui/core/style.css` 提供 Core 组件样式、基础工具和 focus ring。Product、Admin、Brand 包各自提供 `style.css`，只需要在使用对应包时导入一次。
+主题包只提供 Token CSS。四个组件包都保留 `style.css` 全量入口：适合完整注册、原型和不敏感于体积的应用。正式产品也可以改用组件级样式入口，例如 `@yok-ui/core/button/style.css`，只让实际使用的组件样式进入构建图。
 
-## Full import
+## 完整导入 Full import
 
 适合原型、文档站、内部后台和希望快速启动的项目。
 
@@ -54,7 +64,7 @@ import App from './App.vue'
 createApp(App).use(YokCore).mount('#app')
 ```
 
-## Package plugins
+## 包插件 Package plugins
 
 按业务场景组合分包时，先安装 Core，再安装场景包。Product、Admin 和 Brand 包不会替你重复注册 Core 组件，这样可以保持包边界清晰，也方便未来做按包裁剪。
 
@@ -86,9 +96,38 @@ import { YokCore } from '@yok-ui/core'
 import { YokAdmin } from '@yok-ui/admin'
 ```
 
-## On-demand import
+## 按需导入 On-demand import
 
-适合正式产品页面和组件级示例。只导入实际使用的组件，交给构建工具做 Tree Shaking。
+适合正式产品页面和组件级示例。Yok UI 提供稳定的 JavaScript、类型和 CSS 组件子路径；推荐配合 Resolver 自动处理组件及其跨包样式依赖。
+
+### 组件子路径（推荐）
+
+组件子路径让构建工具直接定位到单个组件入口，构建结果更可预测，也适合对首屏体积有明确要求的项目。
+
+```vue
+<script setup lang="ts">
+import { YButton } from '@yok-ui/core/button'
+import { YInput } from '@yok-ui/core/input'
+import { YDataTable } from '@yok-ui/admin/data-table'
+import '@yok-ui/themes/yok-light.css'
+import '@yok-ui/core/styles/base.css'
+import '@yok-ui/core/button/style.css'
+import '@yok-ui/core/input/style.css'
+import '@yok-ui/core/table/style.css'
+import '@yok-ui/core/pagination/style.css'
+import '@yok-ui/admin/data-table/style.css'
+</script>
+```
+
+子路径使用组件目录的短横线命名，例如 `button`、`date-picker`、`command-palette`。同一目录中的关联组件共用一个入口：`YButton`、`YButtonGroup` 和 `YIconButton` 都从 `@yok-ui/core/button` 导入。
+
+每个目录都提供同名样式子路径：`@yok-ui/core/button` 对应 `@yok-ui/core/button/style.css`。Core 组件还需要在应用入口引入一次 `@yok-ui/core/styles/base.css`，它包含焦点环、屏幕阅读器工具类和共享交互动效。
+
+组合组件可能依赖其他组件样式。例如 `YDataTable` 内部使用 `YTable` 和 `YPagination`，手动按需引入时必须同时导入这两个 Core 样式。建议中大型项目使用下方 Resolver，它会按正确顺序加入基础样式、依赖组件样式和当前组件样式，并自动去重。
+
+### 包根入口
+
+包根入口保留完整兼容性，适合一次使用多个同包组件的页面；现代构建工具会继续执行 Tree Shaking。
 
 ```vue
 <script setup lang="ts">
@@ -103,12 +142,12 @@ import { YButton, YInput, YThemeProvider } from '@yok-ui/core'
 </template>
 ```
 
-## Auto import
+## 自动导入 Auto import
 
-适合中大型项目。Yok UI 提供 `@yok-ui/resolver`，可以接入 `unplugin-vue-components`，让模板中的 `YButton`、`YDataTable`、`YBrandHero` 自动解析到正确分包，并默认带上对应 `style.css`。
+适合中大型项目。Yok UI 提供 `@yok-ui/resolver`，可以接入 `unplugin-vue-components`，让模板中的 `YButton`、`YDataTable`、`YBrandHero` 自动解析到正确分包。默认采用组件级样式：只加载当前组件、Core 基础样式和必要的组合依赖。
 
 ```bash
-pnpm add -D unplugin-vue-components @yok-ui/resolver
+pnpm add -D unplugin-vue-components @yok-ui/resolver@0.2.0
 ```
 
 ```ts
@@ -130,7 +169,15 @@ export default {
 YokUiResolver({ importStyle: false })
 ```
 
-## Scene packages
+迁移中的旧项目可以继续使用包级样式，不改变原有 CSS 加载边界：
+
+```ts
+YokUiResolver({ importStyle: 'package' })
+```
+
+`importStyle: true`、`'css'` 或 `'component'` 都表示组件级样式模式，也是默认行为。
+
+## 场景包 Scene packages
 
 ```vue
 <script setup lang="ts">
@@ -139,11 +186,11 @@ import { YBrandHero, YFeatureGrid } from '@yok-ui/brand'
 </script>
 ```
 
-## Export contract
+## 导出约定 Export contract
 
 Yok UI 的包入口经过测试约束：文档 registry 登记的组件必须能从对应包根入口导入，每个 `src/components/*/index.ts` 也必须被包根入口导出。新增组件时如果忘记补 `src/index.ts`，`pnpm test` 会直接失败。
 
-## Package choices
+## 包选择 Package choices
 
 | Need | Install |
 | --- | --- |

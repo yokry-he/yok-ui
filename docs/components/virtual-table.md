@@ -3,36 +3,36 @@ import { ref } from 'vue'
 import type { YTableSortPayload } from '@yok-ui/core'
 
 const columns = [
-  { key: 'name', label: 'Component', width: 180, sortable: true },
+  { key: 'name', label: '组件', width: 180, sortable: true },
   {
     key: 'status',
-    label: 'Status',
+    label: '状态',
     width: 132,
     filters: [
-      { text: 'Stable', value: 'Stable' },
-      { text: 'Beta', value: 'Beta' }
+      { text: '稳定', value: 'Stable' },
+      { text: '测试中', value: 'Beta' }
     ]
   },
-  { key: 'owner', label: 'Owner', width: 160 },
-  { key: 'updated', label: 'Updated', width: 144 },
-  { key: 'score', label: 'Score', width: 96, align: 'right' as const, sortable: true }
+  { key: 'owner', label: '负责人', width: 160 },
+  { key: 'updated', label: '更新时间', width: 144 },
+  { key: 'score', label: '评分', width: 96, align: 'right' as const, sortable: true }
 ]
 
 const rows = Array.from({ length: 1000 }, (_, index) => ({
   id: `component-${index + 1}`,
-  name: `Component ${index + 1}`,
+  name: `组件 ${index + 1}`,
   status: index % 4 === 0 ? 'Beta' : 'Stable',
-  owner: index % 3 === 0 ? 'Admin team' : index % 3 === 1 ? 'Core team' : 'Docs team',
+  owner: index % 3 === 0 ? '管理端团队' : index % 3 === 1 ? '核心团队' : '文档团队',
   updated: `2026-07-${String((index % 28) + 1).padStart(2, '0')}`,
   score: 72 + (index % 28)
 }))
 
-const tableState = ref('1000 rows · virtual viewport')
+const tableState = ref('共 1000 行 · 虚拟视口')
 
 function handleSort(payload: YTableSortPayload) {
   tableState.value = payload.order
-    ? `Sorted by ${payload.key} ${payload.order}`
-    : 'Sort cleared'
+    ? `按 ${payload.key} ${payload.order} 排序`
+    : '已清除排序'
 }
 
 const setupCode = [
@@ -43,19 +43,19 @@ const setupCode = [
   '',
   'const rows = Array.from({ length: 1000 }, (_, index) => ({',
   '  id: `component-${index + 1}`,',
-  '  name: `Component ${index + 1}`,',
+  '  name: `组件 ${index + 1}`,',
   "  status: index % 4 === 0 ? 'Beta' : 'Stable',",
-  "  owner: index % 3 === 0 ? 'Admin team' : index % 3 === 1 ? 'Core team' : 'Docs team',",
+  "  owner: index % 3 === 0 ? '管理端团队' : index % 3 === 1 ? '核心团队' : '文档团队',",
   "  updated: `2026-07-${String((index % 28) + 1).padStart(2, '0')}`,",
   '  score: 72 + (index % 28)',
   '}))',
   '',
-  "const tableState = ref('1000 rows · virtual viewport')",
+  "const tableState = ref('共 1000 行 · 虚拟视口')",
   '',
   'function handleSort(payload: YTableSortPayload) {',
   '  tableState.value = payload.order',
-  '    ? `Sorted by ${payload.key} ${payload.order}`',
-  "    : 'Sort cleared'",
+  '    ? `按 ${payload.key} ${payload.order} 排序`',
+  "    : '已清除排序'",
   '}'
 ].join('\n')
 
@@ -66,7 +66,7 @@ const basicCode = [
   '  :height="320"',
   '  :row-height="48"',
   '  :overscan="6"',
-  '  caption="Component readiness matrix"',
+  '  caption="组件就绪度矩阵"',
   '  :summary="tableState"',
   '  striped',
   '  @sort-change="handleSort"',
@@ -78,20 +78,20 @@ const basicCode = [
 ].join('\n')
 </script>
 
-# Virtual Table
+# 虚拟化表格 Virtual Table
 
 Virtual Table 是面向大数据量表格的 Core 组件入口。它复用 `YTable` 的列、排序、筛选、选择和列宽能力，但默认开启固定行高虚拟滚动，适合组件审查队列、日志矩阵、权限明细和资源清单。
 
 Element Plus 将 Virtualized Table 作为独立数据组件；Yok UI 也提供独立 `YVirtualTable`，让用户不必记住 `YTable virtualized` 的组合参数。
 
-::: tip TIP
+::: tip 提示 TIP
 `YVirtualTable` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Large component matrix {#virtual-table-large-component-matrix}
+## 大数据量 Large component matrix {#virtual-table-large-component-matrix}
 
 <DocDemo
-  title="Large component matrix"
+  title="大数据量 Large component matrix"
   description="1000 行数据只渲染当前视口附近的行，同时保留表头、排序、筛选、状态标签和底部摘要。"
   :code="basicCode"
   :setup="setupCode"
@@ -103,7 +103,7 @@ Element Plus 将 Virtualized Table 作为独立数据组件；Yok UI 也提供�
     :height="320"
     :row-height="48"
     :overscan="6"
-    caption="Component readiness matrix"
+    caption="组件就绪度矩阵"
     :summary="tableState"
     striped
     @sort-change="handleSort"
@@ -114,11 +114,11 @@ Element Plus 将 Virtualized Table 作为独立数据组件；Yok UI 也提供�
   </YVirtualTable>
 </DocDemo>
 
-## Virtual Table API {#virtual-table-api}
+## 接口说明 Virtual Table API {#virtual-table-api}
 
 <ComponentApiSection name="YVirtualTable" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 表格仍使用原生 `table`、`thead`、`tbody`、`th` 和 `td` 语义，虚拟滚动只减少 DOM 行数。
 - 长数据集需要提供 `caption` 或上方标题，说明当前数据范围和用途。

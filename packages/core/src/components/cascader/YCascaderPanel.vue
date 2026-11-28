@@ -22,6 +22,7 @@ import type {
   YCascaderValue
 } from './types'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YCascaderPanel'
@@ -45,8 +46,8 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
   lazy: false,
   separator: ' / ',
-  ariaLabel: 'Cascader panel',
-  emptyText: 'No options'
+  ariaLabel: '',
+  emptyText: ''
 })
 
 const emit = defineEmits<{
@@ -56,6 +57,7 @@ const emit = defineEmits<{
   loadError: [payload: YCascaderLoadErrorPayload]
 }>()
 
+const yokConfig = useYokConfig()
 const panelRef = ref<HTMLDivElement | null>(null)
 const loadedChildrenByPath = ref(new Map<string, YCascaderOption[]>())
 const loadingPathKeys = ref(new Set<string>())
@@ -117,6 +119,8 @@ function mergeLoadedChildren(options: YCascaderOption[], parentPath: YCascaderOp
 }
 
 const cascaderOptions = computed(() => mergeLoadedChildren(props.options))
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('cascader.panel'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('cascader.empty'))
 const singleValue = computed(() => props.multiple ? [] : props.modelValue as YCascaderValue)
 const multipleValue = computed(() => props.multiple ? props.modelValue as YCascaderMultipleValue : [])
 const selectedPath = computed(() => findOptionPath(cascaderOptions.value, singleValue.value))
@@ -386,7 +390,7 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
       'yok-cascader-panel--empty': !hasOptions
     }"
     role="group"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
     :aria-disabled="disabled ? 'true' : undefined"
     @keydown="handlePanelKeydown"
   >
@@ -397,7 +401,7 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
         class="yok-cascader-panel__column"
         role="listbox"
         :aria-multiselectable="multiple ? 'true' : undefined"
-        :aria-label="`Level ${column.level + 1}`"
+        :aria-label="yokConfig.t('cascader.level', { level: column.level + 1 })"
       >
         <button
           v-for="(option, optionIndex) in column.options"
@@ -435,14 +439,14 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
             role="status"
             aria-live="polite"
           >
-            Loading {{ option.label }}
+            {{ yokConfig.t('cascader.loading', { label: option.label }) }}
           </span>
           <span
             v-else-if="getOptionLoadError(getOptionPath(columnIndex, option))"
             class="yok-cascader-panel__option-error"
             role="alert"
           >
-            Failed to load {{ option.label }}
+            {{ yokConfig.t('cascader.loadError', { label: option.label }) }}
           </span>
           <span
             v-if="hasOptionChildren(option, getOptionPath(columnIndex, option))"
@@ -454,9 +458,9 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
         </button>
       </div>
     </div>
-    <p v-else class="yok-cascader-panel__empty" role="status">{{ emptyText }}</p>
+    <p v-else class="yok-cascader-panel__empty" role="status">{{ resolvedEmptyText }}</p>
     <p v-if="selectedLabel" class="yok-cascader-panel__summary" aria-live="polite">
-      Selected: {{ selectedLabel }}
+      {{ yokConfig.t('cascader.selected', { label: selectedLabel }) }}
     </p>
   </div>
 </template>
@@ -524,12 +528,12 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
 
 .yok-cascader-panel__option:hover:not(:disabled),
 .yok-cascader-panel__option--active {
-  background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
 }
 
 .yok-cascader-panel__option--checked {
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
   font-weight: 750;
 }
 

@@ -32,8 +32,15 @@ const defaultCommandTimeoutMs = 5 * 60 * 1_000
 const defaultMaxBufferBytes = 20 * 1024 * 1024
 const windowsCmdMetaCharacters = /([()\][%!^"`<>&|;, *?])/g
 const semverLikePattern = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
+const sha512IntegrityPattern = /^sha512-[A-Za-z0-9+/]+={0,2}$/
 const declarationFilePattern = /\.d\.(?:ts|mts|cts)$/i
 const stylesheetFilePattern = /\.(?:css|scss|sass|less|styl|stylus)$/i
+const smokeComponentEntries = [
+  '@yok-ui/core/button',
+  '@yok-ui/product/command-palette',
+  '@yok-ui/admin/data-table',
+  '@yok-ui/brand/brand-hero'
+]
 
 export function redactSensitiveText(value) {
   return String(value)
@@ -290,11 +297,21 @@ export function inspectPackedManifest({ expectedPackage, manifest, entries }) {
     throw new Error(`${packageName} field files must include README.md`)
   }
 
+  if (!manifest.files.includes('LICENSE')) {
+    throw new Error(`${packageName} field files must include LICENSE`)
+  }
+
   const packedEntries = new Set(entries.map(normalizeTarEntry))
 
   if (!packedEntries.has('package/README.md')) {
     throw new Error(
       `${packageName} field README.md target package/README.md is missing from the tarball`
+    )
+  }
+
+  if (!packedEntries.has('package/LICENSE')) {
+    throw new Error(
+      `${packageName} field LICENSE target package/LICENSE is missing from the tarball`
     )
   }
 
@@ -733,6 +750,178 @@ export async function buildReleaseArtifacts({
   }
 }
 
+export async function loadReleaseArtifacts({
+  outputDir,
+  version,
+  commandTimeoutMs = defaultCommandTimeoutMs,
+  adapters = {}
+} = {}) {
+  if (!Number.isFinite(commandTimeoutMs) || commandTimeoutMs <= 0) {
+    throw new Error('Release artifact commandTimeoutMs must be a positive finite number')
+  }
+
+  const loadPackages = adapters.loadReleasePackages ?? loadReleasePackages
+  const commandRunner = adapters.commandRunner ?? runCommand
+  const inspectTarball = adapters.inspectPackageTarball ?? inspectPackageTarball
+  const integrityCalculator = adapters.calculateIntegrity ?? calculateIntegrity
+  const releasePackages = await loadPackages()
+  const alignedVersion = getAlignedReleaseVersion(releasePackages)
+
+  if (version !== undefined && version !== alignedVersion) {
+    throw new Error(
+      `Requested release version ${String(version)} does not match aligned package version ${alignedVersion}`
+    )
+  }
+
+  const resolvedOutputDir = resolvePublishOutputDirectory(outputDir)
+  await assertNoSymlinkSegments(resolvedOutputDir)
+
+  const outputStat = await lstat(resolvedOutputDir).catch((error) => {
+    if (error?.code === 'ENOENT') {
+      throw new Error(
+        `Verified release artifacts are missing from ${resolvedOutputDir}; run pnpm release:verify first`
+      )
+    }
+
+    throw error
+  })
+
+  if (!outputStat.isDirectory() || outputStat.isSymbolicLink()) {
+    throw new Error(`Release artifact outputDir ${resolvedOutputDir} must be a real directory`)
+  }
+
+  const manifestPath = resolve(resolvedOutputDir, 'release-artifacts.json')
+  const manifestStat = await lstat(manifestPath).catch((error) => {
+    if (error?.code === 'ENOENT') {
+      throw new Error(
+        `Verified release artifact manifest is missing at ${manifestPath}; run pnpm release:verify first`
+      )
+    }
+
+    throw error
+  })
+
+  if (!manifestStat.isFile() || manifestStat.isSymbolicLink()) {
+    throw new Error(`Verified release artifact manifest ${manifestPath} must be a regular file`)
+  }
+
+  let records
+
+  try {
+    records = JSON.parse(await readFile(manifestPath, 'utf8'))
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error)
+    throw new Error(`Verified release artifact manifest ${manifestPath} is invalid JSON: ${reason}`)
+  }
+
+  if (!Array.isArray(records) || records.length !== releasePackages.length) {
+    throw new Error(
+      `Verified release artifact manifest must match all ${releasePackages.length} release packages`
+    )
+  }
+
+  const realOutputDir = await realpath(resolvedOutputDir)
+  const seenTarballs = new Set()
+  const artifacts = []
+
+  for (let index = 0; index < releasePackages.length; index += 1) {
+    const expectedPackage = releasePackages[index]
+    const record = records[index]
+
+    if (!isPlainObject(record)) {
+      throw new Error(`Verified release artifact record ${index} must be an object`)
+    }
+
+    if (
+      record.packageName !== expectedPackage.name ||
+      record.version !== alignedVersion ||
+      record.level !== expectedPackage.level
+    ) {
+      throw new Error(
+        `Verified release artifact record ${index} must match ` +
+        `${expectedPackage.name}@${alignedVersion} at level ${expectedPackage.level}`
+      )
+    }
+
+    if (typeof record.tarballPath !== 'string' || !record.tarballPath.endsWith('.tgz')) {
+      throw new Error(`${expectedPackage.name} verified artifact must point to a .tgz tarball`)
+    }
+
+    const tarballPath = isAbsolute(record.tarballPath)
+      ? resolve(record.tarballPath)
+      : resolve(resolvedOutputDir, record.tarballPath)
+
+    if (!isPathInside(resolvedOutputDir, tarballPath)) {
+      throw new Error(
+        `${expectedPackage.name} verified tarball ${tarballPath} must be inside ${resolvedOutputDir}`
+      )
+    }
+
+    if (seenTarballs.has(tarballPath)) {
+      throw new Error(`${expectedPackage.name} reuses verified tarball ${tarballPath}`)
+    }
+    seenTarballs.add(tarballPath)
+
+    const tarballStat = await lstat(tarballPath).catch((error) => {
+      if (error?.code === 'ENOENT') {
+        throw new Error(`${expectedPackage.name} verified tarball is missing at ${tarballPath}`)
+      }
+
+      throw error
+    })
+
+    if (!tarballStat.isFile() || tarballStat.isSymbolicLink()) {
+      throw new Error(`${expectedPackage.name} verified tarball ${tarballPath} must be a regular file`)
+    }
+
+    const realTarballPath = await realpath(tarballPath)
+
+    if (!isPathInside(realOutputDir, realTarballPath)) {
+      throw new Error(
+        `${expectedPackage.name} verified tarball real path must stay inside ${realOutputDir}`
+      )
+    }
+
+    if (!Number.isSafeInteger(record.bytes) || record.bytes < 0 || record.bytes !== tarballStat.size) {
+      throw new Error(
+        `${expectedPackage.name} verified tarball bytes changed; ` +
+        `expected ${String(record.bytes)}, received ${tarballStat.size}`
+      )
+    }
+
+    if (typeof record.integrity !== 'string' || !sha512IntegrityPattern.test(record.integrity)) {
+      throw new Error(`${expectedPackage.name} verified tarball integrity must be a sha512 digest`)
+    }
+
+    const integrity = await integrityCalculator(tarballPath)
+
+    if (integrity !== record.integrity) {
+      throw new Error(`${expectedPackage.name} verified tarball integrity changed after verification`)
+    }
+
+    await inspectTarball({
+      expectedPackage: {
+        name: expectedPackage.name,
+        version: alignedVersion
+      },
+      tarballPath,
+      commandTimeoutMs,
+      commandRunner
+    })
+
+    artifacts.push({
+      packageName: expectedPackage.name,
+      version: alignedVersion,
+      tarballPath,
+      bytes: record.bytes,
+      integrity: record.integrity,
+      level: expectedPackage.level
+    })
+  }
+
+  return artifacts
+}
+
 function isPathInside(parentPath, candidatePath) {
   const relativePath = relative(parentPath, candidatePath)
 
@@ -833,7 +1022,7 @@ async function validateSmokeTarballs(tarballs) {
 
   if (JSON.stringify(actualPackageNames) !== JSON.stringify(expectedPackageNames)) {
     throw new Error(
-      'Tarball smoke test tarball package records must match the eight release packages; ' +
+      `Tarball smoke test tarball package records must match all ${expectedPackageNames.length} release packages; ` +
       `expected ${expectedPackageNames.join(', ')}, received ${actualPackageNames.join(', ')}`
     )
   }
@@ -1009,6 +1198,10 @@ async function inspectInstalledPackageEntries(consumerDirectory, expectedVersion
       const { typeTargets, styleTargets } = collectPublicEntryTargets(target)
 
       for (const typeTarget of typeTargets) {
+        if (typeTarget.includes('*')) {
+          continue
+        }
+
         await assertInstalledFile(
           packageName,
           packageRealRoot,
@@ -1019,6 +1212,33 @@ async function inspectInstalledPackageEntries(consumerDirectory, expectedVersion
       }
 
       for (const styleTarget of styleTargets) {
+        if (styleTarget.includes('*')) {
+          const componentEntries = smokeComponentEntries.filter(
+            (componentEntry) => componentEntry.startsWith(`${packageName}/`)
+          )
+
+          if (componentEntries.length === 0) {
+            throw new Error(
+              `${packageName} CSS export ${exportPath} uses a wildcard but has no smoke component entry`
+            )
+          }
+
+          for (const componentEntry of componentEntries) {
+            const componentSubpath = componentEntry.slice(packageName.length + 1)
+            const resolvedTarget = styleTarget.replaceAll('*', componentSubpath)
+
+            await assertInstalledFile(
+              packageName,
+              packageRealRoot,
+              `CSS export ${componentEntry}/style.css target`,
+              resolvedTarget
+            )
+            cssEntries.add(`${componentEntry}/style.css`)
+          }
+
+          continue
+        }
+
         await assertInstalledFile(
           packageName,
           packageRealRoot,
@@ -1027,7 +1247,7 @@ async function inspectInstalledPackageEntries(consumerDirectory, expectedVersion
         )
       }
 
-      if (styleTargets.length > 0) {
+      if (styleTargets.some((styleTarget) => !styleTarget.includes('*'))) {
         cssEntries.add(exportPath === '.' ? packageName : `${packageName}${exportPath.slice(1)}`)
       }
     }
@@ -1041,10 +1261,10 @@ async function inspectInstalledPackageEntries(consumerDirectory, expectedVersion
 
 function smokeCommandSummary(source) {
   if (source.kind === 'registry') {
-    return `pnpm add --ignore-workspace --ignore-scripts --registry ${source.registry} vue@^3.5.0 @yok-ui/*@${source.version}`
+    return `pnpm add --ignore-workspace --ignore-scripts --registry ${source.registry} vue@^3.5.0 vue-i18n@^11.0.0 @yok-ui/*@${source.version}`
   }
 
-  return 'pnpm add --ignore-workspace --ignore-scripts vue@^3.5.0 <eight verified Yok UI tarballs>'
+  return `pnpm add --ignore-workspace --ignore-scripts vue@^3.5.0 vue-i18n@^11.0.0 <${releasePackageNames.length} verified Yok UI tarballs>`
 }
 
 export async function smokeTestTarballs({
@@ -1129,6 +1349,9 @@ export async function smokeTestTarballs({
     '--ignore-scripts',
     ...registryArgs,
     'vue@^3.5.0',
+    'vue-i18n@^11.0.0',
+    'vite@^6.3.5',
+    '@vitejs/plugin-vue@^5.2.4',
     ...installSpecs
   ]
   const createdConsumerDirectory = await mkdtemp(
@@ -1191,7 +1414,9 @@ export async function smokeTestTarballs({
     await writeFile(
       probePath,
       `const packages = ${JSON.stringify(releasePackageNames)}\n` +
-      'for (const packageName of packages) { await import(packageName) }\n',
+      `const componentEntries = ${JSON.stringify(smokeComponentEntries)}\n` +
+      'for (const packageName of packages) { await import(packageName) }\n' +
+      'for (const componentEntry of componentEntries) { await import(componentEntry) }\n',
       'utf8'
     )
 
@@ -1203,11 +1428,56 @@ export async function smokeTestTarballs({
       timeoutMs: commandTimeoutMs
     })
 
+    await Promise.all([
+      writeFile(
+        resolve(consumerDirectory, 'index.html'),
+        '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"></head><body><div id="app"></div><script type="module" src="/src/main.ts"></script></body></html>\n',
+        'utf8'
+      ),
+      mkdir(resolve(consumerDirectory, 'src'), { recursive: true }).then(() => Promise.all([
+        writeFile(
+          resolve(consumerDirectory, 'src/App.vue'),
+          `<script setup lang="ts">\n` +
+          `import { YButton } from '@yok-ui/core/button'\n` +
+          `import { YInput } from '@yok-ui/core/input'\n` +
+          `import '@yok-ui/themes/yok-light.css'\n` +
+          `import '@yok-ui/core/styles/base.css'\n` +
+          `import '@yok-ui/core/button/style.css'\n` +
+          `import '@yok-ui/core/input/style.css'\n` +
+          `</script>\n\n` +
+          `<template>\n` +
+          `  <main><YButton type="primary">发布验证</YButton><YInput model-value="Yok UI" /></main>\n` +
+          `</template>\n`,
+          'utf8'
+        ),
+        writeFile(
+          resolve(consumerDirectory, 'src/main.ts'),
+          `import { createApp } from 'vue'\nimport App from './App.vue'\n\ncreateApp(App).mount('#app')\n`,
+          'utf8'
+        )
+      ])),
+      writeFile(
+        resolve(consumerDirectory, 'vite.config.mjs'),
+        `import vue from '@vitejs/plugin-vue'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({ plugins: [vue()] })\n`,
+        'utf8'
+      )
+    ])
+
+    await commandRunner({
+      command: pnpmCommand,
+      args: ['exec', 'vite', 'build'],
+      context: `Clean consumer Vue and CSS bundle probe in ${consumerDirectory}`,
+      cwd: consumerDirectory,
+      timeoutMs: commandTimeoutMs
+    })
+
     return {
       source,
       importedPackages: [...releasePackageNames],
+      importedComponentEntries: [...smokeComponentEntries],
       typeEntries,
       cssEntries,
+      browserBundle: true,
       ...(keepTemp ? { tempDirectory: consumerDirectory } : {})
     }
   } catch (error) {

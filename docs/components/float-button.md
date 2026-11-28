@@ -27,18 +27,18 @@ const groupCode = `<YFloatButtonGroup
 />`
 </script>
 
-# Float Button
+# 悬浮按钮 Float Button / 悬浮按钮组 Float Button Group
 
 Float Button 用于页面级快捷操作。它适合“创建、反馈、返回顶部、打开快捷动作”等高频但不属于主内容流的动作，参考 Ant Design FloatButton、NG-ZORRO FloatButton 和 Material FAB 的使用方式，同时保持 Yok UI 的清爽可爱视觉和可访问性约定。
 
-::: tip TIP
+::: tip 提示 TIP
 `YFloatButton` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Page shortcut {#float-button-page-shortcut}
+## 页面功能 Page shortcut {#float-button-page-shortcut}
 
 <DocDemo
-  title="Page shortcut"
+  title="页面功能 Page shortcut"
   description="单个浮动按钮用于页面级主快捷动作；避免在同一页面放置多个同等优先级的固定操作。"
   :code="singleCode"
   :setup="setup"
@@ -52,10 +52,10 @@ Float Button 用于页面级快捷操作。它适合“创建、反馈、返回�
   </div>
 </DocDemo>
 
-## Action group {#float-button-action-group}
+## 操作组 Action group {#float-button-action-group}
 
 <DocDemo
-  title="Action group"
+  title="操作组 Action group"
   description="按钮组用于收纳多个低频快捷动作，触发器同步 aria-expanded，展开内容使用 menu/menuitem 语义。"
   :code="groupCode"
   :setup="setup"
@@ -69,13 +69,13 @@ Float Button 用于页面级快捷操作。它适合“创建、反馈、返回�
   </div>
 </DocDemo>
 
-## Float Button API {#float-button-api}
+## 接口说明 Float Button API {#float-button-api}
 
 <ComponentApiSection name="YFloatButton" />
 
 <ComponentApiSection name="YFloatButtonGroup" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - `YFloatButton` 使用原生 `button`，必须提供 `label` 作为 `aria-label`。
 - `YFloatButtonGroup` 触发器同步 `aria-haspopup="menu"` 和 `aria-expanded`。

@@ -51,4 +51,14 @@ describe('YCollapse', () => {
     expect(wrapper.get('button').attributes('disabled')).toBeDefined()
     expect(wrapper.get('button').attributes('aria-expanded')).toBe('false')
   })
+  it('同页实例使用各自的关联标识', () => {
+    const wrapper = mount({
+      components: { YCollapse },
+      template: `<div><YCollapse v-for="i in 2" :key="i" :items="[{ label: '说明', value: 'info' }]"  /></div>`
+    })
+    const ids = wrapper.findAll('button').map(item => item.attributes('aria-controls'))
+    expect(new Set(ids).size).toBe(2)
+    expect(wrapper.findAll('.yok-collapse__panel').map(item => item.attributes('id'))).toEqual(ids)
+  })
+
 })

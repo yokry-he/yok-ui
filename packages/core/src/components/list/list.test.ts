@@ -1,5 +1,7 @@
 import { mount } from '@vue/test-utils'
+import { h } from 'vue'
 import { describe, expect, it } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YList, { type YListItem } from './YList.vue'
 
 const items: YListItem[] = [
@@ -79,8 +81,28 @@ describe('YList', () => {
     })
 
     expect(wrapper.attributes('aria-busy')).toBe('true')
-    expect(wrapper.get('[role="status"]').text()).toContain('Loading list')
+    expect(wrapper.get('[role="status"]').text()).toContain('正在加载列表')
     expect(wrapper.find('ul').exists()).toBe(false)
+  })
+
+  it('uses provider locale defaults while explicit copy remains authoritative', () => {
+    const localized = mount({
+      setup() {
+        return () => h(YConfigProvider, { locale: 'ja-JP' }, () => h(YList, { items: [] }))
+      }
+    })
+    const explicit = mount(YList, {
+      props: {
+        items: [],
+        emptyText: '暂无待办',
+        ariaLabel: '发布待办列表'
+      }
+    })
+
+    expect(localized.get('[role="status"]').text()).toContain('項目がありません')
+    expect(localized.get('section').attributes('aria-label')).toBe('リスト')
+    expect(explicit.get('[role="status"]').text()).toContain('暂无待办')
+    expect(explicit.attributes('aria-label')).toBe('发布待办列表')
   })
 
   it('renders empty state and empty slot', () => {

@@ -38,14 +38,14 @@ const commandCenterCode = [
 ].join('\n')
 </script>
 
-# Command Center Block
+# 命令中心区块 Command Center
 
 命令中心是个人工具和开发者控制台的核心场景。它组合了 `YButton`、`YCommandPalette`、`YCodeBlock` 和 `YCopyButton`。
 
-## Preview
+## 预览 Preview
 
 <DocDemo
-  title="Command center composition"
+  title="命令中心组合 Command center composition"
   description="把命令入口、命令面板和可复制源码组合成开发者控制台常用的快捷操作区。"
   :code="commandCenterCode"
   :setup="commandCenterSetup"
@@ -64,7 +64,7 @@ const commandCenterCode = [
   </div>
 </DocDemo>
 
-## Composition
+## 组合方式 Composition
 
 | Component | Role |
 | --- | --- |

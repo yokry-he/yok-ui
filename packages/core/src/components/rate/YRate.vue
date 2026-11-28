@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
+import { useYokConfig } from '../config-provider'
 import { getNextRateValue, getRateItemState, normalizeRateValue } from './rate'
 import type { YRateSize } from './rate'
 
@@ -44,6 +45,7 @@ const emit = defineEmits<{
   change: [value: number]
 }>()
 
+const yokConfig = useYokConfig()
 const hoverValue = ref(0)
 const activeValue = computed(() => hoverValue.value || normalizedValue.value)
 const normalizedValue = computed(() => normalizeRateValue({
@@ -51,12 +53,17 @@ const normalizedValue = computed(() => normalizeRateValue({
   count: props.count,
   allowHalf: props.allowHalf
 }))
+const groupRef = ref<HTMLElement>()
+const tabValue = computed(() => normalizedValue.value || (props.allowHalf ? 0.5 : 1))
 const interactive = computed(() => !props.disabled && !props.readonly)
 const items = computed(() => Array.from({ length: props.count }, (_, index) => index))
 const activeText = computed(() => getRateText(normalizedValue.value))
-const valueText = computed(() => activeText.value ? activeText.value : `${normalizedValue.value} of ${props.count}`)
+const valueText = computed(() => activeText.value || yokConfig.t('rate.value', {
+  value: normalizedValue.value,
+  count: props.count
+}))
 
-function commitValue(value: number) {
+function commitValue(value: number, clearable = props.clearable) {
   if (!interactive.value) {
     return
   }
@@ -66,7 +73,7 @@ function commitValue(value: number) {
     nextValue: value,
     count: props.count,
     allowHalf: props.allowHalf,
-    clearable: props.clearable
+    clearable
   })
 
   emit('update:modelValue', nextValue)
@@ -89,6 +96,12 @@ function clearPreview() {
   hoverValue.value = 0
 }
 
+function selectWithKeyboard(value: number) {
+  clearPreview()
+  commitValue(value, false)
+  nextTick(() => groupRef.value?.querySelector<HTMLElement>('[tabindex="0"]')?.focus())
+}
+
 function handleKeydown(event: KeyboardEvent) {
   if (!interactive.value) {
     return
@@ -96,25 +109,25 @@ function handleKeydown(event: KeyboardEvent) {
 
   if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
     event.preventDefault()
-    commitValue(normalizedValue.value + (props.allowHalf ? 0.5 : 1))
+    selectWithKeyboard(normalizedValue.value + (props.allowHalf ? 0.5 : 1))
     return
   }
 
   if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
     event.preventDefault()
-    commitValue(normalizedValue.value - (props.allowHalf ? 0.5 : 1))
+    selectWithKeyboard(normalizedValue.value - (props.allowHalf ? 0.5 : 1))
     return
   }
 
   if (event.key === 'Home') {
     event.preventDefault()
-    commitValue(0)
+    selectWithKeyboard(0)
     return
   }
 
   if (event.key === 'End') {
     event.preventDefault()
-    commitValue(props.count)
+    selectWithKeyboard(props.count)
   }
 }
 
@@ -139,9 +152,12 @@ function getRateText(value: number) {
 
 function getItemAriaLabel(value: number) {
   const text = getRateText(value)
-  const baseLabel = `${value} of ${props.count}`
 
-  return text ? `${baseLabel}, ${text}` : baseLabel
+  return yokConfig.t(text ? 'rate.valueWithText' : 'rate.value', {
+    value,
+    count: props.count,
+    text
+  })
 }
 </script>
 
@@ -159,10 +175,11 @@ function getItemAriaLabel(value: number) {
     <span v-if="label" class="yok-rate__label">{{ label }}</span>
     <span class="yok-rate__control">
       <span
+        ref="groupRef"
         class="yok-rate__group"
         :class="{ 'yok-rate__group--half': allowHalf }"
         role="radiogroup"
-        :aria-label="label || 'Rating'"
+        :aria-label="label || yokConfig.t('rate.label')"
         :aria-readonly="readonly ? 'true' : undefined"
         :aria-disabled="disabled ? 'true' : undefined"
         :aria-invalid="error ? 'true' : 'false'"
@@ -178,10 +195,9 @@ function getItemAriaLabel(value: number) {
             :disabled="disabled || readonly"
             :aria-label="getItemAriaLabel(getItemValue(index, true))"
             :aria-checked="normalizedValue === getItemValue(index, true) ? 'true' : 'false'"
-            :tabindex="index === 0 ? 0 : -1"
+            :tabindex="tabValue === getItemValue(index, true) ? 0 : -1"
             :title="getRateText(getItemValue(index, true))"
             @mouseenter="previewValue(getItemValue(index, true))"
-            @focus="previewValue(getItemValue(index, true))"
             @click="commitValue(getItemValue(index, true))"
           />
           <button
@@ -191,10 +207,9 @@ function getItemAriaLabel(value: number) {
             :disabled="disabled || readonly"
             :aria-label="getItemAriaLabel(getItemValue(index))"
             :aria-checked="normalizedValue === getItemValue(index) ? 'true' : 'false'"
-            :tabindex="index === 0 && !allowHalf ? 0 : -1"
+            :tabindex="tabValue === getItemValue(index) ? 0 : -1"
             :title="getRateText(getItemValue(index))"
             @mouseenter="previewValue(getItemValue(index))"
-            @focus="previewValue(getItemValue(index))"
             @click="commitValue(getItemValue(index))"
           />
           <span

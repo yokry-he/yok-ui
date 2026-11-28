@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { YTableColumn, YTableRow } from '@yok-ui/core'
 import { YDrawer } from '@yok-ui/core'
 import YCrudLayout, { type YCrudLayoutDensity } from '../crud-layout/YCrudLayout.vue'
@@ -22,6 +23,7 @@ import YSearchForm, {
   type YSearchFormSubmitPayload,
   type YSearchFormValue
 } from '../search-form/YSearchForm.vue'
+import { useAdminLocale } from '../../composables/useAdminLocale'
 
 defineOptions({
   name: 'YResourcePage',
@@ -101,17 +103,17 @@ const props = withDefaults(defineProps<Props>(), {
   headingLevel: 1,
   searchModel: () => ({}),
   searchFields: () => [],
-  searchTitle: 'Search resources',
+  searchTitle: undefined,
   searchDescription: '',
-  searchSubmitText: 'Search',
-  searchResetText: 'Reset',
+  searchSubmitText: undefined,
+  searchResetText: undefined,
   searchCollapsedCount: 3,
   searchCollapsible: true,
   searchDefaultCollapsed: true,
   viewValue: undefined,
   defaultView: '',
   viewPreference: undefined,
-  savedViewsTitle: 'Saved views',
+  savedViewsTitle: undefined,
   savedViewsDescription: '',
   tableTitle: '',
   tableDescription: '',
@@ -133,18 +135,22 @@ const props = withDefaults(defineProps<Props>(), {
   minColumnWidth: 96,
   remote: false,
   loading: false,
-  loadingText: 'Loading data...',
+  loadingText: undefined,
   errorText: '',
-  emptyText: 'No data yet',
-  columnResetText: 'Restore saved view',
-  saveText: 'Save current',
-  createText: 'Create view',
-  manageText: 'Manage views',
+  emptyText: undefined,
+  columnResetText: undefined,
+  saveText: undefined,
+  createText: undefined,
+  manageText: undefined,
   detailOpen: false,
-  detailTitle: 'Resource detail',
+  detailTitle: undefined,
   detailDescription: '',
   detailPlacement: 'right'
 })
+
+const { adminText } = useAdminLocale()
+const resolvedSearchTitle = computed(() => adminText(props.searchTitle, '搜索资源'))
+const resolvedDetailTitle = computed(() => adminText(props.detailTitle, '资源详情'))
 
 const emit = defineEmits<{
   'update:searchModel': [value: Record<string, YSearchFormValue>]
@@ -192,7 +198,7 @@ const emit = defineEmits<{
       <YSearchForm
         :model-value="searchModel"
         :fields="searchFields"
-        :title="searchTitle"
+        :title="resolvedSearchTitle"
         :description="searchDescription"
         :submit-text="searchSubmitText"
         :reset-text="searchResetText"
@@ -287,7 +293,7 @@ const emit = defineEmits<{
   <YDrawer
     v-if="$slots.detail"
     :open="detailOpen"
-    :title="detailTitle"
+      :title="resolvedDetailTitle"
     :description="detailDescription"
     :placement="detailPlacement"
     @close="$emit('closeDetail')"

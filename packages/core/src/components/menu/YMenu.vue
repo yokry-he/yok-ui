@@ -376,8 +376,8 @@ function handleKeydown(event: KeyboardEvent, item: YMenuItem, keyPath: YMenuKey[
 
 .yok-menu__item:hover:not(:disabled),
 .yok-menu__item--active {
-  background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
 }
 
 .yok-menu__item--active {

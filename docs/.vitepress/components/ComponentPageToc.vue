@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
-import { getComponentRouteContext } from '../data/componentRouteContext'
+import { components } from '../data/componentRegistry'
 
 interface TocLink {
   label: string
@@ -12,11 +12,15 @@ interface TocLink {
 
 const route = useRoute()
 const renderedHeadingLinks = ref<TocLink[]>([])
+const activeHref = ref('')
 let headingObserver: MutationObserver | null = null
 let headingFrame = 0
+let scrollFrame = 0
+let trackedHeadings: HTMLElement[] = []
 
-const context = computed(() => getComponentRouteContext(route.path))
-const shouldShow = computed(() => Boolean(context.value))
+// 目录只需要识别组件路由。完整的质量报告会读取全部示例和源码。
+const componentPaths = new Set(components.map(item => item.docs).filter(path => path.startsWith('/components/')))
+const shouldShow = computed(() => componentPaths.has(route.path.replace(/\.html$/, '')))
 const sectionTocLinks = computed(() => renderedHeadingLinks.value)
 const hasSectionTocLinks = computed(() => sectionTocLinks.value.length > 0)
 
@@ -47,9 +51,10 @@ function getHeadingLabel(heading: HTMLElement) {
 
 function collectRenderedHeadings() {
   const root = getRenderedDocRoot()
+  trackedHeadings = root ? getDirectDocHeadings(root) : []
 
   renderedHeadingLinks.value = root
-    ? getDirectDocHeadings(root)
+    ? trackedHeadings
       .map((heading) => ({
         label: getHeadingLabel(heading),
         href: `#${heading.id}`,
@@ -57,6 +62,38 @@ function collectRenderedHeadings() {
       }))
       .filter((link) => link.label)
     : []
+  updateActiveHeading()
+}
+
+function updateActiveHeading() {
+  if (!trackedHeadings.length) {
+    activeHref.value = ''
+    return
+  }
+
+  const stickyOffset = 144
+  let activeHeading = trackedHeadings[0]
+
+  for (const heading of trackedHeadings) {
+    if (heading.getBoundingClientRect().top > stickyOffset) {
+      break
+    }
+
+    activeHeading = heading
+  }
+
+  activeHref.value = `#${activeHeading.id}`
+}
+
+function scheduleActiveHeadingUpdate() {
+  if (typeof window === 'undefined' || scrollFrame) {
+    return
+  }
+
+  scrollFrame = window.requestAnimationFrame(() => {
+    scrollFrame = 0
+    updateActiveHeading()
+  })
 }
 
 function scheduleHeadingCollection() {
@@ -99,30 +136,43 @@ function observeRenderedHeadings() {
 }
 
 onMounted(async () => {
+  window.addEventListener('scroll', scheduleActiveHeadingUpdate, { passive: true })
+  window.addEventListener('resize', scheduleActiveHeadingUpdate, { passive: true })
   await nextTick()
   scheduleHeadingCollection()
 })
 
 watch(() => route.path, async () => {
   renderedHeadingLinks.value = []
+  activeHref.value = ''
+  trackedHeadings = []
   await nextTick()
   scheduleHeadingCollection()
 })
 
 onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', scheduleActiveHeadingUpdate)
+    window.removeEventListener('resize', scheduleActiveHeadingUpdate)
+  }
+
   headingObserver?.disconnect()
   headingObserver = null
 
   if (headingFrame && typeof window !== 'undefined') {
     window.cancelAnimationFrame(headingFrame)
   }
+
+  if (scrollFrame && typeof window !== 'undefined') {
+    window.cancelAnimationFrame(scrollFrame)
+  }
 })
 </script>
 
 <template>
-  <nav v-if="shouldShow" class="component-page-toc" aria-label="Yok UI component page sections">
+  <nav v-if="shouldShow" class="component-page-toc" aria-label="Yok UI 组件页目录">
     <div class="component-page-toc__header">
-      <span>CONTENTS</span>
+      <span>本页目录</span>
     </div>
 
     <div v-if="hasSectionTocLinks" class="component-page-toc__group component-page-toc__group--sections">
@@ -131,7 +181,11 @@ onBeforeUnmount(() => {
         :key="link.href"
         :href="link.href"
         class="component-page-toc__section-link"
-        :class="{ 'component-page-toc__section-link--nested': link.nested }"
+        :class="{
+          'component-page-toc__section-link--nested': link.nested,
+          'is-active': activeHref === link.href
+        }"
+        :aria-current="activeHref === link.href ? 'location' : undefined"
       >
         <span>{{ link.label }}</span>
         <em v-if="link.meta">{{ link.meta }}</em>

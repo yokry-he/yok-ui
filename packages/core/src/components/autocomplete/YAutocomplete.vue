@@ -47,16 +47,16 @@ const props = withDefaults(defineProps<Props>(), {
   id: '',
   modelValue: '',
   label: '',
-  placeholder: 'Type to search',
+  placeholder: '',
   error: '',
   invalid: false,
   ariaDescribedby: '',
   disabled: false,
   clearable: false,
   loading: false,
-  loadingText: 'Loading suggestions',
-  remoteErrorText: 'Failed to load suggestions',
-  emptyText: 'No suggestions'
+  loadingText: '',
+  remoteErrorText: '',
+  emptyText: ''
 })
 
 const emit = defineEmits<{
@@ -89,11 +89,16 @@ const resolvedSize = computed(() => props.size ?? autocompleteSizeByConfig[yokCo
 const resolvedDensity = computed(() => yokConfig.density.value)
 const hasInvalidState = computed(() => Boolean(props.error || props.invalid))
 const describedBy = computed(() => props.ariaDescribedby || undefined)
-const inputAriaLabel = computed(() => props.label || 'Autocomplete')
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('autocomplete.placeholder'))
+const resolvedLoadingText = computed(() => props.loadingText || yokConfig.t('autocomplete.loading'))
+const resolvedRemoteErrorText = computed(() => props.remoteErrorText || yokConfig.t('autocomplete.remoteError'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('autocomplete.empty'))
+const inputAriaLabel = computed(() => props.label || yokConfig.t('autocomplete.ariaLabel'))
+const suggestionsAriaLabel = computed(() => yokConfig.t('autocomplete.suggestions', { label: inputAriaLabel.value }))
 const hasActiveRemoteQuery = computed(() => Boolean(props.remoteMethod && searchText.value.trim()))
 const sourceOptions = computed(() => hasActiveRemoteQuery.value ? remoteOptions.value : props.options)
 const isLoading = computed(() => props.loading || remoteLoading.value)
-const emptyStatusText = computed(() => remoteError.value || props.emptyText)
+const emptyStatusText = computed(() => remoteError.value || resolvedEmptyText.value)
 const filteredOptions = computed(() => {
   const query = searchText.value.trim().toLowerCase()
 
@@ -214,6 +219,8 @@ function moveActive(step: 1 | -1) {
 }
 
 function handleKeydown(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229) return
+
   if (props.disabled) {
     return
   }
@@ -279,7 +286,7 @@ async function loadRemoteOptions(value: string) {
     }
 
     remoteOptions.value = []
-    remoteError.value = props.remoteErrorText
+    remoteError.value = resolvedRemoteErrorText.value
   } finally {
     if (requestId === remoteRequestId) {
       remoteLoading.value = false
@@ -341,7 +348,7 @@ watch(
         role="combobox"
         type="text"
         :value="searchText"
-        :placeholder="placeholder"
+        :placeholder="resolvedPlaceholder"
         :disabled="disabled"
         :aria-label="inputAriaLabel"
         :aria-labelledby="label ? labelId : undefined"
@@ -362,7 +369,7 @@ watch(
         v-if="showClearButton"
         class="yok-autocomplete__clear yok-focus-ring"
         type="button"
-        aria-label="Clear input"
+        :aria-label="yokConfig.t('autocomplete.clear')"
         @click="clearValue"
       >
         x
@@ -376,13 +383,13 @@ watch(
       class="yok-autocomplete__panel"
       :style="floatingStyles"
     >
-      <div v-if="isLoading" class="yok-autocomplete__empty" role="status">{{ loadingText }}</div>
+      <div v-if="isLoading" class="yok-autocomplete__empty" role="status">{{ resolvedLoadingText }}</div>
       <div
         v-else-if="hasSuggestions"
         :id="listboxId"
         class="yok-autocomplete__listbox"
         role="listbox"
-        :aria-label="`${inputAriaLabel} suggestions`"
+        :aria-label="suggestionsAriaLabel"
       >
         <button
           v-for="(option, index) in filteredOptions"
@@ -481,7 +488,7 @@ watch(
 }
 
 .yok-autocomplete--medium .yok-autocomplete__field {
-  min-height: 38px;
+  min-height: var(--yok-semantic-control-min-height, 38px);
 }
 
 .yok-autocomplete--medium .yok-autocomplete__control {
@@ -494,10 +501,6 @@ watch(
 
 .yok-autocomplete--large .yok-autocomplete__control {
   font-size: 15px;
-}
-
-.yok-autocomplete--compact .yok-autocomplete__field {
-  min-height: 34px;
 }
 
 .yok-autocomplete:has(.yok-autocomplete__control:disabled) .yok-autocomplete__field {
@@ -543,8 +546,8 @@ watch(
 
 .yok-autocomplete__option:hover,
 .yok-autocomplete__option--active {
-  background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
 }
 
 .yok-autocomplete__option:disabled {

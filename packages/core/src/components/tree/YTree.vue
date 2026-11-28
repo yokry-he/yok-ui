@@ -24,6 +24,7 @@ import type {
   YTreeTogglePayload
 } from './types'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YTree'
@@ -66,8 +67,8 @@ const props = withDefaults(defineProps<Props>(), {
   virtualHeight: 280,
   virtualItemHeight: 36,
   virtualOverscan: 4,
-  ariaLabel: 'Tree',
-  emptyText: 'No tree data yet'
+  ariaLabel: '',
+  emptyText: ''
 })
 
 const emit = defineEmits<{
@@ -83,6 +84,7 @@ const emit = defineEmits<{
   load: [payload: YTreeLoadPayload]
   loadError: [payload: YTreeLoadErrorPayload]
 }>()
+const yokConfig = useYokConfig()
 
 const treeRef = ref<HTMLDivElement | null>(null)
 const internalExpandedKeys = ref<string[]>([...props.defaultExpandedKeys])
@@ -94,6 +96,8 @@ const loadedChildrenByKey = ref(new Map<string, YTreeNode[]>())
 const loadingKeys = ref(new Set<string>())
 const loadErrorByKey = ref(new Map<string, unknown>())
 const dropTarget = ref<{ key: string; type: YTreeDropType } | null>(null)
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('tree.ariaLabel'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('tree.empty'))
 
 const expandedKeysValue = computed(() => props.expandedKeys ?? internalExpandedKeys.value)
 const checkedKeysValue = computed(() => props.checkedKeys ?? internalCheckedKeys.value)
@@ -620,8 +624,7 @@ defineExpose<YTreeExpose>({
       class="yok-tree__list"
       :class="{ 'yok-tree__list--virtualized': canVirtualizeNodes }"
       role="tree"
-      :aria-label="ariaLabel"
-      :aria-setsize="flatNodes.length"
+      :aria-label="resolvedAriaLabel"
       :data-virtualized="canVirtualizeNodes ? 'true' : undefined"
       :style="virtualListStyle"
       @keydown="handleKeydown"
@@ -638,7 +641,7 @@ defineExpose<YTreeExpose>({
           :style="canVirtualizeNodes ? virtualTrackStyle : undefined"
         >
           <div
-            v-for="(flatNode, renderedIndex) in renderedNodes"
+            v-for="flatNode in renderedNodes"
             :key="flatNode.key"
             class="yok-tree__item yok-focus-ring"
             :class="{
@@ -653,7 +656,8 @@ defineExpose<YTreeExpose>({
             role="treeitem"
             :draggable="draggable && !flatNode.disabled"
             :aria-level="flatNode.level"
-            :aria-posinset="virtualRange.start + renderedIndex + 1"
+            :aria-posinset="flatNode.siblingPosition"
+            :aria-setsize="flatNode.siblingCount"
             :aria-expanded="flatNode.hasChildren ? (flatNode.expanded ? 'true' : 'false') : undefined"
             :aria-selected="flatNode.selected ? 'true' : 'false'"
             :aria-disabled="flatNode.disabled ? 'true' : undefined"
@@ -676,7 +680,7 @@ defineExpose<YTreeExpose>({
               class="yok-tree__toggle yok-focus-ring"
               type="button"
               :disabled="flatNode.disabled"
-              :aria-label="flatNode.expanded ? `Collapse ${flatNode.label}` : `Expand ${flatNode.label}`"
+              :aria-label="yokConfig.t(flatNode.expanded ? 'tree.collapse' : 'tree.expand', { label: flatNode.label })"
               @click.stop="toggleNode(flatNode)"
             >
               <YInternalIcon :name="flatNode.expanded ? 'minus' : 'chevronRight'" />
@@ -692,7 +696,7 @@ defineExpose<YTreeExpose>({
               }"
               type="button"
               :disabled="flatNode.disabled"
-              :aria-label="`${getCheckState(flatNode).checked ? 'Uncheck' : 'Check'} ${flatNode.label}`"
+              :aria-label="yokConfig.t(getCheckState(flatNode).checked ? 'tree.uncheck' : 'tree.check', { label: flatNode.label })"
               :aria-checked="getCheckState(flatNode).indeterminate ? 'mixed' : (getCheckState(flatNode).checked ? 'true' : 'false')"
               @click.stop="toggleCheck(flatNode)"
             >
@@ -727,7 +731,7 @@ defineExpose<YTreeExpose>({
       </div>
     </div>
     <div v-else class="yok-tree__empty" role="status">
-      <slot name="empty">{{ emptyText }}</slot>
+      <slot name="empty">{{ resolvedEmptyText }}</slot>
     </div>
   </div>
 </template>
@@ -791,8 +795,8 @@ defineExpose<YTreeExpose>({
 }
 
 .yok-tree__item--selected {
-  background: color-mix(in srgb, var(--yok-color-primarySoft) 72%, var(--yok-color-surface) 28%);
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
   font-weight: 800;
 }
 

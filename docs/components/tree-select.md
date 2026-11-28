@@ -72,26 +72,26 @@ const setup = [
   ']'
 ].join('\n')
 
-const code = `<YTreeSelect v-model="value" label="Component" :nodes="nodes" :default-expanded-keys="['core']" />
-<YTreeSelect v-model="parentValue" label="Any level" :nodes="nodes" check-strictly clearable />
-<YTreeSelect v-model="multipleValue" label="Permission scope" :nodes="nodes" multiple clearable collapse-tags :max-collapse-tags="2" :default-expanded-keys="['core']" />
-<YTreeSelect v-model="filterValue" label="Search component" :nodes="nodes" filterable search-placeholder="Search tree nodes" empty-text="No node matches" />`
+const code = `<YTreeSelect v-model="value" label="组件" :nodes="nodes" :default-expanded-keys="['core']" />
+<YTreeSelect v-model="parentValue" label="任意层级" :nodes="nodes" check-strictly clearable />
+<YTreeSelect v-model="multipleValue" label="权限范围" :nodes="nodes" multiple clearable collapse-tags :max-collapse-tags="2" :default-expanded-keys="['core']" />
+<YTreeSelect v-model="filterValue" label="搜索组件" :nodes="nodes" filterable search-placeholder="搜索树节点" empty-text="没有匹配的节点" />`
 </script>
 
-# Tree Select
+# 树形选择 Tree Select
 
 Tree Select 用于从树形结构中选择一个或多个节点。它适合组织架构、部门、资源目录、组件分类、权限范围等层级数据，比普通 Select 更能保留上下文，比完整 Tree 更适合放在表单里。
 
 Yok UI 的 Tree Select 复用 `YTreeNode` 数据结构，并使用 Floating UI 处理弹层定位。默认只提交叶子节点；开启 `checkStrictly` 后可以选择任意层级。
 
-::: tip TIP
+::: tip 提示 TIP
 `YTreeSelect` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Tree selector {#tree-select-tree-selector}
+## 树结构 Tree selector {#tree-select-tree-selector}
 
 <DocDemo
-  title="Tree selector"
+  title="树结构 Tree selector"
   description="覆盖叶子选择、任意层级、多选标签、过滤、禁用节点和空状态。"
   :code="code"
   :setup="setup"
@@ -100,20 +100,20 @@ Yok UI 的 Tree Select 复用 `YTreeNode` 数据结构，并使用 Floating UI �
   <div class="demo-stack">
     <YTreeSelect
       v-model="value"
-      label="Component"
+      label="组件"
       :nodes="nodes"
       :default-expanded-keys="['core']"
     />
     <YTreeSelect
       v-model="parentValue"
-      label="Any level"
+      label="任意层级"
       :nodes="nodes"
       check-strictly
       clearable
     />
     <YTreeSelect
       v-model="multipleValue"
-      label="Permission scope"
+      label="权限范围"
       :nodes="nodes"
       multiple
       clearable
@@ -123,21 +123,21 @@ Yok UI 的 Tree Select 复用 `YTreeNode` 数据结构，并使用 Floating UI �
     />
     <YTreeSelect
       v-model="filterValue"
-      label="Search component"
+      label="搜索组件"
       :nodes="nodes"
       filterable
-      search-placeholder="Search tree nodes"
-      empty-text="No node matches"
+      search-placeholder="搜索树节点"
+      empty-text="没有匹配的节点"
     />
   </div>
   <p class="demo-note">Selected: {{ value }} · Parent: {{ parentValue }} · Multiple: {{ multipleValue.join(', ') || 'none' }}</p>
 </DocDemo>
 
-## Tree Select API {#tree-select-api}
+## 接口说明 Tree Select API {#tree-select-api}
 
 <ComponentApiSection name="YTreeSelect" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 触发器使用 `role="combobox"`、`aria-haspopup="tree"`、`aria-expanded`、`aria-controls` 和 `aria-activedescendant`。
 - 弹层内使用 `role="tree"`，节点使用 `role="treeitem"`、`aria-level`、`aria-expanded`、`aria-selected` 和 `aria-disabled`。

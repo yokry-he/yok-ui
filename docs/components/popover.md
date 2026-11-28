@@ -53,18 +53,18 @@ const disabledCode = [
 ].join('\n')
 </script>
 
-# Popover
+# 气泡卡片 Popover
 
 Popover 用于点击后展示较短的补充内容、操作说明或轻量预览。它比 Tooltip 更适合承载多行内容或按钮。
 
-::: tip TIP
+::: tip 提示 TIP
 `YPopover` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Controlled popover {#popover-controlled-popover}
+## 受控模式 Controlled popover {#popover-controlled-popover}
 
 <DocDemo
-  title="Controlled popover"
+  title="受控模式 Controlled popover"
   description="点击触发适合发布说明、字段解释和轻量预览；v-model:open 可把打开状态交给业务控制。"
   :code="clickCode"
   :setup="popoverSetup"
@@ -83,10 +83,10 @@ Popover 用于点击后展示较短的补充内容、操作说明或轻量预览
   <p class="demo-note">Open: {{ open ? 'yes' : 'no' }}</p>
 </DocDemo>
 
-## Hover placement {#popover-hover-placement}
+## 悬停位置 Hover placement {#popover-hover-placement}
 
 <DocDemo
-  title="Hover placement"
+  title="悬停位置 Hover placement"
   description="hover 场景适合非阻断说明，placement 与 delay 用于减少闪烁并避免遮挡。"
   :code="hoverCode"
   :setup="popoverSetup"
@@ -107,10 +107,10 @@ Popover 用于点击后展示较短的补充内容、操作说明或轻量预览
   </YPopover>
 </DocDemo>
 
-## Disabled trigger {#popover-disabled-trigger}
+## 禁用状态 Disabled trigger {#popover-disabled-trigger}
 
 <DocDemo
-  title="Disabled trigger"
+  title="禁用状态 Disabled trigger"
   description="流程未满足时禁用触发器，避免暴露一个不可执行的浮层关系。"
   :code="disabledCode"
   :setup="popoverSetup"
@@ -127,7 +127,7 @@ Popover 用于点击后展示较短的补充内容、操作说明或轻量预览
   </YPopover>
 </DocDemo>
 
-## Usage notes {#popover-usage-notes}
+## 使用说明 Usage notes {#popover-usage-notes}
 
 - Popover 适合承载比 Tooltip 更长的补充信息，也可以放入少量操作，但不应承载复杂表单或关键阻断流程。
 - `placement` 支持四个方向和 `start/end` 对齐，例如 `right-start` 适合表格行操作说明。
@@ -138,11 +138,11 @@ Popover 用于点击后展示较短的补充内容、操作说明或轻量预览
 - 确认提示应保持文案短而明确，避免把复杂危险操作塞进轻量浮层。
 - 键盘触发场景应验证 Enter / Space 打开弹层，`Escape` 关闭弹层，并让焦点保持在触发器上。
 
-## Popover API {#popover-api}
+## 接口说明 Popover API {#popover-api}
 
 <ComponentApiSection name="YPopover" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 触发器使用 `role="button"`、`aria-expanded` 和 `aria-controls` 关联面板。
 - 面板使用 `role="dialog"`，并通过 `title` 或默认文案提供可访问名称。

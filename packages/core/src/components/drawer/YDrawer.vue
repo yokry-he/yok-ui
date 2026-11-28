@@ -1,22 +1,26 @@
 <script setup lang="ts">
 import { ref, toRef } from 'vue'
 import { useOverlayA11y } from '../../composables/useOverlayA11y'
+import { useYokTeleportTarget } from '../../composables/useTeleportTarget'
 import YInternalIcon from '../_internal/YInternalIcon.vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YDrawer'
 })
 
 interface Props {
+  id?: string
   open: boolean
   title: string
   description?: string
-  placement?: 'left' | 'right'
+  placement?: 'left' | 'right' | 'bottom'
   closeOnOverlay?: boolean
   closeOnEscape?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  id: '',
   description: '',
   placement: 'right',
   closeOnOverlay: true,
@@ -27,7 +31,9 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const yokConfig = useYokConfig()
 const panelRef = ref<HTMLElement | null>(null)
+const teleportTarget = useYokTeleportTarget()
 
 function closeFromOverlay() {
   if (props.closeOnOverlay) {
@@ -36,6 +42,7 @@ function closeFromOverlay() {
 }
 
 const { layerStyle } = useOverlayA11y({
+  zIndexToken: 'drawer',
   open: toRef(props, 'open'),
   container: panelRef,
   closeOnEscape: toRef(props, 'closeOnEscape'),
@@ -44,11 +51,19 @@ const { layerStyle } = useOverlayA11y({
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport :to="teleportTarget ?? 'body'" :disabled="!teleportTarget">
     <Transition name="yok-drawer-layer">
       <div v-if="open" class="yok-drawer" :class="`yok-drawer--${placement}`" :style="layerStyle">
-        <button class="yok-drawer__overlay" type="button" aria-label="Close drawer" @click="closeFromOverlay" />
-        <aside ref="panelRef" class="yok-drawer__panel" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1">
+        <button class="yok-drawer__overlay" type="button" :aria-label="yokConfig.t('drawer.close')" @click="closeFromOverlay" />
+        <aside
+          :id="id || undefined"
+          ref="panelRef"
+          class="yok-drawer__panel"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="title"
+          tabindex="-1"
+        >
           <header class="yok-drawer__header">
             <div>
               <h2>{{ title }}</h2>
@@ -57,7 +72,7 @@ const { layerStyle } = useOverlayA11y({
             <button
               class="yok-drawer__close yok-focus-ring"
               type="button"
-              aria-label="Close drawer"
+              :aria-label="yokConfig.t('drawer.close')"
               data-drawer-close
               @click="$emit('close')"
             >
@@ -107,7 +122,8 @@ const { layerStyle } = useOverlayA11y({
   width: min(420px, calc(100vw - 28px));
   height: 100%;
   border-left: 1px solid var(--yok-color-border);
-  background: var(--yok-color-surface);
+  background-color: var(--yok-color-surface);
+  background-image: var(--yok-semantic-surface-image, none);
   box-shadow: -20px 0 70px rgba(37, 48, 45, 0.16);
 }
 
@@ -148,6 +164,7 @@ const { layerStyle } = useOverlayA11y({
 
 .yok-drawer__close {
   display: grid;
+  flex: 0 0 34px;
   width: 34px;
   height: 34px;
   place-items: center;
@@ -163,10 +180,26 @@ const { layerStyle } = useOverlayA11y({
 .yok-drawer__body {
   min-width: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: var(--yok-space-5);
 }
 
 .yok-drawer__footer {
   border-top: 1px solid var(--yok-color-border);
+}
+
+.yok-drawer--bottom {
+  align-items: flex-end;
+}
+
+.yok-drawer--bottom .yok-drawer__panel {
+  width: 100%;
+  height: auto;
+  max-height: min(84vh, 760px);
+  max-height: min(84dvh, 760px);
+  padding-bottom: env(safe-area-inset-bottom);
+  border: 0;
+  border-top: 1px solid var(--yok-color-border);
+  border-radius: var(--yok-radius-lg) var(--yok-radius-lg) 0 0;
 }
 </style>

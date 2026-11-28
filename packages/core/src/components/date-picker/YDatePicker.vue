@@ -46,7 +46,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
   ariaLabel: '',
   ariaDescribedby: '',
-  placeholder: 'Select date',
+  placeholder: '',
   disabled: false,
   clearable: true,
   disabledDate: undefined,
@@ -80,6 +80,7 @@ const describedBy = computed(() => [props.ariaDescribedby, props.error ? errorId
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const resolvedDensity = computed(() => yokConfig.density.value)
 const resolvedLocale = computed(() => props.locale ?? yokConfig.locale.value)
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('datePicker.placeholder'))
 const monthLabel = computed(() => getMonthLabel(visibleMonth.value, resolvedLocale.value))
 const weekdayLabels = computed(() => getWeekdayLabels(resolvedLocale.value))
 const cells = computed(() => createCalendarCells({
@@ -91,6 +92,7 @@ const formattedValue = computed(() => props.modelValue)
 const { floatingStyles } = useFloatingLayer(controlRef, panelRef, {
   open,
   placement: computed(() => 'bottom-start'),
+  fitAvailableHeight: true,
   offset: 8
 })
 const resolvedShortcuts = computed(() => props.shortcuts.map((shortcut) => {
@@ -141,16 +143,16 @@ function openPanel() {
   focusActiveCell()
 }
 
-function closePanel() {
+function closePanel(restoreFocus = true) {
   open.value = false
-  inputRef.value?.focus()
+  if (restoreFocus) inputRef.value?.focus()
 }
 
 const { layerStyle } = useDismissableLayer({
   open,
   reference: controlRef,
   floating: panelRef,
-  onDismiss: closePanel
+  onDismiss: event => closePanel(event.type === 'keydown')
 })
 
 function togglePanel() {
@@ -225,6 +227,7 @@ function handleInputKeydown(event: KeyboardEvent) {
 }
 
 function handleCalendarKeydown(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229) return
   const keyMap: Record<string, number> = {
     ArrowLeft: -1,
     ArrowRight: 1,
@@ -294,7 +297,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         type="text"
         readonly
         :value="formattedValue"
-        :placeholder="placeholder"
+        :placeholder="resolvedPlaceholder"
         :disabled="disabled"
         :aria-label="ariaLabel || undefined"
         :aria-describedby="describedBy"
@@ -309,7 +312,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         class="yok-date-picker__trigger yok-focus-ring"
         type="button"
         :disabled="disabled"
-        :aria-label="open ? 'Close calendar' : 'Open calendar'"
+        :aria-label="yokConfig.t(open ? 'datePicker.close' : 'datePicker.open')"
         @click="togglePanel"
       >
         <YInternalIcon name="calendar" />
@@ -319,7 +322,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         class="yok-date-picker__clear yok-focus-ring"
         type="button"
         :disabled="disabled"
-        aria-label="Clear date"
+        :aria-label="yokConfig.t('datePicker.clear')"
         @click="clearValue"
       >
         <YInternalIcon name="close" />
@@ -334,21 +337,21 @@ function handleCalendarKeydown(event: KeyboardEvent) {
         ref="panelRef"
         class="yok-date-picker__panel"
         role="dialog"
-        :aria-label="`${monthLabel} calendar`"
+        :aria-label="yokConfig.t('datePicker.calendar', { month: monthLabel })"
         :style="[floatingStyles, layerStyle]"
         @keydown="handleCalendarKeydown"
       >
         <div class="yok-date-picker__panel-header">
-          <button class="yok-date-picker__nav yok-focus-ring" type="button" aria-label="Previous month" @click="moveMonth(-1)">
+          <button class="yok-date-picker__nav yok-focus-ring" type="button" :aria-label="yokConfig.t('datePicker.previousMonth')" @click="moveMonth(-1)">
             <YInternalIcon name="chevronLeft" />
           </button>
           <strong>{{ monthLabel }}</strong>
-          <button class="yok-date-picker__nav yok-focus-ring" type="button" aria-label="Next month" @click="moveMonth(1)">
+          <button class="yok-date-picker__nav yok-focus-ring" type="button" :aria-label="yokConfig.t('datePicker.nextMonth')" @click="moveMonth(1)">
             <YInternalIcon name="chevronRight" />
           </button>
         </div>
 
-        <div v-if="resolvedShortcuts.length" class="yok-date-picker__shortcuts" role="group" aria-label="Date shortcuts">
+        <div v-if="resolvedShortcuts.length" class="yok-date-picker__shortcuts" role="group" :aria-label="yokConfig.t('datePicker.shortcuts')">
           <button
             v-for="shortcut in resolvedShortcuts"
             :key="`${shortcut.label}-${shortcut.value}`"
@@ -401,7 +404,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
 
 <style scoped>
 .yok-date-picker {
-  --yok-date-picker-input-min-height: 38px;
+  --yok-date-picker-input-min-height: var(--yok-semantic-control-min-height, 38px);
   --yok-date-picker-input-font-size: 14px;
   --yok-date-picker-action-size: 30px;
   --yok-date-picker-action-inset: 4px;
@@ -427,12 +430,7 @@ function handleCalendarKeydown(event: KeyboardEvent) {
   --yok-date-picker-input-padding-end: 82px;
 }
 
-.yok-date-picker--compact {
-  gap: var(--yok-space-1);
-}
-
 .yok-date-picker--compact.yok-date-picker--md {
-  --yok-date-picker-input-min-height: 34px;
   --yok-date-picker-action-size: 26px;
   --yok-date-picker-input-padding-end: 64px;
 }
@@ -511,6 +509,9 @@ function handleCalendarKeydown(event: KeyboardEvent) {
 }
 
 .yok-date-picker__panel {
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: var(--yok-zIndex-floating, 1000);
   display: grid;
   width: min(312px, calc(100vw - 32px));

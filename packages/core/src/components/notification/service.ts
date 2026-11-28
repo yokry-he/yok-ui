@@ -58,7 +58,7 @@ function normalizeOptions(input: NotificationInput, tone?: YNotificationTone): R
     content: raw.content,
     duration: raw.duration ?? DEFAULT_DURATION,
     closable: raw.closable ?? true,
-    closeLabel: raw.closeLabel ?? 'Close notification',
+    closeLabel: raw.closeLabel ?? '',
     placement: raw.placement ?? 'top-right',
     offset: raw.offset ?? DEFAULT_OFFSET
   }

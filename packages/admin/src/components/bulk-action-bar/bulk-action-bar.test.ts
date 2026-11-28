@@ -21,7 +21,7 @@ describe('YBulkActionBar', () => {
     expect(wrapper.attributes('role')).toBe('status')
     expect(wrapper.attributes('aria-live')).toBe('polite')
     expect(wrapper.attributes('aria-label')).toBe('Selected component actions')
-    expect(wrapper.text()).toContain('2 selected')
+    expect(wrapper.text()).toContain('已选择 2 项')
     expect(wrapper.text()).toContain('Archive')
     expect(wrapper.text()).toContain('Approve')
   })

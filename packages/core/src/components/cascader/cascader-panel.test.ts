@@ -49,6 +49,25 @@ function getOptionByText(wrapper: ReturnType<typeof mount>, text: string) {
 }
 
 describe('YCascaderPanel', () => {
+  it('uses the active locale for panel, level, selection and empty labels', () => {
+    const wrapper = mount(YCascaderPanel, {
+      props: {
+        options,
+        modelValue: ['core', 'form', 'cascader']
+      }
+    })
+
+    expect(wrapper.attributes('aria-label')).toBe('级联选择面板')
+    expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('第 1 级')
+    expect(wrapper.text()).toContain('已选择：Core / Form / Cascader')
+
+    const empty = mount(YCascaderPanel, {
+      props: { options: [] }
+    })
+
+    expect(empty.get('[role="status"]').text()).toBe('暂无级联选项')
+  })
+
   it('renders columns and emits a leaf selection', async () => {
     const wrapper = mount(YCascaderPanel, {
       props: {
@@ -59,7 +78,7 @@ describe('YCascaderPanel', () => {
 
     expect(wrapper.classes()).toContain('yok-cascader-panel')
     expect(wrapper.findAll('[role="listbox"]')).toHaveLength(3)
-    expect(wrapper.text()).toContain('Selected: Core / Form / Cascader')
+    expect(wrapper.text()).toContain('已选择：Core / Form / Cascader')
 
     await getOptionByText(wrapper, 'Admin').trigger('click')
     await nextTick()
@@ -130,7 +149,7 @@ describe('YCascaderPanel', () => {
     expect(wrapper.emitted('loadError')?.[0]?.[0]).toMatchObject({
       option: { value: 'broken', label: 'Broken' }
     })
-    expect(wrapper.text()).toContain('Failed to load Broken')
+    expect(wrapper.text()).toContain('Broken 加载失败')
   })
 
   it('supports keyboard navigation and empty state', async () => {

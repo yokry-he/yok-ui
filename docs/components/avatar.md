@@ -22,18 +22,18 @@ const code = `<YAvatar name="Yok UI" />
 </YAvatarGroup>`
 </script>
 
-# Avatar
+# 头像 Avatar / 头像组 Avatar Group
 
 Avatar 用于展示用户、团队、项目或对象身份。没有图片时会从 `name` 自动生成 initials fallback，保证列表和详情页不出现空洞占位。
 
-::: tip TIP
+::: tip 提示 TIP
 `YAvatar` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Fallback initials {#avatar-fallback-initials}
+## 回退展示 Fallback initials {#avatar-fallback-initials}
 
 <DocDemo
-  title="Fallback initials"
+  title="回退展示 Fallback initials"
   description="头像固定宽高并禁止压缩，适合工具栏、表格单元格和资料卡。"
   :code="code"
   :setup="setup"
@@ -55,10 +55,10 @@ Avatar 用于展示用户、团队、项目或对象身份。没有图片时会�
   </div>
 </DocDemo>
 
-## Avatar Group {#avatar-avatar-group}
+## 头像组 Avatar Group {#avatar-avatar-group}
 
 <DocDemo
-  title="Collapsed team"
+  title="折叠团队头像 Collapsed team"
   description="头像组用于项目成员、审批人和多人协作场景。超出数量会折叠成 +N，避免工具栏和表格单元格被挤压。"
   :code="code"
   :setup="setup"
@@ -71,20 +71,20 @@ Avatar 用于展示用户、团队、项目或对象身份。没有图片时会�
   </YAvatarGroup>
 </DocDemo>
 
-## Usage notes {#avatar-usage-notes}
+## 使用说明 Usage notes {#avatar-usage-notes}
 
 - 图片头像支持 `src`、`srcSet`、`alt` 和 `fit`，其中 `fit` 对应原生 `object-fit`，用于处理不同裁切比例的照片。
 - 图片加载失败时会触发 `error` 事件，并回退到 initials 或默认插槽内容，避免列表里出现破图。
 - 自定义图标或品牌缩写时使用默认插槽，并通过 `label` 提供可访问名称。
 - 多人协作场景使用 `YAvatarGroup`，通过 `max` 控制展示数量，通过 `total` 表示已知总人数。
 
-## Avatar API {#avatar-api}
+## 接口说明 Avatar API {#avatar-api}
 
 <ComponentApiSection name="YAvatar" />
 
 <ComponentApiSection name="YAvatarGroup" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 图片头像使用 `alt` 或 `name` 作为替代文本。
 - 非图片头像会在根节点上设置 `role="img"` 和可访问名称，名称优先级为 `label > alt > name`。

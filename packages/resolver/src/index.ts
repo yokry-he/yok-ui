@@ -4,16 +4,18 @@ export type YokUiPackageName =
   | '@yok-ui/admin'
   | '@yok-ui/brand'
 
+export type YokUiComponentImport = `${YokUiPackageName}/${string}`
+
 export interface YokUiResolverOptions {
-  importStyle?: boolean | 'css'
+  importStyle?: boolean | 'css' | 'component' | 'package'
   packages?: YokUiPackageName[]
   exclude?: string[]
 }
 
 export interface YokUiResolverResult {
   name: string
-  from: YokUiPackageName
-  sideEffects?: string
+  from: YokUiComponentImport
+  sideEffects?: string | string[]
 }
 
 export type YokUiComponentResolver = (name: string) => YokUiResolverResult | undefined
@@ -44,6 +46,7 @@ export const yokUiComponentPackages = {
   YCard: '@yok-ui/core',
   YCheckTag: '@yok-ui/core',
   YCheckbox: '@yok-ui/core',
+  YCheckboxGroup: '@yok-ui/core',
   YCollapse: '@yok-ui/core',
   YColorPicker: '@yok-ui/core',
   YColorPickerPanel: '@yok-ui/core',
@@ -159,6 +162,96 @@ export const yokUiComponentPackages = {
 
 export type YokUiComponentName = keyof typeof yokUiComponentPackages
 
+const componentSubpathOverrides: Partial<Record<YokUiComponentName, string>> = {
+  YAside: 'layout',
+  YAvatarGroup: 'avatar',
+  YBadge: 'tag',
+  YButtonGroup: 'button',
+  YCascaderPanel: 'cascader',
+  YCheckTag: 'tag',
+  YCheckboxGroup: 'checkbox',
+  YCol: 'grid',
+  YColorPickerPanel: 'color-picker',
+  YCountdown: 'statistic',
+  YDatePickerPanel: 'date-picker',
+  YDateRangePicker: 'date-picker',
+  YFloatButtonGroup: 'float-button',
+  YFooter: 'layout',
+  YHeader: 'layout',
+  YIconButton: 'button',
+  YMain: 'layout',
+  YRadioGroup: 'radio',
+  YRow: 'grid',
+  YSavedViewManager: 'saved-views',
+  YVirtualTable: 'table',
+  YVirtualTree: 'tree'
+}
+
+function componentNameToSubpath(name: YokUiComponentName) {
+  return name
+    .slice(1)
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase()
+}
+
+export const yokUiComponentSubpaths = Object.fromEntries(
+  (Object.keys(yokUiComponentPackages) as YokUiComponentName[]).map((name) => [
+    name,
+    componentSubpathOverrides[name] ?? componentNameToSubpath(name)
+  ])
+) as Record<YokUiComponentName, string>
+
+export const yokUiComponentStyleDependencies: Partial<
+  Record<YokUiComponentName, YokUiComponentName[]>
+> = {
+  YCopyButton: ['YButton'],
+  YBrandHero: ['YButton', 'YTag'],
+  YProfileCard: ['YTag'],
+  YApprovalCommentBox: ['YButton', 'YTag', 'YTextarea'],
+  YDataTable: ['YTable', 'YPagination'],
+  YDataToolbar: ['YBadge'],
+  YFieldArray: ['YButton'],
+  YMetricCard: ['YTag'],
+  YPageHeader: ['YTag'],
+  YResourcePage: ['YDrawer'],
+  YReviewWorkflow: ['YButton', 'YTag'],
+  YSavedViewManager: ['YBadge', 'YButton', 'YCheckbox', 'YInput', 'YTextarea'],
+  YSavedViews: ['YBadge'],
+  YSchemaForm: [
+    'YButton',
+    'YForm',
+    'YFormItem',
+    'YFormSummary',
+    'YInput',
+    'YSelect',
+    'YSwitch',
+    'YTextarea'
+  ],
+  YSearchForm: ['YButton', 'YDatePicker', 'YDateRangePicker', 'YInput', 'YSelect'],
+  YSearchPanel: ['YButton', 'YInput', 'YSelect'],
+  YStatusTimeline: ['YTag']
+}
+
+export const yokUiComponentStyles = Object.fromEntries(
+  (Object.keys(yokUiComponentPackages) as YokUiComponentName[]).map((name) => {
+    const packageName = yokUiComponentPackages[name]
+    const componentStyle = `${packageName}/${yokUiComponentSubpaths[name]}/style.css`
+    const dependencyStyles = (yokUiComponentStyleDependencies[name] ?? []).map(
+      (dependencyName) => `@yok-ui/core/${yokUiComponentSubpaths[dependencyName]}/style.css`
+    )
+
+    return [
+      name,
+      Array.from(new Set([
+        '@yok-ui/core/styles/base.css',
+        ...dependencyStyles,
+        componentStyle
+      ]))
+    ]
+  })
+) as Record<YokUiComponentName, string[]>
+
 function isYokUiComponentName(name: string): name is YokUiComponentName {
   return Object.prototype.hasOwnProperty.call(yokUiComponentPackages, name)
 }
@@ -184,10 +277,15 @@ export function YokUiResolver(options: YokUiResolverOptions = {}): YokUiComponen
       return undefined
     }
 
+    const usePackageStyle = options.importStyle === 'package'
+    const sideEffects = usePackageStyle
+      ? yokUiPackageStyles[packageName]
+      : yokUiComponentStyles[name]
+
     return {
       name,
-      from: packageName,
-      ...(options.importStyle === false ? {} : { sideEffects: yokUiPackageStyles[packageName] })
+      from: `${packageName}/${yokUiComponentSubpaths[name]}`,
+      ...(options.importStyle === false ? {} : { sideEffects })
     }
   }
 }

@@ -1,0 +1,3448 @@
+{
+  "version": 3,
+  "allowedVariables": {
+    "canonical": [
+      "--yok-components-button-primary-image",
+      "--yok-components-button-primary-shadow",
+      "--yok-components-tag-neutral-background",
+      "--yok-components-tag-neutral-text",
+      "--yok-components-tooltip-background",
+      "--yok-components-tooltip-text",
+      "--yok-docs-content-max-width",
+      "--yok-docs-grid-color",
+      "--yok-docs-sidebar-width",
+      "--yok-docs-toc-width",
+      "--yok-primitive-border-width",
+      "--yok-primitive-color-accent-blue",
+      "--yok-primitive-color-accent-pink",
+      "--yok-primitive-color-accent-yellow",
+      "--yok-primitive-color-brand-500",
+      "--yok-primitive-color-brand-600",
+      "--yok-primitive-color-brand-700",
+      "--yok-primitive-color-brand-soft",
+      "--yok-primitive-color-neutral-border",
+      "--yok-primitive-color-neutral-muted",
+      "--yok-primitive-color-neutral-muted-text",
+      "--yok-primitive-color-neutral-page",
+      "--yok-primitive-color-neutral-raised",
+      "--yok-primitive-color-neutral-surface",
+      "--yok-primitive-color-neutral-text",
+      "--yok-primitive-color-status-danger",
+      "--yok-primitive-color-status-info",
+      "--yok-primitive-color-status-success",
+      "--yok-primitive-color-status-warning",
+      "--yok-primitive-motion-distance-brand",
+      "--yok-primitive-motion-distance-feedback",
+      "--yok-primitive-motion-duration-brand",
+      "--yok-primitive-motion-duration-fast",
+      "--yok-primitive-motion-duration-feedback",
+      "--yok-primitive-motion-duration-normal",
+      "--yok-primitive-motion-duration-slow",
+      "--yok-primitive-motion-easing-expressive",
+      "--yok-primitive-motion-easing-standard",
+      "--yok-primitive-motion-transition-fast",
+      "--yok-primitive-motion-transition-normal",
+      "--yok-primitive-radius-card",
+      "--yok-primitive-radius-control",
+      "--yok-primitive-radius-lg",
+      "--yok-primitive-radius-md",
+      "--yok-primitive-radius-round",
+      "--yok-primitive-radius-sm",
+      "--yok-primitive-radius-xl",
+      "--yok-primitive-radius-xs",
+      "--yok-primitive-shadow-overlay",
+      "--yok-primitive-shadow-raised",
+      "--yok-primitive-size-control-height",
+      "--yok-primitive-size-icon",
+      "--yok-primitive-size-touch-target",
+      "--yok-primitive-spacing-1",
+      "--yok-primitive-spacing-2",
+      "--yok-primitive-spacing-3",
+      "--yok-primitive-spacing-4",
+      "--yok-primitive-spacing-5",
+      "--yok-primitive-spacing-6",
+      "--yok-primitive-spacing-control-inline",
+      "--yok-primitive-spacing-page-section",
+      "--yok-primitive-spacing-unit",
+      "--yok-primitive-typography-font-family",
+      "--yok-primitive-typography-font-size-body",
+      "--yok-primitive-typography-font-size-caption",
+      "--yok-primitive-typography-font-size-display",
+      "--yok-primitive-typography-font-size-title",
+      "--yok-primitive-typography-font-weight-medium",
+      "--yok-primitive-typography-font-weight-regular",
+      "--yok-primitive-typography-font-weight-strong",
+      "--yok-primitive-typography-line-height-body",
+      "--yok-primitive-typography-line-height-compact",
+      "--yok-primitive-typography-line-height-reading",
+      "--yok-primitive-z-index-drawer",
+      "--yok-primitive-z-index-dropdown",
+      "--yok-primitive-z-index-floating",
+      "--yok-primitive-z-index-modal",
+      "--yok-primitive-z-index-sticky",
+      "--yok-primitive-z-index-toast",
+      "--yok-primitive-z-index-tooltip",
+      "--yok-semantic-action-primary-active",
+      "--yok-semantic-action-primary-default",
+      "--yok-semantic-action-primary-hover",
+      "--yok-semantic-action-primary-text",
+      "--yok-semantic-action-secondary-background",
+      "--yok-semantic-action-secondary-text",
+      "--yok-semantic-action-selected-background",
+      "--yok-semantic-action-selected-image",
+      "--yok-semantic-action-selected-text",
+      "--yok-semantic-border-default",
+      "--yok-semantic-border-width",
+      "--yok-semantic-code-background",
+      "--yok-semantic-code-text",
+      "--yok-semantic-control-inline-padding",
+      "--yok-semantic-control-min-height",
+      "--yok-semantic-control-radius",
+      "--yok-semantic-focus-halo",
+      "--yok-semantic-focus-ring-color",
+      "--yok-semantic-focus-ring-offset",
+      "--yok-semantic-focus-ring-width",
+      "--yok-semantic-page-background",
+      "--yok-semantic-page-image",
+      "--yok-semantic-page-section-gap",
+      "--yok-semantic-status-danger",
+      "--yok-semantic-status-info",
+      "--yok-semantic-status-success",
+      "--yok-semantic-status-warning",
+      "--yok-semantic-surface-default",
+      "--yok-semantic-surface-image",
+      "--yok-semantic-surface-muted",
+      "--yok-semantic-surface-raised",
+      "--yok-semantic-text-inverse",
+      "--yok-semantic-text-link",
+      "--yok-semantic-text-muted",
+      "--yok-semantic-text-primary"
+    ],
+    "legacy": [
+      "--yok-color-accent-blue",
+      "--yok-color-accent-pink",
+      "--yok-color-accent-yellow",
+      "--yok-color-accentBlue",
+      "--yok-color-accentPink",
+      "--yok-color-accentYellow",
+      "--yok-color-border",
+      "--yok-color-danger",
+      "--yok-color-primary",
+      "--yok-color-primary-soft",
+      "--yok-color-primarySoft",
+      "--yok-color-success",
+      "--yok-color-surface",
+      "--yok-color-surface-muted",
+      "--yok-color-surfaceMuted",
+      "--yok-color-text",
+      "--yok-color-text-muted",
+      "--yok-color-textMuted",
+      "--yok-color-warning",
+      "--yok-motion-fast",
+      "--yok-motion-normal",
+      "--yok-radius-lg",
+      "--yok-radius-md",
+      "--yok-radius-sm",
+      "--yok-radius-xl",
+      "--yok-radius-xs",
+      "--yok-shadow-pop",
+      "--yok-shadow-soft",
+      "--yok-space-1",
+      "--yok-space-2",
+      "--yok-space-3",
+      "--yok-space-4",
+      "--yok-space-5",
+      "--yok-space-6",
+      "--yok-z-index-drawer",
+      "--yok-z-index-floating",
+      "--yok-z-index-modal",
+      "--yok-z-index-toast",
+      "--yok-z-index-tooltip",
+      "--yok-zIndex-drawer",
+      "--yok-zIndex-floating",
+      "--yok-zIndex-modal",
+      "--yok-zIndex-toast",
+      "--yok-zIndex-tooltip"
+    ],
+    "explicit": [
+      "--yok-affix-offset",
+      "--yok-affix-z-index",
+      "--yok-anchor-marker-width",
+      "--yok-avatar-group-spacing",
+      "--yok-badge-offset-x",
+      "--yok-badge-offset-y",
+      "--yok-button-circle-size",
+      "--yok-button-custom-color",
+      "--yok-button-custom-contrast",
+      "--yok-carousel-height",
+      "--yok-cascader-action-inset",
+      "--yok-cascader-action-size",
+      "--yok-cascader-input-font-size",
+      "--yok-cascader-input-min-height",
+      "--yok-cascader-input-padding-end",
+      "--yok-cascader-option-min-height",
+      "--yok-cascader-panel-column-max-height",
+      "--yok-cascader-panel-column-min-width",
+      "--yok-cascader-panel-option-min-height",
+      "--yok-check-tag-color",
+      "--yok-col-current-offset",
+      "--yok-col-current-order",
+      "--yok-col-current-pull",
+      "--yok-col-current-push",
+      "--yok-col-current-span",
+      "--yok-col-offset-base",
+      "--yok-col-offset-lg",
+      "--yok-col-offset-md",
+      "--yok-col-offset-sm",
+      "--yok-col-offset-xl",
+      "--yok-col-offset-xs",
+      "--yok-col-offset-xxl",
+      "--yok-col-order-base",
+      "--yok-col-order-lg",
+      "--yok-col-order-md",
+      "--yok-col-order-sm",
+      "--yok-col-order-xl",
+      "--yok-col-order-xs",
+      "--yok-col-order-xxl",
+      "--yok-col-pull-base",
+      "--yok-col-pull-lg",
+      "--yok-col-pull-md",
+      "--yok-col-pull-sm",
+      "--yok-col-pull-xl",
+      "--yok-col-pull-xs",
+      "--yok-col-pull-xxl",
+      "--yok-col-push-base",
+      "--yok-col-push-lg",
+      "--yok-col-push-md",
+      "--yok-col-push-sm",
+      "--yok-col-push-xl",
+      "--yok-col-push-xs",
+      "--yok-col-push-xxl",
+      "--yok-col-span-base",
+      "--yok-col-span-lg",
+      "--yok-col-span-md",
+      "--yok-col-span-sm",
+      "--yok-col-span-xl",
+      "--yok-col-span-xs",
+      "--yok-col-span-xxl",
+      "--yok-color-background",
+      "--yok-color-bg-soft",
+      "--yok-color-border-strong",
+      "--yok-color-borderSoft",
+      "--yok-color-danger-50",
+      "--yok-color-danger-700",
+      "--yok-color-dangerSoft",
+      "--yok-color-info",
+      "--yok-color-muted",
+      "--yok-color-onPrimary",
+      "--yok-color-picker-font-size",
+      "--yok-color-picker-panel-preset",
+      "--yok-color-picker-panel-value",
+      "--yok-color-picker-preset",
+      "--yok-color-picker-swatch-width",
+      "--yok-color-picker-text-min-height",
+      "--yok-color-picker-trigger-height",
+      "--yok-color-picker-value",
+      "--yok-color-primaryContrast",
+      "--yok-color-primaryHover",
+      "--yok-color-primaryText",
+      "--yok-color-surfaceSoft",
+      "--yok-color-text-secondary",
+      "--yok-countdown-accent",
+      "--yok-countdown-soft",
+      "--yok-date-picker-action-inset",
+      "--yok-date-picker-action-size",
+      "--yok-date-picker-input-font-size",
+      "--yok-date-picker-input-min-height",
+      "--yok-date-picker-input-padding-end",
+      "--yok-date-range-action-inset",
+      "--yok-date-range-action-size",
+      "--yok-date-range-input-font-size",
+      "--yok-date-range-input-min-height",
+      "--yok-date-range-input-padding-end",
+      "--yok-date-time-picker-action-inset",
+      "--yok-date-time-picker-action-size",
+      "--yok-date-time-picker-input-font-size",
+      "--yok-date-time-picker-input-min-height",
+      "--yok-date-time-picker-input-padding-end",
+      "--yok-descriptions-column",
+      "--yok-descriptions-span",
+      "--yok-filter-tab-accent",
+      "--yok-filter-tab-soft",
+      "--yok-flex-align",
+      "--yok-flex-gap-column",
+      "--yok-flex-gap-row",
+      "--yok-flex-justify",
+      "--yok-float-button-bottom",
+      "--yok-float-button-gap",
+      "--yok-float-button-right",
+      "--yok-floating-reference-width",
+      "--yok-floating-viewport-inline-size",
+      "--yok-font-family",
+      "--yok-font-size-md",
+      "--yok-font-size-sm",
+      "--yok-font-size-xs",
+      "--yok-form-label-width",
+      "--yok-icon-size",
+      "--yok-image-fit",
+      "--yok-image-height",
+      "--yok-image-radius",
+      "--yok-image-width",
+      "--yok-layer-transform-origin",
+      "--yok-layout-aside-width",
+      "--yok-layout-footer-height",
+      "--yok-layout-header-height",
+      "--yok-link-color",
+      "--yok-list-columns",
+      "--yok-loading-color",
+      "--yok-loading-spinner-size",
+      "--yok-menu-level",
+      "--yok-motion-duration-fast",
+      "--yok-motion-ease",
+      "--yok-popover-panel-width",
+      "--yok-progress-color",
+      "--yok-progress-value",
+      "--yok-qr-background",
+      "--yok-qr-foreground",
+      "--yok-qr-size",
+      "--yok-radius-full",
+      "--yok-radius-pill",
+      "--yok-rate-font-size",
+      "--yok-rate-icon-size",
+      "--yok-rate-item-size",
+      "--yok-resource-page-surface",
+      "--yok-result-accent",
+      "--yok-result-soft",
+      "--yok-row-align",
+      "--yok-row-gutter-x",
+      "--yok-row-gutter-x-lg",
+      "--yok-row-gutter-x-md",
+      "--yok-row-gutter-x-sm",
+      "--yok-row-gutter-x-xl",
+      "--yok-row-gutter-x-xs",
+      "--yok-row-gutter-x-xxl",
+      "--yok-row-gutter-y",
+      "--yok-row-gutter-y-lg",
+      "--yok-row-gutter-y-md",
+      "--yok-row-gutter-y-sm",
+      "--yok-row-gutter-y-xl",
+      "--yok-row-gutter-y-xs",
+      "--yok-row-gutter-y-xxl",
+      "--yok-row-justify",
+      "--yok-scrollbar-height",
+      "--yok-scrollbar-max-height",
+      "--yok-scrollbar-min-height",
+      "--yok-select-control-min-height",
+      "--yok-select-control-padding-block",
+      "--yok-select-control-padding-inline",
+      "--yok-select-font-size",
+      "--yok-select-option-min-height",
+      "--yok-shadow-lg",
+      "--yok-shadow-md",
+      "--yok-shadow-sm",
+      "--yok-shadow-xs",
+      "--yok-skeleton-base",
+      "--yok-skeleton-height",
+      "--yok-skeleton-row-ratio",
+      "--yok-skeleton-sheen",
+      "--yok-skeleton-width",
+      "--yok-slider-fill-end",
+      "--yok-slider-fill-start",
+      "--yok-slider-height",
+      "--yok-space-8",
+      "--yok-space-gap-column",
+      "--yok-space-gap-row",
+      "--yok-splitter-height",
+      "--yok-splitter-template",
+      "--yok-statistic-accent",
+      "--yok-statistic-soft",
+      "--yok-status-timeline-accent",
+      "--yok-status-timeline-soft",
+      "--yok-table-min-width",
+      "--yok-text-color",
+      "--yok-text-line-clamp",
+      "--yok-text-size",
+      "--yok-time-picker-action-inset",
+      "--yok-time-picker-action-size",
+      "--yok-time-picker-input-font-size",
+      "--yok-time-picker-input-min-height",
+      "--yok-time-picker-input-padding-end",
+      "--yok-time-select-font-size",
+      "--yok-timeline-accent",
+      "--yok-timeline-soft",
+      "--yok-tooltip-delay",
+      "--yok-tooltip-hide-delay",
+      "--yok-tree-level",
+      "--yok-tree-select-control-min-height",
+      "--yok-tree-select-control-padding-inline",
+      "--yok-tree-select-font-size",
+      "--yok-tree-select-level",
+      "--yok-tree-select-option-min-height",
+      "--yok-virtual-table-border-color",
+      "--yok-virtual-tree-border-color",
+      "--yok-virtual-tree-shadow",
+      "--yok-zIndex-popover"
+    ]
+  },
+  "rawColors": [
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/approval-comment-box/YApprovalCommentBox.vue",
+      "line": 275,
+      "column": 60
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/approval-comment-box/YApprovalCommentBox.vue",
+      "line": 276,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/bulk-action-bar/YBulkActionBar.vue",
+      "line": 148,
+      "column": 78
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/bulk-action-bar/YBulkActionBar.vue",
+      "line": 153,
+      "column": 73
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/bulk-action-bar/YBulkActionBar.vue",
+      "line": 167,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/bulk-action-bar/YBulkActionBar.vue",
+      "line": 223,
+      "column": 17
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/bulk-action-bar/YBulkActionBar.vue",
+      "line": 224,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/bulk-action-bar/YBulkActionBar.vue",
+      "line": 229,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/bulk-action-menu/YBulkActionMenu.vue",
+      "line": 307,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/crud-layout/YCrudLayout.vue",
+      "line": 100,
+      "column": 65
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/crud-layout/YCrudLayout.vue",
+      "line": 103,
+      "column": 74
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/crud-layout/YCrudLayout.vue",
+      "line": 103,
+      "column": 92
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/data-table/YDataTable.vue",
+      "line": 1034,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/filter-tabs/YFilterTabs.vue",
+      "line": 144,
+      "column": 65
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/admin/src/components/filter-tabs/YFilterTabs.vue",
+      "line": 147,
+      "column": 74
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/filter-tabs/YFilterTabs.vue",
+      "line": 155,
+      "column": 75
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/filter-tabs/YFilterTabs.vue",
+      "line": 163,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/filter-tabs/YFilterTabs.vue",
+      "line": 165,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/admin/src/components/filter-tabs/YFilterTabs.vue",
+      "line": 188,
+      "column": 66
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/filter-tabs/YFilterTabs.vue",
+      "line": 190,
+      "column": 76
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/filter-tabs/YFilterTabs.vue",
+      "line": 236,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/review-workflow/YReviewWorkflow.vue",
+      "line": 180,
+      "column": 60
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/review-workflow/YReviewWorkflow.vue",
+      "line": 181,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViewManager.vue",
+      "line": 366,
+      "column": 65
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/admin/src/components/saved-views/YSavedViewManager.vue",
+      "line": 373,
+      "column": 62
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViewManager.vue",
+      "line": 386,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViewManager.vue",
+      "line": 439,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViews.vue",
+      "line": 179,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViews.vue",
+      "line": 190,
+      "column": 60
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViews.vue",
+      "line": 220,
+      "column": 65
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViews.vue",
+      "line": 236,
+      "column": 60
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/admin/src/components/saved-views/YSavedViews.vue",
+      "line": 240,
+      "column": 62
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViews.vue",
+      "line": 242,
+      "column": 74
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/saved-views/YSavedViews.vue",
+      "line": 242,
+      "column": 92
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/search-form/YSearchForm.vue",
+      "line": 365,
+      "column": 60
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/search-form/YSearchForm.vue",
+      "line": 366,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/status-timeline/YStatusTimeline.vue",
+      "line": 112,
+      "column": 85
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/status-timeline/YStatusTimeline.vue",
+      "line": 138,
+      "column": 59
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/status-timeline/YStatusTimeline.vue",
+      "line": 164,
+      "column": 65
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/status-timeline/YStatusTimeline.vue",
+      "line": 167,
+      "column": 62
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/admin/src/components/status-timeline/YStatusTimeline.vue",
+      "line": 234,
+      "column": 71
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/admin/src/components/status-timeline/YStatusTimeline.vue",
+      "line": 235,
+      "column": 81
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/brand/src/components/brand-hero/YBrandHero.vue",
+      "line": 60,
+      "column": 82
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/brand/src/components/brand-hero/YBrandHero.vue",
+      "line": 60,
+      "column": 94
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/alert/YAlert.vue",
+      "line": 123,
+      "column": 52
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/alert/YAlert.vue",
+      "line": 173,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/alert/YAlert.vue",
+      "line": 211,
+      "column": 17
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/anchor/YAnchor.vue",
+      "line": 341,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/autocomplete/YAutocomplete.vue",
+      "line": 441,
+      "column": 71
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/autocomplete/YAutocomplete.vue",
+      "line": 454,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/autocomplete/YAutocomplete.vue",
+      "line": 470,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/autocomplete/YAutocomplete.vue",
+      "line": 478,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/autocomplete/YAutocomplete.vue",
+      "line": 540,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/avatar/YAvatar.vue",
+      "line": 154,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/avatar/YAvatar.vue",
+      "line": 159,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/avatar/YAvatar.vue",
+      "line": 164,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/breadcrumb/YBreadcrumb.vue",
+      "line": 139,
+      "column": 61
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/button/YButton.vue",
+      "line": 197,
+      "column": 21
+    },
+    {
+      "kind": "raw-color-fallback",
+      "value": "white",
+      "file": "packages/core/src/components/button/YButton.vue",
+      "line": 247,
+      "column": 50
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/button/YButton.vue",
+      "line": 287,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/button/YButton.vue",
+      "line": 288,
+      "column": 17
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/button/YButton.vue",
+      "line": 292,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/button/YButton.vue",
+      "line": 317,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/button/YButton.vue",
+      "line": 318,
+      "column": 17
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/button/YButton.vue",
+      "line": 421,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/carousel/YCarousel.vue",
+      "line": 323,
+      "column": 89
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/carousel/YCarousel.vue",
+      "line": 323,
+      "column": 103
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/carousel/YCarousel.vue",
+      "line": 338,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/carousel/YCarousel.vue",
+      "line": 342,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/carousel/YCarousel.vue",
+      "line": 346,
+      "column": 62
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/carousel/YCarousel.vue",
+      "line": 399,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/carousel/YCarousel.vue",
+      "line": 447,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/cascader/YCascader.vue",
+      "line": 699,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/cascader/YCascader.vue",
+      "line": 792,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/cascader/YCascaderPanel.vue",
+      "line": 517,
+      "column": 15
+    },
+    {
+      "kind": "raw-color-fallback",
+      "value": "white",
+      "file": "packages/core/src/components/checkbox/YCheckbox.vue",
+      "line": 104,
+      "column": 50
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/collapse/YCollapse.vue",
+      "line": 99,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 307,
+      "column": 76
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 307,
+      "column": 94
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 308,
+      "column": 77
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 308,
+      "column": 95
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 309,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 309,
+      "column": 93
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 310,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 310,
+      "column": 94
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 328,
+      "column": 77
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 401,
+      "column": 77
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 407,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPicker.vue",
+      "line": 408,
+      "column": 67
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 272,
+      "column": 76
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 272,
+      "column": 94
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 273,
+      "column": 77
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 273,
+      "column": 95
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 274,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 274,
+      "column": 93
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 275,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 275,
+      "column": 94
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 291,
+      "column": 77
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 349,
+      "column": 77
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 355,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/color-picker/YColorPickerPanel.vue",
+      "line": 356,
+      "column": 67
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePicker.vue",
+      "line": 483,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePicker.vue",
+      "line": 661,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePicker.vue",
+      "line": 663,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePicker.vue",
+      "line": 676,
+      "column": 61
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePicker.vue",
+      "line": 680,
+      "column": 66
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePickerPanel.vue",
+      "line": 399,
+      "column": 17
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePickerPanel.vue",
+      "line": 560,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePickerPanel.vue",
+      "line": 562,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDatePickerPanel.vue",
+      "line": 580,
+      "column": 66
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDateRangePicker.vue",
+      "line": 529,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDateRangePicker.vue",
+      "line": 707,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDateRangePicker.vue",
+      "line": 709,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDateRangePicker.vue",
+      "line": 722,
+      "column": 61
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDateRangePicker.vue",
+      "line": 726,
+      "column": 66
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-picker/YDateRangePicker.vue",
+      "line": 730,
+      "column": 68
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-time-picker/YDateTimePicker.vue",
+      "line": 573,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-time-picker/YDateTimePicker.vue",
+      "line": 698,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/date-time-picker/YDateTimePicker.vue",
+      "line": 748,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.32)",
+      "file": "packages/core/src/components/drawer/YDrawer.vue",
+      "line": 114,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.16)",
+      "file": "packages/core/src/components/drawer/YDrawer.vue",
+      "line": 127,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.16)",
+      "file": "packages/core/src/components/drawer/YDrawer.vue",
+      "line": 133,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/dropdown/YDropdown.vue",
+      "line": 388,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/float-button/YFloatButtonGroup.vue",
+      "line": 210,
+      "column": 52
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/form-summary/YFormSummary.vue",
+      "line": 81,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/form-summary/YFormSummary.vue",
+      "line": 90,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 240,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 254,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 260,
+      "column": 71
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 312,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 313,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 315,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 316,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgb(15 23 42 / 72%)",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 347,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgb(255 255 255 / 92%)",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 372,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/image/YImage.vue",
+      "line": 386,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input-number/YInputNumber.vue",
+      "line": 265,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input-otp/YInputOtp.vue",
+      "line": 244,
+      "column": 74
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input-tag/YInputTag.vue",
+      "line": 267,
+      "column": 74
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input-tag/YInputTag.vue",
+      "line": 302,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input-tag/YInputTag.vue",
+      "line": 310,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input-tag/YInputTag.vue",
+      "line": 319,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input/YInput.vue",
+      "line": 191,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input/YInput.vue",
+      "line": 225,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/input/YInput.vue",
+      "line": 247,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/link/YLink.vue",
+      "line": 92,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/list/YList.vue",
+      "line": 215,
+      "column": 76
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/list/YList.vue",
+      "line": 224,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/list/YList.vue",
+      "line": 227,
+      "column": 77
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/list/YList.vue",
+      "line": 227,
+      "column": 91
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/list/YList.vue",
+      "line": 260,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/list/YList.vue",
+      "line": 346,
+      "column": 53
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/list/YList.vue",
+      "line": 348,
+      "column": 53
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/loading/YLoading.vue",
+      "line": 110,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/loading/YLoading.vue",
+      "line": 126,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/loading/YLoading.vue",
+      "line": 134,
+      "column": 70
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/mention/YMention.vue",
+      "line": 548,
+      "column": 71
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/mention/YMention.vue",
+      "line": 571,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/mention/YMention.vue",
+      "line": 579,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/mention/YMention.vue",
+      "line": 636,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/mention/YMention.vue",
+      "line": 660,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/menu/YMenu.vue",
+      "line": 358,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.32)",
+      "file": "packages/core/src/components/message-box/YMessageBox.vue",
+      "line": 237,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/message-box/YMessageBox.vue",
+      "line": 410,
+      "column": 17
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/message-box/YMessageBox.vue",
+      "line": 412,
+      "column": 10
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/message/YMessage.vue",
+      "line": 88,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.36)",
+      "file": "packages/core/src/components/modal/YModal.vue",
+      "line": 96,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/notification/YNotification.vue",
+      "line": 116,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/popconfirm/YPopconfirm.vue",
+      "line": 152,
+      "column": 17
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/popconfirm/YPopconfirm.vue",
+      "line": 154,
+      "column": 10
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/progress/YProgress.vue",
+      "line": 102,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/progress/YProgress.vue",
+      "line": 113,
+      "column": 78
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/progress/YProgress.vue",
+      "line": 150,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/progress/YProgress.vue",
+      "line": 150,
+      "column": 37
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/progress/YProgress.vue",
+      "line": 151,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/progress/YProgress.vue",
+      "line": 153,
+      "column": 78
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/qr-code/YQRCode.vue",
+      "line": 308,
+      "column": 70
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/qr-code/YQRCode.vue",
+      "line": 344,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/qr-code/YQRCode.vue",
+      "line": 351,
+      "column": 70
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/qr-code/YQRCode.vue",
+      "line": 359,
+      "column": 70
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/qr-code/YQRCode.vue",
+      "line": 388,
+      "column": 66
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/rate/YRate.vue",
+      "line": 288,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/result/YResult.vue",
+      "line": 111,
+      "column": 85
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/result/YResult.vue",
+      "line": 111,
+      "column": 99
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/result/YResult.vue",
+      "line": 131,
+      "column": 76
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/scrollbar/YScrollbar.vue",
+      "line": 129,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/scrollbar/YScrollbar.vue",
+      "line": 129,
+      "column": 82
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/scrollbar/YScrollbar.vue",
+      "line": 144,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/scrollbar/YScrollbar.vue",
+      "line": 148,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/scrollbar/YScrollbar.vue",
+      "line": 150,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/scrollbar/YScrollbar.vue",
+      "line": 155,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/segmented/YSegmented.vue",
+      "line": 130,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/select/YSelect.vue",
+      "line": 1017,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/select/YSelect.vue",
+      "line": 1027,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/select/YSelect.vue",
+      "line": 1162,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/select/YSelect.vue",
+      "line": 1180,
+      "column": 80
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/skeleton/YSkeleton.vue",
+      "line": 81,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/skeleton/YSkeleton.vue",
+      "line": 85,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/skeleton/YSkeleton.vue",
+      "line": 86,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/skeleton/YSkeleton.vue",
+      "line": 88,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/skeleton/YSkeleton.vue",
+      "line": 89,
+      "column": 7
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/slider/YSlider.vue",
+      "line": 311,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/slider/YSlider.vue",
+      "line": 387,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/slider/YSlider.vue",
+      "line": 393,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/splitter/YSplitter.vue",
+      "line": 410,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/splitter/YSplitter.vue",
+      "line": 421,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/steps/YSteps.vue",
+      "line": 172,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff",
+      "file": "packages/core/src/components/steps/YSteps.vue",
+      "line": 237,
+      "column": 10
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/switch/YSwitch.vue",
+      "line": 105,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "white",
+      "file": "packages/core/src/components/switch/YSwitch.vue",
+      "line": 126,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/switch/YSwitch.vue",
+      "line": 136,
+      "column": 70
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/switch/YSwitch.vue",
+      "line": 168,
+      "column": 70
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1075,
+      "column": 79
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1079,
+      "column": 80
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1135,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1161,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1173,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1183,
+      "column": 74
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1196,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1296,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1343,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1356,
+      "column": 74
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/table/YTable.vue",
+      "line": 1361,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tabs/YTabs.vue",
+      "line": 305,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tabs/YTabs.vue",
+      "line": 310,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tabs/YTabs.vue",
+      "line": 322,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tabs/YTabs.vue",
+      "line": 354,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tabs/YTabs.vue",
+      "line": 358,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tabs/YTabs.vue",
+      "line": 426,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff",
+      "file": "packages/core/src/components/tag/YBadge.vue",
+      "line": 155,
+      "column": 10
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tag/YCheckTag.vue",
+      "line": 173,
+      "column": 66
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/text/YText.vue",
+      "line": 150,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/time-picker/YTimePicker.vue",
+      "line": 437,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/time-picker/YTimePicker.vue",
+      "line": 500,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/timeline/YTimeline.vue",
+      "line": 168,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/timeline/YTimeline.vue",
+      "line": 197,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/timeline/YTimeline.vue",
+      "line": 200,
+      "column": 55
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.42)",
+      "file": "packages/core/src/components/tour/YTour.vue",
+      "line": 298,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.18)",
+      "file": "packages/core/src/components/tour/YTour.vue",
+      "line": 306,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff",
+      "file": "packages/core/src/components/tour/YTour.vue",
+      "line": 407,
+      "column": 10
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tree-select/YTreeSelect.vue",
+      "line": 872,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tree-select/YTreeSelect.vue",
+      "line": 881,
+      "column": 64
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tree-select/YTreeSelect.vue",
+      "line": 969,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tree-select/YTreeSelect.vue",
+      "line": 981,
+      "column": 80
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/tree/YTree.vue",
+      "line": 814,
+      "column": 80
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/upload/YUpload.vue",
+      "line": 877,
+      "column": 74
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/upload/YUpload.vue",
+      "line": 1060,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/upload/YUpload.vue",
+      "line": 1068,
+      "column": 63
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/virtual-list/YVirtualList.vue",
+      "line": 203,
+      "column": 76
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/core/src/components/virtual-list/YVirtualList.vue",
+      "line": 212,
+      "column": 69
+    },
+    {
+      "kind": "raw-color",
+      "value": "#25302d",
+      "file": "packages/product/src/components/code-block/YCodeBlock.vue",
+      "line": 30,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f7fffb",
+      "file": "packages/product/src/components/code-block/YCodeBlock.vue",
+      "line": 31,
+      "column": 10
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(255, 255, 255, 0.12)",
+      "file": "packages/product/src/components/code-block/YCodeBlock.vue",
+      "line": 35,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b9ded4",
+      "file": "packages/product/src/components/code-block/YCodeBlock.vue",
+      "line": 37,
+      "column": 10
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.28)",
+      "file": "packages/product/src/components/command-palette/YCommandPalette.vue",
+      "line": 167,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/product/src/components/command-palette/YCommandPalette.vue",
+      "line": 200,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "transparent",
+      "file": "packages/product/src/components/theme-switcher/YThemeSwitcher.vue",
+      "line": 55,
+      "column": 15
+    },
+    {
+      "kind": "raw-color",
+      "value": "#9f345f",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff0f6",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ff9fc4",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#8bcdf7",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ffe08a",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fffaff",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff0f7",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#30272d",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#6f5b66",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ead7e2",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#8a6400",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(159, 52, 95, 0.10)",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 26,
+      "column": 34
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(159, 52, 95, 0.14)",
+      "file": "packages/themes/src/themes/yok-candy.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#1f8190",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#e7f7fa",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ff8fb3",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#7cc7ff",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ffd76d",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ffffff",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f5f7f8",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#243033",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#68736f",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#dce5e8",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#956600",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.08)",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.12)",
+      "file": "packages/themes/src/themes/yok-clean.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#166534",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#e8f8ee",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f472b6",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#67e8f9",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#eab308",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fcfffb",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f0f8ef",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#243026",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#63705f",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#d8e8d5",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#875f00",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.08)",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.12)",
+      "file": "packages/themes/src/themes/yok-forest.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#147a65",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#123b35",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f0a3bf",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#8bd3ff",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ffe08a",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#111827",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#1f2937",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f8fafc",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#cbd5e1",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#334155",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fda4af",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fde68a",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#86efac",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(2, 6, 23, 0.28)",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 26,
+      "column": 34
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(2, 6, 23, 0.36)",
+      "file": "packages/themes/src/themes/yok-ink.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#6d4db7",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f2edff",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#e879f9",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#7dd3fc",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fde68a",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fefcff",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f6f1ff",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#2f2b3a",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#665f75",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ded6ef",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#875f00",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.08)",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.12)",
+      "file": "packages/themes/src/themes/yok-lavender.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#147a65",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 3,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#e8fbf5",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 4,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ff8fb3",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#7cc7ff",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 6,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ffd76d",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 7,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fffdfa",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 8,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f6f8f7",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 9,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#25302d",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 10,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#68736f",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 11,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#dfe8e4",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 13,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#956600",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 15,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.08)",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.12)",
+      "file": "packages/themes/src/themes/yok-light.css",
+      "line": 28,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#0f766e",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#dcfdf5",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fb7185",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#38bdf8",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#facc15",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fbfffd",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#eefbf6",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#20302b",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#5d6f69",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#cfe7df",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#875f00",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(15, 118, 110, 0.09)",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(15, 118, 110, 0.13)",
+      "file": "packages/themes/src/themes/yok-mint.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#0b6f92",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#e3f6fc",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f472b6",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#38bdf8",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f8c85c",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fbfdff",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#eef8fc",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#22303a",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#5f6f78",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#d3e6ee",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#875f00",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#13795b",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.08)",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.12)",
+      "file": "packages/themes/src/themes/yok-ocean.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#a34234",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff0eb",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fb7185",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#7dd3fc",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fbd38d",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fffaf7",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff0ea",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#342c28",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#725f58",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ead8d0",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#875f00",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.08)",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.12)",
+      "file": "packages/themes/src/themes/yok-peach.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#a73561",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff0f6",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fb8fbc",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#8ccdf2",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ffd580",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fffbfd",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff2f7",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#332930",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#705f68",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#ead7e0",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#875f00",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(167, 53, 97, 0.09)",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(167, 53, 97, 0.13)",
+      "file": "packages/themes/src/themes/yok-sakura.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#315b80",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#edf5fb",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f472b6",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#93c5fd",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fde68a",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fdfefe",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#f3f6f8",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#27313a",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#626f78",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#d8e2e8",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#875f00",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#167a59",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.08)",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.12)",
+      "file": "packages/themes/src/themes/yok-slate.css",
+      "line": 27,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "#9b4d10",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 2,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff4df",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 3,
+      "column": 28
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fb7185",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 4,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#60a5fa",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 5,
+      "column": 27
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fbbf24",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 6,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fffdf8",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 7,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#fff5e6",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 8,
+      "column": 29
+    },
+    {
+      "kind": "raw-color",
+      "value": "#332d25",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 9,
+      "column": 21
+    },
+    {
+      "kind": "raw-color",
+      "value": "#6f6557",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 10,
+      "column": 26
+    },
+    {
+      "kind": "raw-color",
+      "value": "#eadcc6",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 11,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#b83a48",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 12,
+      "column": 23
+    },
+    {
+      "kind": "raw-color",
+      "value": "#7a5600",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 13,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "#11765a",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 14,
+      "column": 24
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.08)",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 26,
+      "column": 33
+    },
+    {
+      "kind": "raw-color",
+      "value": "rgba(37, 48, 45, 0.12)",
+      "file": "packages/themes/src/themes/yok-sunrise.css",
+      "line": 27,
+      "column": 33
+    }
+  ]
+}

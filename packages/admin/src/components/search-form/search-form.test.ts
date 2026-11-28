@@ -27,9 +27,9 @@ describe('YSearchForm', () => {
       }
     })
 
-    expect(wrapper.attributes('aria-label')).toBe('Search form')
+    expect(wrapper.attributes('aria-label')).toBe('搜索表单')
     expect(wrapper.text()).toContain('Advanced search')
-    expect(wrapper.text()).toContain('1 filter applied')
+    expect(wrapper.text()).toContain('已应用 1 项筛选条件')
     expect(wrapper.text()).toContain('Keyword')
     expect(wrapper.text()).toContain('Status')
     expect(wrapper.text()).not.toContain('Owner')
@@ -206,7 +206,7 @@ describe('YSearchForm', () => {
     })
 
     expect(loadStatusOptions).toHaveBeenCalledTimes(1)
-    expect(wrapper.text()).toContain('Loading presets')
+    expect(wrapper.text()).toContain('加载中')
 
     await Promise.resolve()
     await nextTick()
@@ -217,6 +217,6 @@ describe('YSearchForm', () => {
       { label: 'Remote stable', value: 'stable' },
       { label: 'Remote beta', value: 'beta' }
     ])
-    expect(wrapper.text()).not.toContain('Loading presets')
+    expect(wrapper.text()).not.toContain('加载中')
   })
 })

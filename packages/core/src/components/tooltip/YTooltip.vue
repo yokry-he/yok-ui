@@ -1,6 +1,7 @@
 <script lang="ts">
-import { cloneVNode, Comment, computed, defineComponent, h, ref, Text, useId } from 'vue'
+import { cloneVNode, Comment, computed, defineComponent, h, ref, Teleport, Text, useId } from 'vue'
 import type { CSSProperties, PropType, VNode } from 'vue'
+import { useYokTeleportTarget, type YTeleportTarget } from '../../composables/useTeleportTarget'
 import { useFloatingLayer } from '../../composables/useFloatingLayer'
 import { useLayerStack } from '../../composables/useLayerStack'
 
@@ -51,6 +52,7 @@ function describeFirstElement(nodes: VNode[], tooltipId: string) {
 export default defineComponent({
   name: 'YTooltip',
   props: {
+    teleportTo: [String, Object] as PropType<YTeleportTarget>,
     content: {
       type: String,
       required: true
@@ -93,6 +95,7 @@ export default defineComponent({
   },
   setup(props, { slots, emit }) {
     const generatedId = useId()
+    const teleportTarget = useYokTeleportTarget(() => props.teleportTo, null)
     const internalOpen = ref(false)
     const referenceRef = ref<HTMLElement | null>(null)
     const floatingRef = ref<HTMLElement | null>(null)
@@ -108,6 +111,7 @@ export default defineComponent({
     const { layerStyle } = useLayerStack({
       open,
       type: 'floating',
+      zIndexToken: 'tooltip',
       elements: [referenceRef, floatingRef]
     })
     const rootStyle = computed(
@@ -192,18 +196,18 @@ export default defineComponent({
             onFocusout: handleFocusout,
             onClick: handleClick
           }, trigger),
-          h(
+          h(Teleport, { to: teleportTarget.value ?? 'body', disabled: !teleportTarget.value }, [h(
             'span',
             {
               ref: floatingRef,
               id: tooltipId.value,
               class: ['yok-tooltip__bubble', `yok-tooltip__bubble--${props.theme}`, { 'yok-tooltip__bubble--open': open.value }],
-              style: [floatingStyles.value, layerStyle.value],
+              style: [rootStyle.value, floatingStyles.value, layerStyle.value],
               role: 'tooltip',
               'aria-hidden': open.value ? 'false' : 'true'
             },
             props.content
-          )
+          )])
         ]
       )
     }
@@ -223,12 +227,12 @@ export default defineComponent({
 
 .yok-tooltip__bubble {
   z-index: var(--yok-zIndex-tooltip, 900);
-  max-width: min(240px, calc(100vw - 32px));
+  max-width: min(240px, calc(100vw - 32px), var(--yok-floating-viewport-inline-size, 100vw));
   pointer-events: none;
   border: 1px solid var(--yok-color-border);
   border-radius: var(--yok-radius-md);
-  background: var(--yok-color-text);
-  color: var(--yok-color-surface);
+  background: var(--yok-components-tooltip-background, var(--yok-color-text));
+  color: var(--yok-components-tooltip-text, var(--yok-color-surface));
   font-size: 12px;
   font-weight: 650;
   line-height: 1.45;
@@ -240,7 +244,8 @@ export default defineComponent({
     visibility 0ms linear var(--yok-motion-fast);
   transition-delay: 0ms;
   visibility: hidden;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .yok-tooltip__bubble--light {

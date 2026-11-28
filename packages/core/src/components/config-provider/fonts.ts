@@ -3,6 +3,7 @@ export type YokFontPresetName = 'system' | 'humanist' | 'rounded' | 'serif' | 'm
 export interface YokFontPreset {
   name: YokFontPresetName
   label: string
+  labelEn: string
   family: string
   description: string
 }
@@ -12,38 +13,43 @@ export type YokFontInput = YokFontPresetName | string
 export const builtinYokFonts: Readonly<Record<YokFontPresetName, YokFontPreset>> = Object.freeze({
   system: {
     name: 'system',
-    label: 'System',
+    label: '系统字体',
+    labelEn: 'System',
     family: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    description: 'Balanced system UI stack for product interfaces.'
+    description: '平衡清晰的系统界面字体栈，适合多数产品界面。'
   },
   humanist: {
     name: 'humanist',
-    label: 'Humanist',
+    label: '人文字体',
+    labelEn: 'Humanist',
     family: '"Avenir Next", Avenir, "Segoe UI", ui-sans-serif, system-ui, sans-serif',
-    description: 'Friendly humanist forms for approachable product copy.'
+    description: '字形友好自然，适合强调亲和力的产品文案。'
   },
   rounded: {
     name: 'rounded',
-    label: 'Rounded',
+    label: '圆润字体',
+    labelEn: 'Rounded',
     family: 'ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", system-ui, sans-serif',
-    description: 'Soft rounded forms for cute, lightweight interfaces.'
+    description: '柔和圆润的字形，适合清爽可爱的轻量界面。'
   },
   serif: {
     name: 'serif',
-    label: 'Serif',
+    label: '衬线字体',
+    labelEn: 'Serif',
     family: 'ui-serif, Georgia, Cambria, "Times New Roman", serif',
-    description: 'Editorial serif stack for long-form and brand content.'
+    description: '具有编辑感的衬线字体栈，适合长文和品牌内容。'
   },
   mono: {
     name: 'mono',
-    label: 'Mono',
+    label: '等宽字体',
+    labelEn: 'Mono',
     family: 'ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace',
-    description: 'Monospace stack for technical tools and code-heavy views.'
+    description: '稳定对齐的等宽字体栈，适合技术工具和代码界面。'
   }
 })
 
 export function isYokFontPreset(value: string): value is YokFontPresetName {
-  return value in builtinYokFonts
+  return Object.prototype.hasOwnProperty.call(builtinYokFonts, value)
 }
 
 export function resolveYokFontFamily(font: YokFontInput = 'system') {

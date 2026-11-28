@@ -44,7 +44,7 @@ function wait(ms) {
   })
 }
 
-async function waitForStableDocsPage(client, timeout = 8000) {
+async function waitForStableDocsPage(client, timeout = 8000, requireLiveExample = false) {
   const startedAt = Date.now()
 
   while (Date.now() - startedAt < timeout) {
@@ -54,10 +54,11 @@ async function waitForStableDocsPage(client, timeout = 8000) {
         const hasDocShell = Boolean(document.querySelector('.VPDoc, .vp-doc, main'));
         const expectsDocDemo = Boolean(document.querySelector('[data-source-panel="element-plus"], .doc-demo'));
         const docDemoReady = !expectsDocDemo || Boolean(document.querySelector('[data-source-panel="element-plus"], .doc-demo'));
+        const liveExampleReady = !${JSON.stringify(requireLiveExample)} || Boolean(document.getElementById('live-example'));
         const hasViteErrorOverlay = Boolean(document.querySelector('vite-error-overlay'));
 
         return {
-          ready: document.readyState === 'complete' && hasDocShell && docDemoReady && !hasViteErrorOverlay
+          ready: document.readyState === 'complete' && hasDocShell && docDemoReady && liveExampleReady && !hasViteErrorOverlay
         };
       })()`
     })
@@ -226,7 +227,7 @@ async function createBrowserAuditor(viewports) {
   await waitForJson(`http://127.0.0.1:${port}/json/version`)
 
   return {
-    async audit(url, viewportId) {
+    async audit(url, viewportId, requireLiveExample = false) {
       const viewport = viewports.find((item) => item.id === viewportId)
 
       if (!viewport) {
@@ -285,7 +286,7 @@ async function createBrowserAuditor(viewports) {
             resolveLoad()
           })
         })
-        await waitForStableDocsPage(client)
+        await waitForStableDocsPage(client, 8000, requireLiveExample)
 
         const htmlResult = await client.send('Runtime.evaluate', {
           expression: 'document.documentElement.outerHTML',
@@ -293,7 +294,8 @@ async function createBrowserAuditor(viewports) {
         })
         const metricsResult = await client.send('Runtime.evaluate', {
           returnByValue: true,
-          expression: `(() => {
+          awaitPromise: true,
+          expression: `(async () => {
             const root = document.documentElement;
             const body = document.body;
             const viewportWidth = root.clientWidth;
@@ -331,7 +333,37 @@ async function createBrowserAuditor(viewports) {
               .slice(0, 8)
               .map(({ ignored, right, left, ...element }) => element);
 
-            return { bodyOverflow, overflowingElements };
+            const localNav = document.querySelector('.VPLocalNav');
+            const maxScrollTop = Math.max(0, root.scrollHeight - root.clientHeight);
+            let localNavSticky = true;
+            let localNavPosition = '';
+            let localNavTop = 0;
+            let scrollTop = window.scrollY;
+
+            if (${JSON.stringify(viewportId === 'mobile')} && localNav && maxScrollTop > 80) {
+              const previousScrollBehavior = root.style.scrollBehavior;
+              root.style.scrollBehavior = 'auto';
+              window.scrollTo(0, Math.min(640, maxScrollTop));
+              await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+              const localNavStyle = window.getComputedStyle(localNav);
+              localNavPosition = localNavStyle.position;
+              localNavTop = Math.round(localNav.getBoundingClientRect().top * 100) / 100;
+              scrollTop = Math.round(window.scrollY);
+              localNavSticky = ['sticky', 'fixed'].includes(localNavPosition) && Math.abs(localNavTop) <= 2;
+              window.scrollTo(0, 0);
+              root.style.scrollBehavior = previousScrollBehavior;
+            }
+
+            return {
+              bodyOverflow,
+              overflowingElements,
+              localNavPresent: Boolean(localNav),
+              localNavSticky,
+              localNavPosition,
+              localNavTop,
+              scrollTop
+            };
           })()`
         })
 
@@ -388,7 +420,7 @@ try {
 
       for (const viewportId of target.viewports) {
         const browserResult = browserAuditor
-          ? await browserAuditor.audit(targetUrl, viewportId)
+          ? await browserAuditor.audit(targetUrl, viewportId, target.checks.includes('live-example'))
           : null
 
         results.push(runtimeAuditModule.auditDocsA11yRuntimeTarget({

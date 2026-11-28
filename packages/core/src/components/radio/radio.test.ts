@@ -66,7 +66,7 @@ describe('YRadioGroup', () => {
     const fieldset = wrapper.get('fieldset')
 
     expect(fieldset.attributes('aria-invalid')).toBe('true')
-    expect(fieldset.attributes('aria-describedby')).toBe('package-error')
+    expect(fieldset.attributes('aria-describedby')?.split(' ')).toEqual(expect.arrayContaining(['package-error', wrapper.get('[role="alert"]').attributes('id')]))
     expect(wrapper.get('[role="alert"]').text()).toBe('Choose a package.')
   })
 
@@ -133,4 +133,16 @@ describe('YRadioGroup', () => {
     expect(wrapper.vm.model.packageName).toBe('core')
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
   })
+})
+
+it('为每个实例生成独立的原生单选组，允许方向键在组内切换', () => {
+  const wrapper = mount({
+    components: { YRadioGroup },
+    setup: () => ({ options: [{ value: 1, label: '一' }, { value: 2, label: '二' }] }),
+    template: '<div><YRadioGroup v-for="item in 2" :key="item" :options="options" /></div>'
+  })
+  const groups = wrapper.findAll('fieldset').map(group => group.findAll('input').map(input => input.attributes('name')))
+  expect(groups[0][0]).toBeTruthy()
+  expect(groups[0][0]).toBe(groups[0][1])
+  expect(groups[0][0]).not.toBe(groups[1][0])
 })

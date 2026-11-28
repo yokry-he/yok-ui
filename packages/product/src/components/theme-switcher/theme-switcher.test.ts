@@ -22,6 +22,6 @@ describe('YThemeSwitcher', () => {
     })
 
     expect(wrapper.get('[data-theme-option="yok-candy"]').attributes('aria-pressed')).toBe('true')
-    expect(wrapper.text()).toContain('Candy')
+    expect(wrapper.text()).toContain('糖果 Candy')
   })
 })

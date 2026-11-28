@@ -103,7 +103,7 @@ const buttonDefaults = {
 }
 </script>
 
-# Config Provider
+# 全局配置 Config Provider
 
 Config Provider 为一段组件树提供统一运行时配置。它支持尺寸、密度、语言、文本方向、主题、字体、浮层层级和组件默认值；组件显式传入的 props 始终优先于全局配置。
 
@@ -128,7 +128,7 @@ createApp(App).use(YokCore, {
 }).mount('#app')
 ```
 
-::: tip TIP
+::: tip 提示 TIP
 组件 props > 最近一层 `YConfigProvider` > 外层 Provider 或插件配置 > Yok UI 内置默认值。
 :::
 
@@ -226,11 +226,11 @@ Yok UI 提供 12 套主题与 5 套无需下载网络字体的字体栈。主题
 </YConfigProvider>
 ```
 
-## Config Provider API {#config-provider-api}
+## 接口说明 Config Provider API {#config-provider-api}
 
 <ComponentApiSection name="YConfigProvider" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - Provider 本身不进入焦点顺序，键盘路径仍由内部交互组件决定。
 - `locale` 与 `direction` 会写入根元素的 `lang`、`dir`，帮助辅助技术选择正确语言和阅读方向。

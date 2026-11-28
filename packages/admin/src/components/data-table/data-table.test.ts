@@ -35,7 +35,7 @@ describe('YDataTable', () => {
     expect(wrapper.text()).toContain('Button')
     expect(wrapper.text()).toContain('Table')
     expect(wrapper.text()).not.toContain('Popover')
-    expect(wrapper.text()).toContain('Page 1 · 3 items')
+    expect(wrapper.text()).toContain('第 1 页 · 共 3 项')
   })
 
   it('emits page changes from pagination', async () => {
@@ -69,7 +69,7 @@ describe('YDataTable', () => {
       }
     })
 
-    expect(wrapper.text()).toContain('1 selected')
+    expect(wrapper.text()).toContain('已选择 1 项')
     expect(wrapper.text()).toContain('Archive 1 · Button')
 
     await wrapper.findAll('input[type="checkbox"]')[2].setValue(true)
@@ -99,7 +99,7 @@ describe('YDataTable', () => {
     await wrapper.findAll('input[type="checkbox"]')[1].setValue(true)
 
     expect(wrapper.get('.yok-data-table__bulk').classes()).toContain('yok-data-table__bulk--sticky')
-    expect(wrapper.text()).toContain('1 selected')
+    expect(wrapper.text()).toContain('已选择 1 项')
     expect(wrapper.text()).toContain('Archive')
     expect(wrapper.emitted('update:selectedRowKeys')?.[0]).toEqual([['button']])
 
@@ -129,7 +129,7 @@ describe('YDataTable', () => {
       }
     })
 
-    await wrapper.get('button[aria-label="Name: Sort"]').trigger('click')
+    await wrapper.get('button[aria-label="Name：排序"]').trigger('click')
 
     expect(wrapper.emitted('update:sortKey')?.[0]).toEqual(['name'])
     expect(wrapper.emitted('update:sortOrder')?.[0]).toEqual(['asc'])
@@ -151,7 +151,7 @@ describe('YDataTable', () => {
       }
     })
 
-    await wrapper.get('button[aria-label="Name: Sort"]').trigger('click')
+    await wrapper.get('button[aria-label="Name：排序"]').trigger('click')
 
     expect(wrapper.emitted('requestChange')?.[0]).toEqual([{
       reason: 'sort',
@@ -337,7 +337,7 @@ describe('YDataTable', () => {
     expect(wrapper.findAll('tbody tr[data-row-key]')).toHaveLength(4)
     expect(wrapper.text()).toContain('Component 1')
     expect(wrapper.text()).not.toContain('Component 30')
-    expect(wrapper.get('.yok-table__summary').text()).toBe('80 shown')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('显示 80 项')
 
     const scroll = wrapper.get('.yok-table__scroll')
     scroll.element.scrollTop = 400
@@ -371,8 +371,8 @@ describe('YDataTable', () => {
     expect(wrapper.text()).toContain('Button')
     expect(wrapper.text()).toContain('Table')
     expect(wrapper.text()).not.toContain('Popover')
-    expect(wrapper.get('.yok-table__summary').text()).toBe('Page 1 · 2 shown of 2 items')
-    expect(wrapper.get('.yok-data-table__summary').text()).toBe('Page 1 · 2 items')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('第 1 页 · 显示 2/2 项')
+    expect(wrapper.get('.yok-data-table__summary').text()).toBe('第 1 页 · 共 2 项')
     expect(wrapper.get('.yok-data-table__filter-chip').text()).toContain('Status: Stable')
   })
 
@@ -400,7 +400,7 @@ describe('YDataTable', () => {
     await wrapper.get('.yok-data-table__filter-chip').trigger('click')
 
     expect(wrapper.text()).toContain('Popover')
-    expect(wrapper.get('.yok-table__summary').text()).toBe('Page 1 · 3 shown of 3 items')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('第 1 页 · 显示 3/3 项')
     expect(wrapper.find('.yok-data-table__filter-chip').exists()).toBe(false)
     expect(wrapper.emitted('update:filters')?.[0]).toEqual([{}])
     expect(wrapper.emitted('filterChange')?.[0][0]).toMatchObject({
@@ -543,7 +543,7 @@ describe('YDataTable', () => {
     })
 
     expect(wrapper.get('caption').text()).toBe('Component release data')
-    expect(wrapper.get('.yok-table__summary').text()).toBe('Page 2 · 0 shown of 12 items')
+    expect(wrapper.get('.yok-table__summary').text()).toBe('第 2 页 · 显示 0/12 项')
     expect(wrapper.get('[role="alert"]').text()).toContain('Network timeout while loading rows.')
     expect(wrapper.text()).toContain('Network timeout while loading rows.')
 
@@ -600,7 +600,7 @@ describe('YDataTable', () => {
       }
     })
 
-    const moveStatusBeforeName = wrapper.get('button[aria-label="Move Status column left"]')
+    const moveStatusBeforeName = wrapper.get('button[aria-label="将Status列左移"]')
     await moveStatusBeforeName.trigger('click')
     await wrapper.vm.$nextTick()
 
@@ -753,7 +753,7 @@ describe('YDataTable', () => {
       }
     })
 
-    expect(wrapper.text()).toContain('Refresh')
+    expect(wrapper.text()).toContain('刷新')
     expect(wrapper.text()).toContain('Name')
     expect(wrapper.findAll('thead th').map((heading) => heading.text())).toEqual(['Name↕'])
 

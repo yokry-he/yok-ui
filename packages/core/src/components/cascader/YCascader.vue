@@ -49,7 +49,7 @@ const props = withDefaults(defineProps<Props>(), {
   modelValue: () => [],
   multiple: false,
   label: '',
-  placeholder: 'Select option',
+  placeholder: '',
   disabled: false,
   clearable: true,
   lazy: false,
@@ -138,6 +138,7 @@ const activeIndexes = ref<number[]>([])
 const panelId = computed(() => `yok-cascader-${props.label || 'panel'}`.replace(/\s+/g, '-').toLowerCase())
 const resolvedSize = computed(() => props.size ?? yokConfig.size.value)
 const resolvedDensity = computed(() => yokConfig.density.value)
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('cascader.placeholder'))
 const singleValue = computed(() => props.multiple ? [] : props.modelValue as YCascaderValue)
 const multipleValue = computed(() => props.multiple ? props.modelValue as YCascaderMultipleValue : [])
 const selectedPath = computed(() => findOptionPath(cascaderOptions.value, singleValue.value))
@@ -154,7 +155,8 @@ const columns = computed(() => createCascaderColumns(cascaderOptions.value, acti
 const { floatingStyles } = useFloatingLayer(controlRef, panelRef, {
   open,
   placement: computed(() => 'bottom-start'),
-  offset: 8
+  offset: 8,
+  fitAvailableHeight: true
 })
 
 watch(() => props.modelValue, (value) => {
@@ -226,16 +228,16 @@ function openPanel() {
   focusActiveOption()
 }
 
-function closePanel() {
+function closePanel(restoreFocus = true) {
   open.value = false
-  inputRef.value?.focus()
+  if (restoreFocus) inputRef.value?.focus()
 }
 
 const { layerStyle } = useDismissableLayer({
   open,
   reference: controlRef,
   floating: panelRef,
-  onDismiss: closePanel
+  onDismiss: event => closePanel(event.type === 'keydown')
 })
 
 function togglePanel() {
@@ -485,7 +487,7 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
         type="text"
         readonly
         :value="displayValue"
-        :placeholder="multipleSummary || placeholder"
+        :placeholder="multipleSummary || resolvedPlaceholder"
         :disabled="disabled"
         :aria-expanded="open ? 'true' : 'false'"
         :aria-controls="panelId"
@@ -498,7 +500,7 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
         class="yok-cascader__trigger yok-focus-ring"
         type="button"
         :disabled="disabled"
-        :aria-label="open ? 'Close cascader' : 'Open cascader'"
+        :aria-label="open ? yokConfig.t('cascader.close') : yokConfig.t('cascader.open')"
         @click="togglePanel"
       >
         <YInternalIcon name="chevronRight" />
@@ -508,13 +510,17 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
         class="yok-cascader__clear yok-focus-ring"
         type="button"
         :disabled="disabled"
-        aria-label="Clear selection"
+        :aria-label="yokConfig.t('cascader.clear')"
         @click="clearValue"
       >
         <YInternalIcon name="close" />
       </button>
     </div>
-    <div v-if="multiple && selectedMultipleLabels.length" class="yok-cascader__tags" aria-label="Selected options">
+    <div
+      v-if="multiple && selectedMultipleLabels.length"
+      class="yok-cascader__tags"
+      :aria-label="yokConfig.t('cascader.selectedOptions')"
+    >
       <span
         v-for="labels in selectedMultipleLabels"
         :key="labels.join(separator)"
@@ -532,7 +538,7 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
         ref="panelRef"
         class="yok-cascader__panel"
         role="dialog"
-        aria-label="Choose option"
+        :aria-label="yokConfig.t('cascader.dialog')"
         :style="[floatingStyles, layerStyle]"
         @keydown="handlePanelKeydown"
       >
@@ -542,7 +548,7 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
           class="yok-cascader__column"
           role="listbox"
           :aria-multiselectable="multiple ? 'true' : undefined"
-          :aria-label="`Level ${column.level + 1}`"
+          :aria-label="yokConfig.t('cascader.level', { level: column.level + 1 })"
         >
           <button
             v-for="(option, optionIndex) in column.options"
@@ -580,14 +586,14 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
               role="status"
               aria-live="polite"
             >
-              Loading {{ option.label }}
+              {{ yokConfig.t('cascader.loading', { label: option.label }) }}
             </span>
             <span
               v-else-if="getOptionLoadError(getOptionPath(columnIndex, option))"
               class="yok-cascader__option-error"
               role="alert"
             >
-              Failed to load {{ option.label }}
+              {{ yokConfig.t('cascader.loadError', { label: option.label }) }}
             </span>
             <span
               v-if="hasOptionChildren(option, getOptionPath(columnIndex, option))"
@@ -605,7 +611,7 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
 
 <style scoped>
 .yok-cascader {
-  --yok-cascader-input-min-height: 38px;
+  --yok-cascader-input-min-height: var(--yok-semantic-control-min-height, 38px);
   --yok-cascader-input-font-size: 14px;
   --yok-cascader-action-size: 30px;
   --yok-cascader-action-inset: 4px;
@@ -639,7 +645,6 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
 }
 
 .yok-cascader--compact.yok-cascader--md {
-  --yok-cascader-input-min-height: 34px;
   --yok-cascader-action-size: 26px;
   --yok-cascader-input-padding-end: 64px;
   --yok-cascader-option-min-height: 32px;
@@ -744,6 +749,8 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
 }
 
 .yok-cascader__panel {
+  box-sizing: border-box;
+  overscroll-behavior: contain;
   z-index: var(--yok-zIndex-floating, 1000);
   display: flex;
   max-width: min(720px, calc(100vw - 32px));
@@ -796,12 +803,12 @@ function isOptionChecked(option: YCascaderOption, columnIndex: number) {
 
 .yok-cascader__option:hover:not(:disabled),
 .yok-cascader__option--active {
-  background: var(--yok-color-primarySoft);
-  color: var(--yok-color-primary);
+  background: var(--yok-semantic-action-selected-background, var(--yok-color-primarySoft));
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
 }
 
 .yok-cascader__option--checked {
-  color: var(--yok-color-primary);
+  color: var(--yok-semantic-action-selected-text, var(--yok-color-text));
   font-weight: 750;
 }
 

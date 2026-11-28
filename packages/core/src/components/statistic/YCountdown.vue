@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YCountdown'
@@ -34,11 +35,12 @@ const emit = defineEmits<{
   finish: []
 }>()
 
+const yokConfig = useYokConfig()
 const now = ref(Date.now())
 let timer: ReturnType<typeof setInterval> | undefined
 let finished = false
 
-const accessibleName = computed(() => props.ariaLabel || props.title || 'Countdown')
+const accessibleName = computed(() => props.ariaLabel || props.title || yokConfig.t('countdown.ariaLabel'))
 
 const targetTime = computed(() => {
   if (props.value instanceof Date) {

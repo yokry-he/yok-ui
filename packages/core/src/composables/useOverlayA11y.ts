@@ -1,5 +1,6 @@
 import { createFocusTrap, type FocusTrap } from 'focus-trap'
-import { nextTick, onBeforeUnmount, unref, watch, type MaybeRef, type Ref } from 'vue'
+import { nextTick, onBeforeUnmount, provide, unref, watch, type MaybeRef, type Ref } from 'vue'
+import { yokTeleportTargetInjectionKey } from './useTeleportTarget'
 import { useLayerStack } from './useLayerStack'
 
 interface UseOverlayA11yOptions {
@@ -9,6 +10,7 @@ interface UseOverlayA11yOptions {
   closeOnEscape?: MaybeRef<boolean>
   lockScroll?: MaybeRef<boolean>
   restoreFocus?: MaybeRef<boolean>
+  zIndexToken?: 'modal' | 'drawer'
 }
 
 let scrollLockCount = 0
@@ -42,11 +44,14 @@ function unlockBodyScroll() {
 }
 
 export function useOverlayA11y(options: UseOverlayA11yOptions) {
+  // 嵌套浮层须位于当前焦点约束内，搜索框才能获取焦点并接收键盘输入。
+  provide(yokTeleportTargetInjectionKey, options.container)
   let isActive = false
   let focusTrap: FocusTrap | null = null
   const layer = useLayerStack({
     open: options.open,
     type: 'overlay',
+    zIndexToken: options.zIndexToken,
     elements: [options.container]
   })
 
@@ -82,7 +87,7 @@ export function useOverlayA11y(options: UseOverlayA11yOptions) {
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && shouldCloseOnEscape() && layer.isTopLayer.value) {
+    if (!event.isComposing && event.keyCode !== 229 && event.key === 'Escape' && shouldCloseOnEscape() && layer.isTopLayer.value) {
       event.stopPropagation()
       options.onClose()
     }

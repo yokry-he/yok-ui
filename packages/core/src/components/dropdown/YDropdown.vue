@@ -71,6 +71,7 @@ const rootClasses = computed(() => [
 const { floatingStyles } = useFloatingLayer(triggerRef, menuRef, {
   open,
   placement: floatingPlacement,
+  fitAvailableHeight: true,
   offset: 8
 })
 const enabledItems = computed(() =>
@@ -148,8 +149,11 @@ function openAndFocusFirst() {
     return
   }
 
-  pendingFocus.value = 'first'
-  setOpen(true)
+  if (open.value) focusFirstItem()
+  else {
+    pendingFocus.value = 'first'
+    setOpen(true)
+  }
 }
 
 function selectItem(item: YDropdownItem) {
@@ -173,7 +177,7 @@ const { layerStyle } = useDismissableLayer({
   open,
   reference: triggerRef,
   floating: menuRef,
-  onDismiss: closeAndFocusTrigger,
+  onDismiss: event => event.type === 'keydown' ? closeAndFocusTrigger() : setOpen(false),
   closeOnEscape: computed(() => props.closeOnEscape),
   closeOnOutsidePointer: computed(() => props.closeOnOutsidePointer)
 })
@@ -218,8 +222,11 @@ function handleTriggerKeydown(event: KeyboardEvent) {
 
   if (event.key === 'ArrowUp') {
     event.preventDefault()
-    pendingFocus.value = 'last'
-    setOpen(true)
+    if (open.value) focusLastItem()
+    else {
+      pendingFocus.value = 'last'
+      setOpen(true)
+    }
   }
 }
 
@@ -248,7 +255,7 @@ function handleMenuKeydown(event: KeyboardEvent) {
     return
   }
 
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && props.closeOnEscape && !event.isComposing && event.keyCode !== 229) {
     event.preventDefault()
     closeAndFocusTrigger()
   }
@@ -311,9 +318,9 @@ watch(
         @keydown="handleMenuKeydown"
       >
         <button
-          v-for="item in items"
+          v-for="(item, index) in items"
           :key="item.value"
-          :ref="(element) => setItemRef(element as HTMLButtonElement | null, items.indexOf(item))"
+          :ref="(element) => setItemRef(element as HTMLButtonElement | null, index)"
           class="yok-dropdown__item yok-focus-ring"
           type="button"
           role="menuitem"
@@ -362,10 +369,14 @@ watch(
 .yok-dropdown__menu {
   z-index: var(--yok-zIndex-floating, 1000);
   display: grid;
-  min-width: 180px;
+  min-width: min(180px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--yok-color-border);
   border-radius: var(--yok-radius-lg);
   background: var(--yok-color-surface);
+  background-image: var(--yok-semantic-surface-image, none);
   box-shadow: var(--yok-shadow-pop);
   padding: var(--yok-space-2);
 }
@@ -379,7 +390,8 @@ watch(
   cursor: pointer;
   font-weight: 600;
   padding: 0 var(--yok-space-3);
-  text-align: left;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
 
 .yok-dropdown__item:hover:not(:disabled) {
@@ -389,5 +401,8 @@ watch(
 .yok-dropdown__item:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+@media (pointer: coarse) {
+  .yok-dropdown__item { min-height: 44px; }
 }
 </style>

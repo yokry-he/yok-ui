@@ -153,8 +153,8 @@ describe('LiveExampleRunner', () => {
       .map((option) => option.text())
 
     expect(options).toContain('Overview')
-    expect(options).toContain('Button')
-    expect(options).toContain('Tag')
+    expect(options).toContain('按钮 Button')
+    expect(options).toContain('标签 Tag')
     expect(options).not.toContain('default')
   })
 
@@ -198,7 +198,7 @@ describe('LiveExampleRunner', () => {
     await nextTick()
 
     expect(wrapper.get('.live-example-runner__frame .yok-theme-provider').attributes('data-yok-theme')).toBe('yok-candy')
-    expect(wrapper.text()).toContain('主题预设已切换为 Candy。')
+    expect(wrapper.text()).toContain('主题预设已切换为 糖果 Candy。')
   })
 
   it('copies a live example run report with status, events and source context', async () => {
@@ -224,13 +224,13 @@ describe('LiveExampleRunner', () => {
     const report = vi.mocked(navigator.clipboard.writeText).mock.calls.at(-1)?.[0] ?? ''
 
     expect(report).toContain('# Yok UI live example report')
-    expect(report).toContain('- Preset: Button')
+    expect(report).toContain('- Preset: 按钮 Button')
     expect(report).toContain('- Component: YButton')
     expect(report).toContain('- Package: @yok-ui/core')
     expect(report).toContain('- Docs: /components/button')
     expect(report).toContain('- Status: Runnable')
     expect(report).toContain('- Scenario: 主操作')
-    expect(report).toContain('- Theme: Clean')
+    expect(report).toContain('- Theme: 纯净 Clean')
     expect(report).toContain('- Events captured: 1')
     expect(report).toContain('- Validation: Pass')
     expect(report).toContain('## Run evidence')
@@ -238,7 +238,7 @@ describe('LiveExampleRunner', () => {
     expect(report).toContain('- [x] Scenario: 主操作')
     expect(report).toContain('- [x] Export: Repro ready')
     expect(report).toContain('## Recent events')
-    expect(report).toContain('- Button @click: MouseEvent')
+    expect(report).toContain('- 按钮 Button @click: MouseEvent')
     expect(report).toContain('## Scenario test plan')
     expect(report).toContain('1. 锁定场景')
     expect(report).toContain('5. 核对交互契约')
@@ -345,7 +345,7 @@ describe('LiveExampleRunner', () => {
     const manifest = vi.mocked(navigator.clipboard.writeText).mock.calls.at(-1)?.[0] ?? ''
 
     expect(manifest).toContain('# Yok UI live example coverage manifest')
-    expect(manifest).toContain('- Preset: Button')
+    expect(manifest).toContain('- Preset: 按钮 Button')
     expect(manifest).toContain('- Component: YButton')
     expect(manifest).toContain('- Coverage: 8/14 kinds (57%)')
     expect(manifest).toContain('- [x] 基础态: 1 - 主操作')
@@ -375,7 +375,7 @@ describe('LiveExampleRunner', () => {
     expect(snapshot.text()).toContain('属性、场景、源码和复现包保持同源')
     expect(snapshot.text()).toContain('YButton')
     expect(snapshot.text()).toContain('键盘触发')
-    expect(snapshot.text()).toContain('Clean theme')
+    expect(snapshot.text()).toContain('纯净 Clean 主题')
     expect(snapshot.text()).toContain('1 changed')
 
     await snapshot.get('.live-example-runner__sync-snapshot-copy').trigger('click')
@@ -988,7 +988,7 @@ describe('LiveExampleRunner', () => {
     expect(copiedBundle).toContain('# Yok UI live example reproduction bundle')
     expect(copiedBundle).toContain('- Component: YButton')
     expect(copiedBundle).toContain('- Scenario: 键盘触发')
-    expect(copiedBundle).toContain('- Theme: Clean')
+    expect(copiedBundle).toContain('- Theme: 纯净 Clean')
     expect(copiedBundle).toContain('## Sync snapshot')
     expect(copiedBundle).toContain('"changedControls": 1')
     expect(copiedBundle).toContain('"name": "yok-ui-button-repro"')
@@ -2537,7 +2537,7 @@ const demo: DemoState = {
     const table = wrapper.get('.yok-table')
     const rowCheckbox = table
       .findAll('input[type="checkbox"]')
-      .find((input) => input.attributes('aria-label')?.includes('Select YButton'))
+      .find((input) => input.attributes('aria-label')?.includes('选择“YButton”'))
 
     expect(rowCheckbox, 'Missing YButton row selection checkbox').toBeTruthy()
 
@@ -2695,7 +2695,7 @@ const demo: DemoState = {
     expect(wrapper.text()).toContain('Restore saved order')
     expect(wrapper.text()).toContain('已切换到「列顺序偏好」场景。')
 
-    const moveNameLeft = wrapper.get('.live-example-runner__preview button[aria-label="Move Component column left"]')
+    const moveNameLeft = wrapper.get('.live-example-runner__preview button[aria-label="将Component列左移"]')
     await moveNameLeft.trigger('click')
     await nextTick()
     await nextTick()
@@ -2774,7 +2774,7 @@ const demo: DemoState = {
 
     const compactButton = wrapper
       .findAll('.live-example-runner__preview .yok-data-table__density-button')
-      .find((button) => button.text().includes('Compact'))
+      .find((button) => button.text().includes('紧凑'))
 
     expect(compactButton, 'Missing compact density button').toBeTruthy()
     await compactButton?.trigger('click')
@@ -4011,8 +4011,8 @@ const demo: DemoState = {
       .findAll('button[role="radio"]')
       .find((button) => button.attributes('aria-label') === label)
 
-    const fourStars = findRatingButton('4 of 5')
-    const fiveStars = findRatingButton('5 of 5')
+    const fourStars = findRatingButton('4 分，共 5 分')
+    const fiveStars = findRatingButton('5 分，共 5 分')
 
     expect(fourStars, 'Missing 4 star button').toBeTruthy()
     expect(fiveStars, 'Missing 5 star button').toBeTruthy()
@@ -4022,8 +4022,8 @@ const demo: DemoState = {
     await fiveStars!.trigger('click')
     await nextTick()
 
-    expect(findRatingButton('5 of 5')?.attributes('aria-checked')).toBe('true')
-    expect(findRatingButton('4 of 5')?.attributes('aria-checked')).toBe('false')
+    expect(findRatingButton('5 分，共 5 分')?.attributes('aria-checked')).toBe('true')
+    expect(findRatingButton('4 分，共 5 分')?.attributes('aria-checked')).toBe('false')
     expect(wrapper.find('.live-example-runner__event-log').text()).toContain('update:modelValue')
     expect(wrapper.find('.live-example-runner__event-log').text()).toContain('change')
     expect(wrapper.find('.live-example-runner__state-panel code').text()).toContain('"rating": 5')
@@ -4049,8 +4049,8 @@ const demo: DemoState = {
     await wrapper.get('[data-testid="rate-simulate-five-star"]').trigger('click')
     await nextTick()
 
-    expect(findRatingButton('5 of 5')?.attributes('aria-checked')).toBe('true')
-    expect(wrapper.find('.live-example-runner__preview .yok-rate__value').text()).toBe('5 of 5')
+    expect(findRatingButton('5 分，共 5 分')?.attributes('aria-checked')).toBe('true')
+    expect(wrapper.find('.live-example-runner__preview .yok-rate__value').text()).toBe('5 分，共 5 分')
     expect(wrapper.find('.live-example-runner__state-panel code').text()).toContain('"rating": 5')
     expect(wrapper.find('.live-example-runner__event-log').text()).toContain('update:modelValue')
     expect(wrapper.find('.live-example-runner__event-log').text()).toContain('change')
@@ -4058,8 +4058,8 @@ const demo: DemoState = {
     await wrapper.get('[data-testid="rate-simulate-clear"]').trigger('click')
     await nextTick()
 
-    expect(findRatingButton('5 of 5')?.attributes('aria-checked')).toBe('false')
-    expect(wrapper.find('.live-example-runner__preview .yok-rate__value').text()).toBe('0 of 5')
+    expect(findRatingButton('5 分，共 5 分')?.attributes('aria-checked')).toBe('false')
+    expect(wrapper.find('.live-example-runner__preview .yok-rate__value').text()).toBe('0 分，共 5 分')
     expect(wrapper.find('.live-example-runner__state-panel code').text()).toContain('"rating": 0')
     expect(wrapper.text()).toContain('已模拟清空 Rate')
 
@@ -5573,7 +5573,7 @@ const demo: DemoState = {
     await adminCheckbox.trigger('change')
     await nextTick()
 
-    const moveRight = wrapper.get('button[aria-label="Move selected to target"]')
+    const moveRight = wrapper.get('button[aria-label="将选中项移到右侧"]')
     expect(moveRight.attributes('disabled')).toBeUndefined()
 
     await moveRight.trigger('click')
@@ -5611,14 +5611,14 @@ const demo: DemoState = {
 
     expect(findTreeItem('Date Picker')?.attributes('aria-selected')).toBe('true')
 
-    const treeCheckbox = wrapper.get('button[aria-label="Check Tree"]')
+    const treeCheckbox = wrapper.get('button[aria-label="勾选 Tree"]')
 
     await treeCheckbox.trigger('click')
     await nextTick()
 
-    expect(wrapper.get('button[aria-label="Uncheck Tree"]').attributes('aria-checked')).toBe('true')
+    expect(wrapper.get('button[aria-label="取消勾选 Tree"]').attributes('aria-checked')).toBe('true')
 
-    await wrapper.get('button[aria-label="Collapse Product"]').trigger('click')
+    await wrapper.get('button[aria-label="折叠 Product"]').trigger('click')
     await nextTick()
 
     expect(findTreeItem('Product')?.attributes('aria-expanded')).toBe('false')
@@ -6167,7 +6167,7 @@ const demo: DemoState = {
     await wrapper.get('.live-example-runner__preview .yok-color-picker__clear').trigger('click')
     await nextTick()
 
-    expect(wrapper.find('.live-example-runner__preview .yok-color-picker__value').text()).toBe('No color selected')
+    expect(wrapper.find('.live-example-runner__preview .yok-color-picker__value').text()).toBe('尚未选择颜色')
     expect(wrapper.find('.live-example-runner__event-log').text()).toContain('clear')
     expect(wrapper.find('.live-example-runner__state-panel code').text()).toContain('"color": ""')
   })
@@ -6196,7 +6196,7 @@ const demo: DemoState = {
     await wrapper.get('[data-testid="color-picker-simulate-clear"]').trigger('click')
     await nextTick()
 
-    expect(wrapper.find('.live-example-runner__preview .yok-color-picker__value').text()).toBe('No color selected')
+    expect(wrapper.find('.live-example-runner__preview .yok-color-picker__value').text()).toBe('尚未选择颜色')
     expect(wrapper.find('.live-example-runner__state-panel code').text()).toContain('"color": ""')
     expect(wrapper.find('.live-example-runner__event-log').text()).toContain('clear')
     expect(wrapper.text()).toContain('已模拟清空 Color Picker')

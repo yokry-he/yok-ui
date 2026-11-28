@@ -36,18 +36,18 @@ const customIconCode = [
 ].join('\n')
 </script>
 
-# Result
+# 结果 Result
 
 Result 用于页面级操作反馈，例如发布成功、提交完成、无权限访问、页面不存在或服务异常。它比 `YAlert` 更适合完整状态页，也比 `YEmpty` 更适合“操作已经结束并需要下一步”的场景。
 
-::: tip TIP
+::: tip 提示 TIP
 `YResult` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Success {#result-success}
+## 成功状态 Success {#result-success}
 
 <DocDemo
-  title="Success result"
+  title="成功结果 Success result"
   description="流程结束后的成功页应提供下一步主操作，并保留返回路径。"
   :code="successCode"
   :setup="resultSetup"
@@ -65,10 +65,10 @@ Result 用于页面级操作反馈，例如发布成功、提交完成、无权�
   </YResult>
 </DocDemo>
 
-## Error Pages {#result-error-pages}
+## 错误页面 Error Pages {#result-error-pages}
 
 <DocDemo
-  title="Error page"
+  title="错误页面 Error page"
   description="404、403、500 等页面级反馈需要明确可访问名称和回退路径。"
   :code="notFoundCode"
   :setup="resultSetup"
@@ -81,7 +81,9 @@ Result 用于页面级操作反馈，例如发布成功、提交完成、无权�
   </YResult>
 </DocDemo>
 
-## Usage notes {#result-usage-notes}
+## 使用说明 Usage notes {#result-usage-notes}
+
+标题按内容区宽度调整字号。长资料名或连续编号可以换行，操作区在窄屏上保持居中。
 
 - Result 适合页面级或流程结束态；只是一行短反馈时使用 `YMessage` 或 `YAlert`。
 - 403 / 404 / 500 应提供明确可访问名称和至少一个回退路径。
@@ -89,10 +91,10 @@ Result 用于页面级操作反馈，例如发布成功、提交完成、无权�
 - 移动端结果页保持标题和说明短小，操作按钮允许换行或堆叠。
 - 操作区可使用默认插槽；需要更明确结构时使用 `#extra`。
 
-## Custom Icon {#result-custom-icon}
+## 自定义内容 Custom Icon {#result-custom-icon}
 
 <DocDemo
-  title="Custom icon"
+  title="自定义图标 Custom icon"
   description="自定义图标可以强化语气，但状态含义仍应通过标题和说明文本表达。"
   :code="customIconCode"
   :setup="resultSetup"
@@ -110,11 +112,11 @@ Result 用于页面级操作反馈，例如发布成功、提交完成、无权�
   </YResult>
 </DocDemo>
 
-## Result API {#result-api}
+## 接口说明 Result API {#result-api}
 
 <ComponentApiSection name="YResult" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 外层使用具名 `section`，通过 `ariaLabel` 提供可访问名称。
 - 默认图标为装饰性内容，使用 `aria-hidden` 隐藏。

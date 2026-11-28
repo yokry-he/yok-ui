@@ -9,6 +9,7 @@ import {
   type LiveExampleProfile,
   type LiveExampleScenario
 } from './liveExamples'
+import { createDemoSlug } from '../utils/demoId'
 
 export type ApiLiveCoverageStatus = 'covered' | 'partial' | 'missing'
 
@@ -414,15 +415,6 @@ function getComponentDocSource(docsPath: string) {
   return modulePath ? componentDocModules[modulePath] : ''
 }
 
-function createDocDemoSlug(value: string) {
-  return value
-    .trim()
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[^\p{Letter}\p{Number}]+/gu, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
 function getDocDemoBlocks(source: string) {
   return Array.from(source.matchAll(/<DocDemo[\s\S]*?>/g)).map((match) => match[0])
 }
@@ -436,8 +428,8 @@ function getDocDemoTitle(block: string) {
 }
 
 function getDocDemoId(block: string, title: string) {
-  const explicitId = createDocDemoSlug(getDocDemoAttribute(block, 'id'))
-  const titleSlug = createDocDemoSlug(title)
+  const explicitId = createDemoSlug(getDocDemoAttribute(block, 'id'))
+  const titleSlug = createDemoSlug(title)
 
   if (explicitId) {
     return explicitId
@@ -598,7 +590,7 @@ export function getApiLiveCoverageForRow(
   if (!profile) {
     return {
       status: 'missing',
-      label: 'Needs live',
+      label: '需要在线示例',
       href: '#live-example',
       detail: '当前组件页还没有可关联的 Live Example。'
     }
@@ -609,7 +601,7 @@ export function getApiLiveCoverageForRow(
   if (kind === 'slots' && profile.capabilities.includes('source-copy')) {
     return {
       status: 'covered',
-      label: 'Slot source',
+      label: '插槽源码',
       href: '#live-example-api-map',
       detail: '由 Live Example 的源码示例、复制面板和 API map 覆盖。'
     }
@@ -618,7 +610,7 @@ export function getApiLiveCoverageForRow(
   if (kind === 'types' && profile.capabilities.includes('repro-bundle')) {
     return {
       status: 'covered',
-      label: 'Type map',
+      label: '类型映射',
       href: '#live-example-api-map',
       detail: '由 Live Example 的 API map 和复现包上下文覆盖。'
     }
@@ -627,7 +619,7 @@ export function getApiLiveCoverageForRow(
   if (kind === 'methods' && profile.capabilities.includes('scenario-switching')) {
     return {
       status: 'covered',
-      label: 'Method plan',
+      label: '方法计划',
       href: '#live-example-test-plan',
       detail: '由 Live Example 的场景验收步骤和调试摘要覆盖。'
     }
@@ -636,7 +628,7 @@ export function getApiLiveCoverageForRow(
   if (kind === 'events' && profile.capabilities.includes('event-log')) {
     return {
       status: 'covered',
-      label: 'Event log',
+      label: '事件日志',
       href: '#live-example-event-log',
       detail: '由 Live Example 的事件日志和交互复现材料覆盖。'
     }
@@ -647,7 +639,7 @@ export function getApiLiveCoverageForRow(
   if (scenario) {
     return {
       status: 'covered',
-      label: 'Scenario',
+      label: '场景',
       href: getLiveExampleHash(scenario),
       detail: `由「${scenario.label}」场景覆盖。`,
       scenario
@@ -659,7 +651,7 @@ export function getApiLiveCoverageForRow(
   if (docDemo) {
     return {
       status: 'covered',
-      label: 'Example',
+      label: '示例',
       href: `#${docDemo.id}`,
       detail: `由「${docDemo.title}」静态示例源码覆盖。`,
       docDemo
@@ -673,7 +665,7 @@ export function getApiLiveCoverageForRow(
   ) {
     return {
       status: 'covered',
-      label: 'Live prop',
+      label: '在线属性',
       href: '#live-example-api-map',
       detail: '由 Live Example 的可视化属性面板或 API map 覆盖。'
     }
@@ -682,7 +674,7 @@ export function getApiLiveCoverageForRow(
   if (profile.capabilities.includes('editable-source')) {
     return {
       status: 'partial',
-      label: 'Source only',
+      label: '仅源码',
       href: '#live-example-api-map',
       detail: 'Live Example 可编辑源码，但尚未登记专门场景。'
     }
@@ -690,7 +682,7 @@ export function getApiLiveCoverageForRow(
 
   return {
     status: 'missing',
-    label: 'Add example',
+    label: '补充示例',
     href: '#live-example-api-map',
     detail: '需要补充场景或可视化属性控件。'
   }
@@ -746,13 +738,13 @@ export function getApiLiveCoverageSummary(): ApiLiveCoverageSummary {
   const coveredRows = rows.filter((item) => item.coverage.status === 'covered').length
   const partialRows = rows.filter((item) => item.coverage.status === 'partial').length
   const missingRows = rows.filter((item) => item.coverage.status === 'missing').length
-  const scenarioRows = rows.filter((item) => item.coverage.label === 'Scenario').length
-  const livePropRows = rows.filter((item) => item.coverage.label === 'Live prop').length
-  const eventLogRows = rows.filter((item) => item.coverage.label === 'Event log').length
-  const methodPlanRows = rows.filter((item) => item.coverage.label === 'Method plan').length
-  const slotSourceRows = rows.filter((item) => item.coverage.label === 'Slot source').length
-  const typeMapRows = rows.filter((item) => item.coverage.label === 'Type map').length
-  const sourceOnlyRows = rows.filter((item) => item.coverage.label === 'Source only').length
+  const scenarioRows = rows.filter((item) => item.coverage.label === '场景').length
+  const livePropRows = rows.filter((item) => item.coverage.label === '在线属性').length
+  const eventLogRows = rows.filter((item) => item.coverage.label === '事件日志').length
+  const methodPlanRows = rows.filter((item) => item.coverage.label === '方法计划').length
+  const slotSourceRows = rows.filter((item) => item.coverage.label === '插槽源码').length
+  const typeMapRows = rows.filter((item) => item.coverage.label === '类型映射').length
+  const sourceOnlyRows = rows.filter((item) => item.coverage.label === '仅源码').length
 
   return {
     totalRows: rows.length,

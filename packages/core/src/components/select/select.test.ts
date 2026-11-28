@@ -42,7 +42,7 @@ describe('YSelect', () => {
     })
 
     expect(wrapper.classes()).toContain('yok-select--large')
-    expect(wrapper.get('.yok-select__clear').attributes('aria-label')).toBe('Clear selection')
+    expect(wrapper.get('.yok-select__clear').attributes('aria-label')).toBe('清空选择')
 
     await wrapper.get('.yok-select__clear').trigger('click')
 
@@ -143,7 +143,7 @@ describe('YSelect', () => {
     expect(wrapper.find('[role="listbox"]').exists()).toBe(true)
 
     await wrapper.setProps({ modelValue: ['core', 'product'] })
-    await wrapper.get('[aria-label="Remove Core"]').trigger('click')
+    await wrapper.get('[aria-label="移除 Core"]').trigger('click')
     expect(wrapper.emitted('update:modelValue')?.[1]).toEqual([['product']])
     expect(wrapper.emitted('remove')?.[0]).toEqual(['core'])
 
@@ -171,8 +171,8 @@ describe('YSelect', () => {
 
     expect(wrapper.findAll('.yok-select__tag-label').map((tag) => tag.text())).toEqual(['Core', 'Product'])
     expect(wrapper.get('.yok-select__tag-summary').text()).toBe('+1')
-    expect(wrapper.find('[aria-label="Remove Admin"]').exists()).toBe(false)
-    expect(wrapper.get('.yok-select__tag-summary').attributes('aria-label')).toBe('1 more selected option')
+    expect(wrapper.find('[aria-label="移除 Admin"]').exists()).toBe(false)
+    expect(wrapper.get('.yok-select__tag-summary').attributes('aria-label')).toBe('还有 1 个已选选项')
 
     await wrapper.get('.yok-select__clear').trigger('click')
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[]])
@@ -197,7 +197,7 @@ describe('YSelect', () => {
     expect(wrapper.find('.yok-select__error').exists()).toBe(false)
   })
 
-  it('opens with keyboard and moves focus through enabled options', async () => {
+  it('keeps DOM focus on the combobox and exposes the active option through aria-activedescendant', async () => {
     const wrapper = mount(YSelect, {
       props: {
         modelValue: 'core',
@@ -211,18 +211,72 @@ describe('YSelect', () => {
       attachTo: document.body
     })
 
-    await wrapper.get('[role="combobox"]').trigger('keydown', { key: 'ArrowDown' })
+    const combobox = wrapper.get('[role="combobox"]')
+    combobox.element.focus()
+
+    await combobox.trigger('keydown', { key: 'ArrowDown' })
     expect(wrapper.find('[role="listbox"]').exists()).toBe(true)
 
     await wrapper.vm.$nextTick()
     const options = wrapper.findAll('[role="option"]')
-    expect(document.activeElement).toBe(options[0].element)
+    expect(document.activeElement).toBe(combobox.element)
+    expect(combobox.attributes('aria-activedescendant')).toBe(options[0].attributes('id'))
+    expect(options.every((option) => option.attributes('tabindex') === '-1')).toBe(true)
 
-    await wrapper.get('[role="listbox"]').trigger('keydown', { key: 'ArrowDown' })
-    expect(document.activeElement).toBe(options[2].element)
+    await combobox.trigger('keydown', { key: 'ArrowDown' })
+    expect(document.activeElement).toBe(combobox.element)
+    expect(combobox.attributes('aria-activedescendant')).toBe(options[2].attributes('id'))
 
-    await options[2].trigger('click')
+    await combobox.trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['product'])
+    expect(document.activeElement).toBe(combobox.element)
+  })
+
+  it('supports Home, End and Space without moving DOM focus into the listbox', async () => {
+    const wrapper = mount(YSelect, {
+      props: {
+        modelValue: ['core'],
+        label: 'Packages',
+        multiple: true,
+        options: [
+          { label: 'Core', value: 'core' },
+          { label: 'Admin', value: 'admin', disabled: true },
+          { label: 'Product', value: 'product' }
+        ]
+      },
+      attachTo: document.body
+    })
+
+    const combobox = wrapper.get('[role="combobox"]')
+    combobox.element.focus()
+    await combobox.trigger('keydown', { key: 'Enter' })
+    await nextTick()
+
+    const options = wrapper.findAll('[role="option"]')
+    await combobox.trigger('keydown', { key: 'End' })
+    expect(combobox.attributes('aria-activedescendant')).toBe(options[2].attributes('id'))
+
+    await combobox.trigger('keydown', { key: 'Home' })
+    expect(combobox.attributes('aria-activedescendant')).toBe(options[0].attributes('id'))
+
+    await combobox.trigger('keydown', { key: 'ArrowDown' })
+    expect(combobox.attributes('aria-activedescendant')).toBe(options[2].attributes('id'))
+
+    await combobox.trigger('keydown', { key: 'ArrowUp' })
+    expect(combobox.attributes('aria-activedescendant')).toBe(options[0].attributes('id'))
+
+    await combobox.trigger('keydown', { key: 'ArrowDown' })
+
+    await combobox.trigger('keydown', { key: ' ' })
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['core', 'product']])
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(true)
+    expect(document.activeElement).toBe(combobox.element)
+
+    await combobox.trigger('keydown', { key: 'Escape' })
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+    expect(document.activeElement).toBe(combobox.element)
+
+    wrapper.unmount()
   })
 
   it('filters options with a searchable listbox and keeps disabled options unselectable', async () => {
@@ -393,7 +447,7 @@ describe('YSelect', () => {
 
     const createOption = wrapper.get('[data-create-option="true"]')
     expect(createOption.attributes('role')).toBe('option')
-    expect(createOption.text()).toBe('Create "Design system"')
+    expect(createOption.text()).toBe('创建“Design system”')
 
     await createOption.trigger('click')
 
@@ -447,6 +501,9 @@ describe('YSelect', () => {
     expect(renderedOptions[0].text()).toContain('Package 10')
     expect(renderedOptions[0].attributes('aria-posinset')).toBe('10')
     expect(renderedOptions.at(-1)?.text()).toContain('Package 15')
+    expect(wrapper.get('[role="combobox"]').attributes('aria-activedescendant')).toBe(
+      renderedOptions[0].attributes('id')
+    )
 
     wrapper.unmount()
   })
@@ -474,15 +531,18 @@ describe('YSelect', () => {
 
     const options = wrapper.findAll('[role="option"]')
     expect(options.map((option) => option.text())).toEqual(['Button', 'Input', 'Select'])
-    expect(document.activeElement).toBe(options[0].element)
+    const combobox = wrapper.get('[role="combobox"]')
+    expect(document.activeElement).toBe(combobox.element)
+    expect(combobox.attributes('aria-activedescendant')).toBe(options[0].attributes('id'))
 
-    await wrapper.get('[role="listbox"]').trigger('keydown', { key: 'ArrowDown' })
-    expect(document.activeElement).toBe(options[1].element)
+    await combobox.trigger('keydown', { key: 'ArrowDown' })
+    expect(document.activeElement).toBe(combobox.element)
+    expect(combobox.attributes('aria-activedescendant')).toBe(options[1].attributes('id'))
 
     wrapper.unmount()
   })
 
-  it('announces empty filter results and moves from search to the first option with arrow keys', async () => {
+  it('keeps filter focus on the searchbox while aria-activedescendant moves through results', async () => {
     const wrapper = mount(YSelect, {
       props: {
         modelValue: '',
@@ -505,6 +565,7 @@ describe('YSelect', () => {
 
     const searchbox = wrapper.get('[role="searchbox"]')
     expect(document.activeElement).toBe(searchbox.element)
+    expect(searchbox.attributes('aria-expanded')).toBe('true')
 
     await searchbox.setValue('zzz')
 
@@ -514,10 +575,18 @@ describe('YSelect', () => {
     await searchbox.setValue('core')
     await searchbox.trigger('keydown', { key: 'ArrowDown' })
 
-    expect(document.activeElement).toBe(wrapper.get('[role="option"]').element)
+    expect(document.activeElement).toBe(searchbox.element)
+    expect(searchbox.attributes('aria-activedescendant')).toBe(wrapper.get('[role="option"]').attributes('id'))
 
+    await searchbox.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['core'])
+    expect(document.activeElement).toBe(combobox.element)
+
+    await combobox.trigger('click')
+    await nextTick()
     await wrapper.get('[role="searchbox"]').trigger('keydown', { key: 'Escape' })
     expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+    expect(document.activeElement).toBe(combobox.element)
 
     wrapper.unmount()
   })
@@ -637,6 +706,60 @@ describe('YSelect', () => {
     await wrapper.get('[role="listbox"]').trigger('keydown', { key: 'Escape' })
 
     expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('uses Chinese built-in text by default and keeps explicit props authoritative', async () => {
+    const wrapper = mount(YSelect, {
+      props: {
+        modelValue: '',
+        filterable: true,
+        options: []
+      },
+      attachTo: document.body
+    })
+
+    expect(wrapper.get('[role="combobox"]').text()).toContain('请选择')
+    expect(wrapper.get('[role="combobox"]').attributes('aria-label')).toBe('请选择')
+
+    await wrapper.get('[role="combobox"]').trigger('click')
+
+    expect(wrapper.get('[role="searchbox"]').attributes('placeholder')).toBe('搜索选项')
+    expect(wrapper.get('[role="status"]').text()).toBe('无匹配选项')
+
+    await wrapper.setProps({ emptyText: '没有可用软件包' })
+    expect(wrapper.get('[role="status"]').text()).toBe('没有可用软件包')
+
+    wrapper.unmount()
+  })
+
+  it('reacts to ConfigProvider locale changes', async () => {
+    const wrapper = mount(YConfigProvider, {
+      props: {
+        locale: 'en-US'
+      },
+      slots: {
+        default: () => h(YSelect, {
+          modelValue: '',
+          filterable: true,
+          options: []
+        })
+      },
+      attachTo: document.body
+    })
+
+    const select = wrapper.getComponent(YSelect)
+    expect(select.get('[role="combobox"]').text()).toContain('Select')
+
+    await select.get('[role="combobox"]').trigger('click')
+    const portal = wrapper.get('[data-yok-portal]')
+    expect(portal.get('[role="searchbox"]').attributes('placeholder')).toBe('Search options')
+    expect(portal.get('[role="status"]').text()).toBe('No matching options')
+
+    await wrapper.setProps({ locale: 'zh-CN' })
+    expect(portal.get('[role="searchbox"]').attributes('placeholder')).toBe('搜索选项')
+    expect(portal.get('[role="status"]').text()).toBe('无匹配选项')
+
     wrapper.unmount()
   })
 })

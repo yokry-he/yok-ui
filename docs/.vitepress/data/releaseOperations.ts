@@ -35,6 +35,7 @@ export interface ReleaseOperations {
   }
   vercel: {
     dashboardUrl: string
+    siteUrl: string
     buildCommand: string
     outputDirectory: string
     notes: string[]
@@ -52,11 +53,12 @@ const packageNames = [
   ['@yok-ui/core', 1, 'Core Vue components and shared styles'],
   ['@yok-ui/product', 2, 'Productivity components for command and copy workflows'],
   ['@yok-ui/admin', 2, 'Admin page, data and workflow components'],
-  ['@yok-ui/brand', 2, 'Brand and marketing-oriented components']
+  ['@yok-ui/brand', 2, 'Brand and marketing-oriented components'],
+  ['@yok-ui/i18n', 2, '组件语言包与国际化适配']
 ] as const
 
 export const releaseOperations: ReleaseOperations = {
-  version: '0.1.0',
+  version: '0.2.0',
   tag: 'latest',
   repositoryUrl,
   actionsUrl: `${repositoryUrl}/actions/workflows/publish.yml`,
@@ -79,7 +81,7 @@ export const releaseOperations: ReleaseOperations = {
       id: 'typecheck',
       label: 'TypeScript contracts',
       command: 'pnpm typecheck',
-      purpose: '验证八个 workspace package 的声明、泛型和 Vue 组件类型。',
+      purpose: '验证九个 workspace package 的声明、泛型和 Vue 组件类型。',
       caution: '发布前不能跳过，类型入口会被干净消费者安装测试复用。'
     },
     {
@@ -97,17 +99,24 @@ export const releaseOperations: ReleaseOperations = {
       caution: '这是 npm 发布前最关键的本地验证。'
     },
     {
+      id: 'trusted-publisher-status',
+      label: 'Trusted Publisher status',
+      command: 'npx --yes npm@11.18.0 trust list @yok-ui/core --json --registry https://registry.npmjs.org/',
+      purpose: '读取 npm 官方 registry 中保存的 GitHub OIDC 发布身份。',
+      caution: '八个包都应显示 publish.yml、yokry-he/yok-ui、npm Environment 和 createPackage 权限。'
+    },
+    {
       id: 'dry-run',
       label: 'Publication dry-run',
-      command: 'pnpm release:publish -- --version 0.1.0 --tag latest --dry-run',
+      command: 'pnpm release:publish -- --version 0.2.0 --tag latest --dry-run',
       purpose: '构建发布材料并查询 npm registry，不执行 npm publish。',
       caution: '用于确认包顺序、registry 状态和 publish receipt 内容。'
     },
     {
       id: 'publish-local',
       label: 'First local publication',
-      command: 'pnpm release:publish -- --version 0.1.0 --tag latest --confirm-public-release',
-      purpose: '首次公开发布八个包。本地终端会由 npm 接管交互。',
+      command: 'pnpm release:publish -- --version 0.2.0 --tag latest --confirm-public-release',
+      purpose: '公开发布九个包。本地终端会由 npm 接管交互。',
       caution: '需要先完成 npm login，并在终端中按 npm 提示完成 2FA。'
     }
   ],
@@ -122,11 +131,13 @@ export const releaseOperations: ReleaseOperations = {
     ]
   },
   vercel: {
-    dashboardUrl: 'https://vercel.com/dashboard',
+    dashboardUrl: 'https://vercel.com/yokry-projects/yok-ui',
+    siteUrl: 'https://yok-ui.vercel.app',
     buildCommand: 'pnpm docs:build',
     outputDirectory: 'docs/.vitepress/dist',
     notes: [
       'Vercel 项目根目录选择仓库根目录。',
+      'GitHub 仓库已连接，main 负责生产部署，其他分支生成 Preview。',
       'vercel.json 固定 installCommand、buildCommand 和 outputDirectory。',
       '.vercel/ 只保存本地链接状态，不提交到仓库。'
     ]
@@ -144,7 +155,7 @@ export const releaseOperations: ReleaseOperations = {
     },
     {
       label: 'Verify package on mirror',
-      command: 'npm view @yok-ui/core@0.1.0 version --registry https://registry.npmmirror.com',
+      command: 'npm view @yok-ui/core@0.2.0 version --registry https://registry.npmmirror.com',
       purpose: '确认镜像已经能读取指定版本。'
     }
   ],

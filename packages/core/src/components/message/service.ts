@@ -53,7 +53,7 @@ function normalizeOptions(input: MessageInput, tone?: YMessageTone): Required<Pi
     content: raw.content,
     duration: raw.duration ?? DEFAULT_DURATION,
     closable: raw.closable ?? true,
-    closeLabel: raw.closeLabel ?? 'Close message'
+    closeLabel: raw.closeLabel ?? ''
   }
 }
 

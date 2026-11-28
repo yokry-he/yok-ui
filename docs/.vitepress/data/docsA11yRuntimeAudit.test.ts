@@ -62,6 +62,10 @@ describe('docsA11yRuntimeAudit', () => {
 
     expect(result.passed).toBe(true)
     expect(result.issues).toEqual([])
+    expect(result.metrics).toEqual({
+      bodyOverflow: false,
+      overflowingElements: []
+    })
     expect(result.checked).toEqual(expect.arrayContaining(['structure', 'routing', 'responsive', 'live-example']))
   })
 
@@ -112,6 +116,26 @@ describe('docsA11yRuntimeAudit', () => {
       'console-error'
     ]))
     expect(result.issues.find((issue) => issue.code === 'console-error')?.message).toContain('Hydration failed')
+  })
+
+  it('reports a mobile local navigation bar that stops sticking after page scroll', () => {
+    const result = auditDocsA11yRuntimeTarget({
+      target,
+      url: 'http://127.0.0.1:5179/components/modal',
+      status: 200,
+      html: validHtml,
+      viewportId: 'mobile',
+      metrics: {
+        bodyOverflow: false,
+        overflowingElements: [],
+        localNavPresent: true,
+        localNavSticky: false
+      },
+      consoleMessages: []
+    })
+
+    expect(result.passed).toBe(false)
+    expect(result.issues.map((issue) => issue.code)).toContain('mobile-local-nav-not-sticky')
   })
 
   it('explains VitePress dev client shells instead of pretending page content was audited', () => {

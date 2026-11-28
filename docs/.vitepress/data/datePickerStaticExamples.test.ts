@@ -31,12 +31,12 @@ describe('date picker static examples', () => {
     const titles = getDocDemoTitles(source)
 
     expect(titles).toEqual([
-      'Basic usage',
-      'Shortcuts',
-      'Disabled dates',
-      'Clearable and disabled',
-      'Size and locale',
-      'Form validation'
+      '基础用法 Basic usage',
+      '快捷方式 Shortcuts',
+      '禁用日期 Disabled dates',
+      '可清空 Clearable and disabled',
+      '尺寸与语言 Size and locale',
+      '表单校验 Form validation'
     ])
 
     titles.forEach((title) => {

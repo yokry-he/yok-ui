@@ -13,18 +13,18 @@ const code = `<YRow :gutter="[16, 20]" align="stretch">
 </YRow>`
 </script>
 
-# Grid
+# 行 Row / 列 Col
 
 Grid 提供 24 栅格布局能力，用于页面区块、仪表盘指标、表单分栏和卡片列表。它补齐 Flex 和 Space 之外的“列宽比例 + 响应式断点”能力，和 Element Plus、Ant Design Vue 的 Row / Col 使用方式保持接近。
 
-::: tip TIP
+::: tip 提示 TIP
 `YRow` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Responsive grid {#grid-responsive-grid}
+## 响应式网格 Responsive grid {#grid-responsive-grid}
 
 <DocDemo
-  title="Responsive grid"
+  title="响应式网格 Responsive grid"
   description="通过 xs / md / lg 断点控制列宽，移动端堆叠，桌面端三列展示。"
   :code="code"
   :setup="setup"
@@ -52,13 +52,13 @@ Grid 提供 24 栅格布局能力，用于页面区块、仪表盘指标、表�
   </YRow>
 </DocDemo>
 
-## Grid API {#grid-api}
+## 接口说明 Grid API {#grid-api}
 
 <ComponentApiSection name="YRow" />
 
 <ComponentApiSection name="YCol" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - Grid 只负责布局，不会改变列内按钮、链接、输入框等控件的语义和键盘顺序。
 - `order`、`push`、`pull` 只适合视觉重排；重要阅读顺序仍应以 DOM 顺序为准。

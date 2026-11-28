@@ -48,8 +48,8 @@ const basicCode = [
   '<template>',
   '  <YAutocomplete',
   '    v-model="value"',
-  '    label="Component"',
-  '    placeholder="Search components"',
+  '    label="组件"',
+  '    placeholder="搜索组件"',
   '    clearable',
   '    :options="options"',
   '  />',
@@ -79,8 +79,8 @@ const stateSetup = [
   '}'
 ].join('\n')
 
-const stateCode = `<YAutocomplete v-model="loadingValue" label="Remote component" loading-text="Loading remote suggestions..." remote-error-text="Failed to load remote suggestions" :remote-method="searchRemoteComponents" :options="options" />
-<YAutocomplete v-model="emptyValue" label="Empty result" empty-text="No component suggestions" clearable :options="options" />`
+const stateCode = `<YAutocomplete v-model="loadingValue" label="远程组件" loading-text="Loading remote suggestions..." remote-error-text="Failed to load remote suggestions" :remote-method="searchRemoteComponents" :options="options" />
+<YAutocomplete v-model="emptyValue" label="空结果" empty-text="没有匹配的组件建议" clearable :options="options" />`
 
 const formSetup = [
   "import { reactive } from 'vue'",
@@ -105,11 +105,11 @@ const formSetup = [
 
 const formCode = [
   '<YForm :model="releaseForm" :rules="releaseRules">',
-  '  <YFormItem prop="componentName" label="Component name" required v-slot="{ error, invalid, labelFor, messageId, validate }">',
+  '  <YFormItem prop="componentName" label="组件名称" required v-slot="{ error, invalid, labelFor, messageId, validate }">',
   '    <YAutocomplete',
   '      :id="labelFor"',
   '      :model-value="releaseForm.componentName"',
-  '      placeholder="Button or custom component"',
+  '      placeholder="按钮或自定义组件"',
   '      clearable',
   '      :options="options"',
   '      :error="error"',
@@ -122,36 +122,36 @@ const formCode = [
 ].join('\n')
 </script>
 
-# Autocomplete
+# 自动补全 Autocomplete
 
 Autocomplete 用于“用户可以自由输入，但系统同时提供建议”的场景，例如组件搜索、命令补全、对象快速定位和远程搜索。固定选项选择应继续使用 `YSelect`。
 
-::: tip TIP
+::: tip 提示 TIP
 `YAutocomplete` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Component search {#autocomplete-component-search}
+## 组件 Component search {#autocomplete-component-search}
 
 <DocDemo
-  title="Component search"
+  title="组件 Component search"
   description="输入时按 label 和 value 过滤建议；选择建议会写入 value，但手动输入的自由文本也会保留。"
   :code="basicCode"
   :usage="['v-model', 'options', 'clearable', 'select', 'search']"
 >
   <YAutocomplete
     v-model="value"
-    label="Component"
-    placeholder="Search components"
+    label="组件"
+    placeholder="搜索组件"
     clearable
     :options="options"
   />
   <p class="demo-note">Current text: {{ value || 'empty' }}</p>
 </DocDemo>
 
-## Remote search and empty states {#autocomplete-loading-and-empty-states}
+## 远程搜索与空状态 Remote search and empty states {#autocomplete-loading-and-empty-states}
 
 <DocDemo
-  title="Remote search and empty states"
+  title="远程搜索与空状态 Remote search and empty states"
   description="远程搜索直接通过 remoteMethod 返回建议；组件会处理加载、失败和过期请求，空结果继续使用 emptyText 反馈。"
   :code="stateCode"
   :setup="stateSetup"
@@ -160,7 +160,7 @@ Autocomplete 用于“用户可以自由输入，但系统同时提供建议”�
   <div class="docs-demo-grid">
     <YAutocomplete
       v-model="loadingValue"
-      label="Remote component"
+      label="远程组件"
       loading-text="Loading remote suggestions..."
       remote-error-text="Failed to load remote suggestions"
       :remote-method="searchRemoteComponents"
@@ -168,29 +168,29 @@ Autocomplete 用于“用户可以自由输入，但系统同时提供建议”�
     />
     <YAutocomplete
       v-model="emptyValue"
-      label="Empty result"
-      empty-text="No component suggestions"
+      label="空结果"
+      empty-text="没有匹配的组件建议"
       clearable
       :options="options"
     />
   </div>
 </DocDemo>
 
-## Form Validation {#autocomplete-form-validation}
+## 表单校验 Form validation {#autocomplete-form-validation}
 
 <DocDemo
-  title="Form validation"
+  title="表单校验 Form validation"
   description="Autocomplete 可接受自由文本，表单校验应绑定输入更新事件而不是只等待建议项选择。"
   :code="formCode"
   :setup="formSetup"
   :usage="['YFormItem', 'free text', 'combobox error']"
 >
   <YForm :model="releaseForm" :rules="releaseRules">
-    <YFormItem prop="componentName" label="Component name" required v-slot="{ error, invalid, labelFor, messageId, validate }">
+    <YFormItem prop="componentName" label="组件名称" required v-slot="{ error, invalid, labelFor, messageId, validate }">
       <YAutocomplete
         :id="labelFor"
         :model-value="releaseForm.componentName"
-        placeholder="Button or custom component"
+        placeholder="按钮或自定义组件"
         clearable
         :options="options"
         :error="error"
@@ -202,11 +202,11 @@ Autocomplete 用于“用户可以自由输入，但系统同时提供建议”�
   </YForm>
 </DocDemo>
 
-## Autocomplete API {#autocomplete-api}
+## 接口说明 Autocomplete API {#autocomplete-api}
 
 <ComponentApiSection name="YAutocomplete" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 输入框使用 `role="combobox"`、`aria-autocomplete="list"`、`aria-expanded`、`aria-controls` 和 `aria-activedescendant`。
 - 建议面板使用 `role="listbox"`，建议项使用 `role="option"` 和 `aria-selected`。

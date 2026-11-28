@@ -67,20 +67,20 @@ const validationCode = [
 ].join('\n')
 </script>
 
-# Color Picker
+# 颜色选择器 Color Picker
 
 Color Picker 用于选择主题色、品牌色、状态色和轻量可视化配置。它提供原生色板、HEX 文本输入和预设色，适合主题编辑器、配置表单和内容创作工具。
 
 当前版本聚焦稳定的 HEX / HEXA 工作流：输入会规范化为 `#RRGGBB` 或 `#RRGGBBAA`，支持 3/4 位短写、透明度、触发器文本、清空、预设色、错误状态和禁用状态。
 
-::: tip TIP
+::: tip 提示 TIP
 `YColorPicker` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Accent color {#color-picker-accent-color}
+## 强调色 Accent color {#color-picker-accent-color}
 
 <DocDemo
-  title="Accent color"
+  title="强调色 Accent color"
   description="基础色值选择适合主题色、品牌色和状态色配置。"
   :code="basicCode"
   :setup="colorPickerSetup"
@@ -90,10 +90,10 @@ Color Picker 用于选择主题色、品牌色、状态色和轻量可视化配�
   <p class="demo-note">Accent: {{ accentColor }}</p>
 </DocDemo>
 
-## Brand presets {#color-picker-brand-presets}
+## 品牌预设 Brand presets {#color-picker-brand-presets}
 
 <DocDemo
-  title="Brand presets"
+  title="品牌预设 Brand presets"
   description="预设色应来自设计 token，帮助用户选择可维护的品牌颜色。"
   :code="presetsCode"
   :setup="colorPickerSetup"
@@ -103,10 +103,10 @@ Color Picker 用于选择主题色、品牌色、状态色和轻量可视化配�
   <p class="demo-note">Brand: {{ brandColor }}</p>
 </DocDemo>
 
-## Alpha and text {#color-picker-alpha-and-text}
+## 透明度 Alpha and text {#color-picker-alpha-and-text}
 
 <DocDemo
-  title="Alpha and text"
+  title="透明度 Alpha and text"
   description="showAlpha 支持 HEXA 工作流，showText 让当前色值更容易扫描和复制。"
   :code="alphaCode"
   :setup="colorPickerSetup"
@@ -116,10 +116,10 @@ Color Picker 用于选择主题色、品牌色、状态色和轻量可视化配�
   <p class="demo-note">Overlay: {{ overlayColor }}</p>
 </DocDemo>
 
-## Optional color {#color-picker-optional-color}
+## 可选值 Optional color {#color-picker-optional-color}
 
 <DocDemo
-  title="Optional color"
+  title="可选值 Optional color"
   description="空值适合可继承或可关闭的主题槽位，placeholder 说明建议色值。"
   :code="optionalCode"
   :setup="colorPickerSetup"
@@ -129,10 +129,10 @@ Color Picker 用于选择主题色、品牌色、状态色和轻量可视化配�
   <p class="demo-note">Empty values are allowed for optional theme slots.</p>
 </DocDemo>
 
-## Form validation {#color-picker-form-validation}
+## 表单校验 Form validation {#color-picker-form-validation}
 
 <DocDemo
-  title="Form validation"
+  title="表单校验 Form validation"
   description="invalid 与 error 用于业务校验，并通过 aria-describedby 连接帮助文本。"
   :code="validationCode"
   :setup="colorPickerSetup"
@@ -151,7 +151,7 @@ Color Picker 用于选择主题色、品牌色、状态色和轻量可视化配�
   <p id="brand-required-color-help" class="demo-note">Choose one approved brand token before publishing.</p>
 </DocDemo>
 
-## Usage notes {#color-picker-usage-notes}
+## 使用说明 Usage notes {#color-picker-usage-notes}
 
 - 默认使用 6 位 HEX，适合主题色、品牌色和状态色；开启 `showAlpha` 后可提交 4 位或 8 位 HEXA。
 - `showText` 适合在触发器内直接展示当前色值，配置表单和主题面板会更容易扫描。
@@ -161,11 +161,11 @@ Color Picker 用于选择主题色、品牌色、状态色和轻量可视化配�
 - 表单容器接入时建议传入稳定 `id` 和 `ariaDescribedby`，让帮助文本、错误文本与原生色板和 HEX 输入都建立可审计关联。
 - 如果业务需要限制品牌色，优先结合 `presets`、`invalid` 和 `error` 展示明确原因，而不是只依赖红色边框。
 
-## Color Picker API {#color-picker-api}
+## 接口说明 Color Picker API {#color-picker-api}
 
 <ComponentApiSection name="YColorPicker" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 原生 `input type="color"` 保留系统色板能力，并与可见色块组合。
 - HEX 文本输入保留原生 input 语义，支持粘贴、键盘编辑和表单校验。

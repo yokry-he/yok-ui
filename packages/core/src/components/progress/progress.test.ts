@@ -3,6 +3,17 @@ import { describe, expect, it } from 'vitest'
 import YProgress from './YProgress.vue'
 
 describe('YProgress', () => {
+  it('uses the Chinese language pack when no label is provided', () => {
+    const wrapper = mount(YProgress, {
+      props: {
+        value: 42
+      }
+    })
+
+    expect(wrapper.text()).toContain('进度')
+    expect(wrapper.get('[role="progressbar"]').attributes('aria-label')).toBe('进度')
+  })
+
   it('renders a labeled progressbar with value text', () => {
     const wrapper = mount(YProgress, {
       props: {
@@ -37,6 +48,13 @@ describe('YProgress', () => {
     expect(high.attributes('style')).toContain('--yok-progress-value: 100%')
     expect(low.get('[role="progressbar"]').attributes('aria-valuenow')).toBe('0')
     expect(low.attributes('style')).toContain('--yok-progress-value: 0%')
+  })
+
+  it('无效数值回退到零，避免向进度条和辅助技术输出 NaN', () => {
+    const wrapper = mount(YProgress, { props: { value: Number.NaN } })
+    expect(wrapper.get('[role="progressbar"]').attributes('aria-valuenow')).toBe('0')
+    expect(wrapper.get('.yok-progress__value').text()).toBe('0%')
+    expect(wrapper.attributes('style')).toContain('--yok-progress-value: 0%')
   })
 
   it('supports tones, sizes, and striped state', () => {

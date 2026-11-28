@@ -38,11 +38,11 @@ describe('YSavedViewManager', () => {
     })
 
     expect(wrapper.attributes('aria-label')).toBe('Manage component views')
-    expect(wrapper.text()).toContain('Manage saved views')
+    expect(wrapper.text()).toContain('管理已保存视图')
     expect(wrapper.text()).toContain('Release queue')
     expect(wrapper.text()).toContain('Beta components ready for review')
-    expect(wrapper.text()).toContain('Current')
-    expect(wrapper.text()).toContain('Default')
+    expect(wrapper.text()).toContain('当前')
+    expect(wrapper.text()).toContain('默认')
   })
 
   it('renames and edits a saved view description through update:items', async () => {
@@ -120,7 +120,7 @@ describe('YSavedViewManager', () => {
     expect(duplicatePayload.item).toEqual(views[0])
     expect(duplicatePayload.items).toHaveLength(4)
     expect(duplicatePayload.items[1]).toMatchObject({
-      label: 'Release queue copy',
+      label: 'Release queue 副本',
       value: 'release-copy'
     })
     expect(wrapper.emitted('delete')?.[0]).toEqual([views[1]])

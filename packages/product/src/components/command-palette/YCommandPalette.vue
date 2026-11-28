@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
+import { useYokConfig } from '@yok-ui/core'
 
 defineOptions({
   name: 'YCommandPalette'
@@ -13,13 +14,21 @@ export interface YokCommand {
 interface Props {
   open: boolean
   commands: YokCommand[]
+  ariaLabel?: string
+  placeholder?: string
+  emptyText?: string
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  ariaLabel: '',
+  placeholder: '',
+  emptyText: ''
+})
 const emit = defineEmits<{
   close: []
   select: [command: YokCommand]
 }>()
+const yokConfig = useYokConfig()
 
 const query = ref('')
 const inputRef = ref<HTMLInputElement | null>(null)
@@ -35,6 +44,9 @@ const filteredCommands = computed(() => {
 })
 const activeCommand = computed(() => filteredCommands.value[activeIndex.value])
 const activeDescendant = computed(() => (activeCommand.value ? `yok-command-${activeCommand.value.id}` : undefined))
+const resolvedAriaLabel = computed(() => props.ariaLabel || yokConfig.t('commandPalette.ariaLabel'))
+const resolvedPlaceholder = computed(() => props.placeholder || yokConfig.t('commandPalette.placeholder'))
+const resolvedEmptyText = computed(() => props.emptyText || yokConfig.t('commandPalette.empty'))
 
 function select(command: YokCommand) {
   emit('select', command)
@@ -76,13 +88,19 @@ watch(
 
 <template>
   <Transition name="yok-modal-layer">
-    <div v-if="open" class="yok-command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div
+      v-if="open"
+      class="yok-command-palette"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="resolvedAriaLabel"
+    >
       <div class="yok-command-palette__panel">
         <input
           ref="inputRef"
           v-model="query"
           class="yok-command-palette__input yok-focus-ring"
-          placeholder="Search commands"
+          :placeholder="resolvedPlaceholder"
           role="combobox"
           aria-autocomplete="list"
           aria-controls="yok-command-list"
@@ -110,7 +128,7 @@ watch(
             {{ command.label }}
           </button>
           <div v-if="filteredCommands.length === 0" class="yok-command-palette__empty" role="status">
-            No commands found
+            {{ resolvedEmptyText }}
           </div>
         </div>
       </div>

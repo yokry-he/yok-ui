@@ -1,5 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { h } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YImage from './YImage.vue'
 
 enableAutoUnmount(afterEach)
@@ -104,5 +106,26 @@ describe('YImage', () => {
     await wrapper.setProps({ previewOpen: false })
 
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
+  it('localizes default status and preview labels through the provider', async () => {
+    const wrapper = mount({
+      setup() {
+        return () => h(YConfigProvider, { locale: 'ja-JP' }, () => h(YImage, {
+          src: '/cover.png',
+          alt: '表紙',
+          preview: true
+        }))
+      }
+    })
+
+    expect(wrapper.get('.yok-image__placeholder').text()).toBe('読み込み中...')
+    expect(wrapper.get('.yok-image__placeholder').attributes('aria-label')).toBe('表紙を読み込み中')
+    expect(wrapper.get('.yok-image__button').attributes('aria-label')).toBe('表紙をプレビュー')
+
+    await wrapper.get('.yok-image__button').trigger('click')
+
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('表紙をプレビュー')
+    expect(wrapper.get('[data-image-preview-close]').attributes('aria-label')).toBe('画像プレビューを閉じる')
   })
 })

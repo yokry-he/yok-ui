@@ -91,14 +91,42 @@ describe('YInput', () => {
 
     expect(input.attributes('type')).toBe('password')
     expect(toggle.attributes('aria-pressed')).toBe('false')
-    expect(toggle.attributes('aria-label')).toBe('Show password')
+    expect(toggle.attributes('aria-label')).toBe('显示密码')
+    expect(toggle.text()).toBe('显示')
 
     await toggle.trigger('click')
 
     expect(wrapper.get('input').attributes('type')).toBe('text')
     expect(wrapper.get('.yok-input__password-toggle').attributes('aria-pressed')).toBe('true')
-    expect(wrapper.get('.yok-input__password-toggle').attributes('aria-label')).toBe('Hide password')
+    expect(wrapper.get('.yok-input__password-toggle').attributes('aria-label')).toBe('隐藏密码')
+    expect(wrapper.get('.yok-input__password-toggle').text()).toBe('隐藏')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('follows ConfigProvider locale for built-in action labels', async () => {
+    const wrapper = mount(YConfigProvider, {
+      props: {
+        locale: 'en-US'
+      },
+      slots: {
+        default: () => h(YInput, {
+          modelValue: 'secret-token',
+          type: 'password',
+          showPassword: true,
+          clearable: true
+        })
+      }
+    })
+
+    expect(wrapper.get('.yok-input__password-toggle').attributes('aria-label')).toBe('Show password')
+    expect(wrapper.get('.yok-input__password-toggle').text()).toBe('Show')
+    expect(wrapper.get('.yok-input__clear').attributes('aria-label')).toBe('Clear input')
+
+    await wrapper.setProps({ locale: 'zh-CN' })
+
+    expect(wrapper.get('.yok-input__password-toggle').attributes('aria-label')).toBe('显示密码')
+    expect(wrapper.get('.yok-input__password-toggle').text()).toBe('显示')
+    expect(wrapper.get('.yok-input__clear').attributes('aria-label')).toBe('清空输入内容')
   })
 
   it('uses ConfigProvider size when no explicit size is provided', () => {
@@ -184,4 +212,18 @@ describe('YInput source styles', () => {
     expect(source).toContain('.yok-input__password-toggle')
     expect(source).toContain('width: 48px;')
   })
+})
+
+it('拼音候选阶段保留输入，只在确认后更新模型，并关联标签和错误', async () => {
+  const wrapper = mount(YInput, { props: { label: '资源名称', error: '名称重复' } })
+  const input = wrapper.get('input')
+  expect(wrapper.get('label').attributes('for')).toBe(input.attributes('id'))
+  expect(input.attributes('aria-describedby')).toBe(wrapper.get('[role="alert"]').attributes('id'))
+  await input.trigger('compositionstart')
+  input.element.value = 'pin'
+  await input.trigger('input')
+  expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  input.element.value = '品'
+  await input.trigger('compositionend')
+  expect(wrapper.emitted('update:modelValue')).toEqual([['品']])
 })

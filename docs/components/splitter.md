@@ -43,18 +43,18 @@ const controlledCode = [
 ].join('\n')
 </script>
 
-# Splitter
+# 分隔面板 Splitter
 
 Splitter 用于把一个工作区拆成可调整的多个面板。它适合文档导航、编辑器预览、后台详情页和调试台这类需要用户分配空间的场景；如果只是静态页面骨架，优先使用 `YLayout`。
 
-::: tip TIP
+::: tip 提示 TIP
 `YSplitter` 文档已按 Select 页面同一套结构组织：每个场景独立成段，示例块保留 TS/JS 切换、复制代码和展开源码，API 与可访问性约定集中在页尾。
 :::
 
-## Workspace panels {#splitter-workspace-panels}
+## 工作区 Workspace panels {#splitter-workspace-panels}
 
 <DocDemo
-  title="Workspace panels"
+  title="工作区 Workspace panels"
   description="拖拽分隔条调整左右面板。导航面板可以折叠，主内容会自动获得剩余空间。"
   :code="basicCode"
   :usage="['panels', 'named slots', 'collapsible', 'resize']"
@@ -78,10 +78,10 @@ Splitter 用于把一个工作区拆成可调整的多个面板。它适合文�
   </YSplitter>
 </DocDemo>
 
-## Controlled sizes {#splitter-controlled-sizes}
+## 受控模式 Controlled sizes {#splitter-controlled-sizes}
 
 <DocDemo
-  title="Controlled sizes"
+  title="受控模式 Controlled sizes"
   description="使用 v-model 保存面板尺寸，适合从用户偏好、路由状态或本地工作区配置恢复布局。"
   :code="controlledCode"
   :usage="['v-model', 'keyboardStep', 'resizeEnd']"
@@ -106,11 +106,11 @@ Splitter 用于把一个工作区拆成可调整的多个面板。它适合文�
   </YSplitter>
 </DocDemo>
 
-## Splitter API {#splitter-api}
+## 接口说明 Splitter API {#splitter-api}
 
 <ComponentApiSection name="YSplitter" />
 
-## Accessibility {#accessibility}
+## 无障碍访问 Accessibility {#accessibility}
 
 - 分隔条使用 `role="separator"`，并根据布局设置 `aria-orientation`。
 - 分隔条提供 `aria-valuemin`、`aria-valuemax` 和 `aria-valuenow`，辅助技术可以感知当前尺寸。

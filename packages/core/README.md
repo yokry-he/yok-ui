@@ -1,14 +1,14 @@
 # @yok-ui/core
 
-Fresh, cute and production-minded Vue 3 core components for Yok UI.
+Yok UI 的 Vue 3 核心组件包，提供清爽、友好并适合生产环境的基础组件、全局配置和交互基础设施。
 
-## Install
+## 安装
 
 ```bash
 pnpm add @yok-ui/core @yok-ui/themes
 ```
 
-## Full import
+## 完整引入
 
 ```ts
 import { createApp } from 'vue'
@@ -27,13 +27,91 @@ createApp(App).use(YokCore, {
 }).mount('#app')
 ```
 
-Application-level options are inherited by every component. Wrap a subtree in `YConfigProvider` when a page needs its own locale, direction, theme, font, z-index baseline, token overrides or component defaults.
+应用级配置会被所有后代组件继承。当某个页面或子树需要独立的语言、文字方向、主题、字体、层级基线、Token 或组件默认值时，可以使用 `YConfigProvider` 局部覆盖。
 
-## On-demand import
+## 全局外观偏好
+
+`createYokPreferences` 负责管理语言、主题模式、具体主题和字体偏好，并可持久化到 `localStorage`。它不会创建模块级单例，因此 SSR、多应用实例和测试环境可以分别创建自己的状态。
+
+命名渐变主题使用同一个偏好实例管理。调用 `saveGradient({ name, seed, style, mode })` 收藏配方，`selectGradient(name)` 应用到全局。`updateGradient(originalName, recipe)` 可以原位更新或重命名，`deleteGradient(name)` 删除配方。传入可选参数，例如 `saveGradient(recipe, true)` 或 `updateGradient(originalName, recipe, true)`，可以在一次持久化写入中保存并应用配方。三个写入方法成功返回 `undefined`，失败返回可展示的中文提示。编辑当前配方时，名称、家族与配色一起更新；删除当前配方时保留其内置家族和明暗模式。
+
+
+```ts
+import { createApp } from 'vue'
+import YokCore, { createYokPreferences } from '@yok-ui/core'
+import '@yok-ui/themes/all.css'
+import '@yok-ui/core/style.css'
+import App from './App.vue'
+
+const app = createApp(App)
+const preferences = createYokPreferences({
+  storageKey: 'my-app:preferences:v1'
+})
+
+app.use(YokCore)
+app.use(preferences)
+app.mount('#app')
+```
+
+在应用根组件中，将偏好状态传给 `YConfigProvider`：
 
 ```vue
 <script setup lang="ts">
-import { YButton, YCheckTag, YConfigProvider, YDateTimePicker, YInput, YInputOtp, YInputTag, YTimeSelect } from '@yok-ui/core'
+import { YConfigProvider, useYokPreferences } from '@yok-ui/core'
+
+const preferences = useYokPreferences()
+</script>
+
+<template>
+  <YConfigProvider v-bind="preferences.providerProps.value">
+    <RouterView />
+  </YConfigProvider>
+</template>
+```
+
+常用操作：
+
+```ts
+preferences.setColorMode('system')
+preferences.setTheme('yok-mint')
+preferences.setLocale('zh-CN')
+preferences.setFont('rounded')
+preferences.reset()
+```
+
+`colorMode` 支持 `light`、`dark` 和 `system`。深色模式会使用 `yok-ink`；系统模式会监听 `prefers-color-scheme`。运行时还会同步根节点的 `lang`、`dir`、`data-yok-theme`、`data-yok-color-mode` 与字体 CSS 变量。
+
+> SSR 注意：服务端渲染时不会访问 `window` 或 `localStorage`。请在客户端挂载后启动偏好同步，或通过 `storage: false` 禁用持久化并自行注入存储适配器。
+
+## 按需引入
+
+需要最稳定的组件级裁剪时，推荐同时使用 JavaScript 和 CSS 组件子路径；主题和基础样式在应用入口各导入一次即可。
+
+```ts
+import { YButton, YButtonGroup } from '@yok-ui/core/button'
+import { YInput } from '@yok-ui/core/input'
+import '@yok-ui/themes/yok-light.css'
+import '@yok-ui/core/styles/base.css'
+import '@yok-ui/core/button/style.css'
+import '@yok-ui/core/input/style.css'
+```
+
+`@yok-ui/core/style.css` 仍是受支持的完整样式入口。使用 `@yok-ui/resolver` 时不需要手写组件 CSS，Resolver 会默认生成这些按需样式导入。
+
+包根入口仍可用于一次导入多个组件：
+
+```vue
+<script setup lang="ts">
+import {
+  YButton,
+  YCheckTag,
+  YConfigProvider,
+  YDateTimePicker,
+  YInput,
+  YInputOtp,
+  YInputTag,
+  YTimeSelect
+} from '@yok-ui/core'
 import type { YokThemeTokens } from '@yok-ui/themes'
 
 const yokCustomTheme = {
@@ -86,31 +164,33 @@ const yokCustomTheme = {
 </script>
 
 <template>
-  <YConfigProvider locale="en-US" theme="yok-light" font="system" :tokens="yokCustomTheme">
-    <YInput label="Project name" />
-    <YDateTimePicker label="Release at" model-value="2026-07-04 20:30" />
-    <YTimeSelect label="Start time" model-value="09:00" start="08:30" end="18:30" step="00:15" />
-    <YInputOtp label="Verification code" :length="6" />
-    <YInputTag label="Tags" placeholder="Press Enter to add" />
-    <YCheckTag checked tone="success">Core</YCheckTag>
-    <YButton variant="primary">Create</YButton>
+  <YConfigProvider locale="zh-CN" theme="yok-light" font="system" :tokens="yokCustomTheme">
+    <YInput label="项目名称" />
+    <YDateTimePicker label="发布时间" model-value="2026-07-04 20:30" />
+    <YTimeSelect label="开始时间" model-value="09:00" start="08:30" end="18:30" step="00:15" />
+    <YInputOtp label="验证码" :length="6" />
+    <YInputTag label="标签" placeholder="按 Enter 添加" />
+    <YCheckTag checked tone="success">核心包</YCheckTag>
+    <YButton variant="primary">创建</YButton>
   </YConfigProvider>
 </template>
 ```
 
-`YThemeProvider` remains available as a compatibility facade for existing theme-only usage.
+`YThemeProvider` 仍作为兼容入口保留，用于已有的仅主题配置场景。只需要基础焦点环和共享工具样式时，可单独引入 `@yok-ui/core/styles/base.css`，无需加载全部组件样式。
 
-Use `@yok-ui/core/styles/base.css` only when you need the base focus ring and shared utilities without the full component CSS.
+## 交互基础设施
 
-## Interaction foundations
+对于浮层定位、焦点约束等高风险交互，Yok UI 优先使用成熟基础库，并通过内部适配层保持公共 API 稳定。
 
-Yok UI does not hand-roll critical floating and overlay behavior when a mature library is a better fit.
-
-| Area | Foundation | Used by |
+| 能力 | 基础库 | 使用组件 |
 | --- | --- | --- |
-| Floating positioning | `@floating-ui/vue` | Tooltip, Popover, Dropdown, Select, Cascader, TreeSelect, DatePicker, TimePicker |
-| Modal focus management | `focus-trap` | Modal, Drawer, MessageBox, Tour |
-| Layer order | `useLayerStack` | Floating layers, overlays and toast-like surfaces |
-| Outside dismiss | `useDismissableLayer` | Click-triggered non-modal floating layers |
+| 浮层定位与碰撞处理 | `@floating-ui/vue` | Tooltip、Popover、Dropdown、Select、Cascader、TreeSelect、DatePicker、TimePicker |
+| 模态焦点管理 | `focus-trap` | Modal、Drawer、MessageBox、Tour |
+| 全局层级顺序 | `useLayerStack` | 浮层、遮罩层与消息反馈组件 |
+| 点击外部关闭 | `useDismissableLayer` | 点击触发的非模态浮层 |
 
-The wrapper composables keep Yok UI's public API stable while delegating collision handling, auto updates and focus trapping to battle-tested primitives.
+内部 composable 统一处理自动更新、边界碰撞、焦点恢复和关闭逻辑，业务组件无需依赖第三方库的内部 DOM 结构。
+
+## 主题作用域
+
+在 `YConfigProvider` 上设置 `themeFamily` 和 `themeMode`。子级可单独覆盖模式、密度、字体、动效和令牌。浮层默认跟随最近作用域。全局选项、旧存储迁移和完整用法见 [V2 迁移指南](../../docs/guide/theme-migration-v2.md)。

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, useId } from 'vue'
 import { useDismissableLayer } from '../../composables/useDismissableLayer'
 import { useFloatingLayer } from '../../composables/useFloatingLayer'
+import { useYokConfig } from '../config-provider'
 
 defineOptions({
   name: 'YPopover'
@@ -26,6 +27,7 @@ interface Props {
   open?: boolean
   title?: string
   content?: string
+  triggerLabel?: string
   placement?: YPopoverPlacement
   trigger?: YPopoverTrigger
   disabled?: boolean
@@ -33,24 +35,28 @@ interface Props {
   hideDelay?: number | string
   closeOnEscape?: boolean
   closeOnOutsidePointer?: boolean
+  width?: number | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   open: undefined,
   title: '',
   content: '',
+  triggerLabel: '',
   placement: 'bottom',
   trigger: 'click',
   disabled: false,
   showDelay: 0,
   hideDelay: 0,
   closeOnEscape: true,
-  closeOnOutsidePointer: true
+  closeOnOutsidePointer: true,
+  width: undefined
 })
 
 const emit = defineEmits<{
   'update:open': [value: boolean]
 }>()
+const yokConfig = useYokConfig()
 
 const generatedId = useId()
 const internalOpen = ref(false)
@@ -62,6 +68,14 @@ const isControlled = computed(() => props.open !== undefined)
 const open = computed(() => props.disabled ? false : isControlled.value ? Boolean(props.open) : internalOpen.value)
 const popoverId = computed(() => `yok-popover-${generatedId}`)
 const floatingPlacement = computed(() => props.placement)
+const panelWidthStyle = computed(() => {
+  if (props.width === undefined || props.width === '') {
+    return undefined
+  }
+
+  const width = typeof props.width === 'number' ? `${Math.max(0, props.width)}px` : props.width
+  return { '--yok-popover-panel-width': width }
+})
 const { floatingStyles } = useFloatingLayer(triggerRef, panelRef, {
   open,
   placement: floatingPlacement,
@@ -124,16 +138,19 @@ function toggle() {
   requestOpen(!open.value)
 }
 
+let restoringFocus = false
 function closeAndFocusTrigger() {
   requestOpen(false)
+  restoringFocus = true
   triggerRef.value?.focus()
+  restoringFocus = false
 }
 
 const { layerStyle } = useDismissableLayer({
   open,
   reference: triggerRef,
   floating: panelRef,
-  onDismiss: closeAndFocusTrigger,
+  onDismiss: event => event.type === 'keydown' ? closeAndFocusTrigger() : requestOpen(false),
   closeOnEscape: computed(() => props.closeOnEscape),
   closeOnOutsidePointer: computed(() => props.closeOnOutsidePointer)
 })
@@ -157,19 +174,21 @@ function handleMouseleave() {
 }
 
 function handleFocusin() {
+  if (restoringFocus) return
   if (props.trigger === 'hover' || props.trigger === 'focus') {
     requestOpen(true, true)
   }
 }
 
-function handleFocusout() {
+function handleFocusout(event: FocusEvent) {
+  if (event.relatedTarget instanceof Node && (triggerRef.value?.contains(event.relatedTarget) || panelRef.value?.contains(event.relatedTarget))) return
   if (props.trigger === 'hover' || props.trigger === 'focus') {
     requestOpen(false, true)
   }
 }
 
 function handleKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && props.closeOnEscape && !event.isComposing && event.keyCode !== 229) {
     event.preventDefault()
     closeAndFocusTrigger()
     return
@@ -197,6 +216,7 @@ onBeforeUnmount(clearOpenTimer)
       :tabindex="disabled ? -1 : 0"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="disabled ? undefined : popoverId"
+      :aria-label="triggerLabel || undefined"
       :aria-disabled="disabled ? 'true' : undefined"
       @click="handleClick"
       @mouseenter="handleMouseenter"
@@ -205,7 +225,7 @@ onBeforeUnmount(clearOpenTimer)
       @focusout="handleFocusout"
       @keydown="handleKeydown"
     >
-      <slot name="trigger">Open popover</slot>
+      <slot name="trigger">{{ yokConfig.t('popover.open') }}</slot>
     </span>
     <Transition name="yok-floating-layer">
       <span
@@ -213,9 +233,12 @@ onBeforeUnmount(clearOpenTimer)
         :id="popoverId"
         ref="panelRef"
         class="yok-popover__panel"
+        :class="{ 'yok-popover__panel--custom-width': width !== undefined && width !== '' }"
         role="dialog"
-        :aria-label="title || 'Popover'"
-        :style="[floatingStyles, layerStyle]"
+        @focusin="handleFocusin"
+        @focusout="handleFocusout"
+        :aria-label="title || yokConfig.t('popover.ariaLabel')"
+        :style="[floatingStyles, layerStyle, panelWidthStyle]"
       >
         <strong v-if="title" class="yok-popover__title">{{ title }}</strong>
         <span v-if="content" class="yok-popover__content">{{ content }}</span>
@@ -249,12 +272,18 @@ onBeforeUnmount(clearOpenTimer)
   gap: var(--yok-space-2);
   border: 1px solid var(--yok-color-border);
   border-radius: var(--yok-radius-lg);
-  background: var(--yok-color-surface);
+  background-color: var(--yok-color-surface);
+  background-image: var(--yok-semantic-surface-image, none);
   box-shadow: var(--yok-shadow-pop);
   color: var(--yok-color-text);
   overflow-wrap: anywhere;
   padding: var(--yok-space-4);
   word-break: break-word;
+}
+
+.yok-popover__panel--custom-width {
+  width: min(var(--yok-popover-panel-width), calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
 }
 
 .yok-popover__title {

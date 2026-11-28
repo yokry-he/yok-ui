@@ -57,7 +57,7 @@ function createHarness({
     lookupCalls,
     receipts,
     adapters: {
-      buildArtifacts: async (options: Record<string, any>) => {
+      loadArtifacts: async (options: Record<string, any>) => {
         expect(options.version).toBe(version)
         return artifacts
       },
@@ -283,6 +283,27 @@ describe('lookupRegistryIntegrity', () => {
 })
 
 describe('publishRelease', () => {
+  it('loads the verified artifact set and never invokes a legacy rebuild adapter', async () => {
+    const harness = createHarness()
+    let loaded = false
+
+    await publishRelease({
+      version,
+      adapters: {
+        ...harness.adapters,
+        loadArtifacts: async () => {
+          loaded = true
+          return harness.artifacts
+        },
+        buildArtifacts: async () => {
+          throw new Error('publish must not rebuild artifacts')
+        }
+      }
+    })
+
+    expect(loaded).toBe(true)
+  })
+
   it('dry-runs all packages in dependency order without npm publish', async () => {
     const harness = createHarness()
     const result = await publishRelease({ version, adapters: harness.adapters })
@@ -294,6 +315,38 @@ describe('publishRelease', () => {
       releasePackageNames.map((name) => [name, 'planned'])
     )
     expect(harness.receipts.at(-1)?.completedAt).toBeTruthy()
+  })
+
+  it('records the exact source revision and release toolchain without reading arbitrary environment values', async () => {
+    const harness = createHarness()
+    const result = await publishRelease({
+      version,
+      adapters: {
+        ...harness.adapters,
+        releaseContext: {
+          repository: 'yokry-he/yok-ui',
+          commit: '0123456789abcdef',
+          workflowRef: 'yokry-he/yok-ui/.github/workflows/publish.yml@refs/heads/main',
+          runId: '1234',
+          runAttempt: '2'
+        }
+      }
+    })
+
+    expect(result).toMatchObject({
+      schemaVersion: 2,
+      source: {
+        repository: 'yokry-he/yok-ui',
+        commit: '0123456789abcdef',
+        workflowRef: 'yokry-he/yok-ui/.github/workflows/publish.yml@refs/heads/main',
+        runId: '1234',
+        runAttempt: '2'
+      },
+      toolchain: {
+        node: process.version,
+        packageManager: 'pnpm@10.12.1'
+      }
+    })
   })
 
   it('requires explicit confirmation before a mutating release', async () => {
@@ -631,7 +684,7 @@ describe('publishRelease', () => {
     })
 
     expect(result.packages[0].status).toBe('skipped')
-    expect(harness.commandCalls).toHaveLength(7)
+    expect(harness.commandCalls).toHaveLength(8)
   })
 
   it.each([null, 'sha512-different'])('fails on existing missing or mismatched integrity %s', async (integrity) => {
@@ -688,7 +741,7 @@ describe('publishRelease', () => {
     })
 
     expect(result.packages.slice(0, 3).every(({ status }: any) => status === 'skipped')).toBe(true)
-    expect(harness.commandCalls).toHaveLength(5)
+    expect(harness.commandCalls).toHaveLength(6)
   })
 
   it('stores only a workspace-relative receipt path and no absolute artifact paths', async () => {
@@ -741,7 +794,7 @@ describe('publishRelease', () => {
       version,
       adapters: {
         ...harness.adapters,
-        buildArtifacts: async () => harness.artifacts.slice(0, 7)
+        loadArtifacts: async () => harness.artifacts.slice(0, 7)
       }
     })).rejects.toThrow()
 

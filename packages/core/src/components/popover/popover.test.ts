@@ -1,9 +1,19 @@
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { describe, expect, it } from 'vitest'
+import { YConfigProvider } from '../config-provider'
 import YPopover from './YPopover.vue'
 
 describe('YPopover', () => {
+  it('默认使用中文触发器和面板可访问文案', () => {
+    const wrapper = mount(YConfigProvider, {
+      slots: { default: () => h(YPopover, { open: true }) }
+    })
+
+    expect(wrapper.get('.yok-popover__trigger').text()).toBe('打开气泡卡片')
+    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('气泡卡片')
+  })
+
   it('emits open updates from trigger', async () => {
     const wrapper = mount(YPopover, {
       props: {
@@ -44,6 +54,21 @@ describe('YPopover', () => {
 
     expect(trigger.attributes('aria-controls')).toBe(panel.attributes('id'))
     expect(panel.attributes('aria-label')).toBe('Release note')
+  })
+
+  it('supports an explicit panel width without relying on internal CSS overrides', () => {
+    const wrapper = mount(YPopover, {
+      props: {
+        open: true,
+        title: '外观设置',
+        triggerLabel: '打开外观设置',
+        width: 420
+      }
+    })
+
+    expect(wrapper.get('[role="dialog"]').attributes('style')).toContain('--yok-popover-panel-width: 420px')
+    expect(wrapper.get('[role="dialog"]').classes()).toContain('yok-popover__panel--custom-width')
+    expect(wrapper.get('.yok-popover__trigger').attributes('aria-label')).toBe('打开外观设置')
   })
 
   it('closes from escape and restores focus to trigger', async () => {

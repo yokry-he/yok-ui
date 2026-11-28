@@ -54,9 +54,12 @@ describe('YThemeProvider', () => {
       }
     })
 
-    expect(wrapper.attributes('style')).toContain('--yok-color-primary: #9f345f;')
-    expect(wrapper.attributes('style')).toContain('--yok-color-surface: #fffaff;')
-    expect(wrapper.attributes('style')).toContain('--yok-radius-md: 16px;')
+    expect(wrapper.attributes('style')).toContain('--yok-semantic-action-primary-default: #9f345f;')
+    expect(wrapper.attributes('style')).toContain('--yok-semantic-surface-default: #fffaff;')
+    expect(wrapper.attributes('style')).toContain('--yok-primitive-radius-md: 16px;')
+    expect(wrapper.attributes('style')).toContain(
+      '--yok-color-primary: var(--yok-semantic-action-primary-default);'
+    )
     expect(wrapper.text()).toContain('Preview')
   })
 
@@ -77,5 +80,50 @@ describe('YThemeProvider', () => {
     expect(output.attributes('data-theme')).toBe('yok-ocean')
     expect(output.attributes('data-density')).toBe('compact')
     expect(output.attributes('data-font')).toBe('humanist')
+  })
+
+  it('reuses ConfigProvider V2 theme runtime instead of creating a separate theme path', () => {
+    const wrapper = mount(YThemeProvider, {
+      props: {
+        themeFamily: 'candy-lab',
+        themeMode: 'dark',
+        themeDensity: 'compact',
+        themeFont: 'rounded',
+        themeMotion: 'none',
+        themeOverrides: {
+          semantic: { control: { minHeight: '39px' } }
+        }
+      },
+      slots: { default: '<button>V2 preview</button>' }
+    })
+
+    expect(wrapper.attributes('data-yok-theme-family')).toBe('candy-lab')
+    expect(wrapper.attributes('data-yok-theme-mode')).toBe('dark')
+    expect(wrapper.attributes('data-yok-density')).toBe('compact')
+    expect(wrapper.attributes('data-yok-font')).toBe('rounded')
+    expect(wrapper.attributes('data-yok-motion')).toBe('none')
+    expect(wrapper.attributes('style')).toContain('--yok-semantic-control-min-height: 39px')
+  })
+
+  it('inherits all theme fields when an empty ThemeProvider is nested', () => {
+    const wrapper = mount(YThemeProvider, {
+      props: {
+        themeFamily: 'editorial',
+        themeMode: 'dark',
+        themeDensity: 'compact',
+        themeFont: 'serif',
+        themeMotion: 'expressive'
+      },
+      slots: {
+        default: () => h(YThemeProvider, null, () => h(ThemeConfigConsumer))
+      }
+    })
+    const providers = wrapper.findAll('.yok-config-provider')
+
+    expect(providers[1].attributes('data-yok-theme-family')).toBe('editorial')
+    expect(providers[1].attributes('data-yok-theme-mode')).toBe('dark')
+    expect(providers[1].attributes('data-yok-density')).toBe('compact')
+    expect(providers[1].attributes('data-yok-font')).toBe('serif')
+    expect(providers[1].attributes('data-yok-motion')).toBe('expressive')
   })
 })

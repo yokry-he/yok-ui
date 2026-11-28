@@ -113,6 +113,7 @@ const basicCode = [
 
 const asideCode = [
   '<YCrudLayout',
+  '  :heading-level="3"',
   '  title="Release queue"',
   '  eyebrow="Admin"',
   '  description="Use workflow context next to the resource table."',
@@ -178,6 +179,7 @@ Review Workflow 用于审核、发布、驳回和要求修改等后台流程。�
   :usage="['crud aside', 'step actions slot', 'admin workflow']"
 >
   <YCrudLayout
+    :heading-level="3"
     title="Release queue"
     eyebrow="Admin"
     description="Use workflow context next to the resource table."

@@ -6,6 +6,7 @@ const pageHeaderSetup = [
 
 const basicCode = [
   '<YPageHeader',
+  '  :heading-level="3"',
   '  title="Component inventory"',
   '  eyebrow="Admin"',
   '  status="Phase 2 ready"',
@@ -37,6 +38,7 @@ Page Header 用于后台页面顶部，承载页面标题、描述、状态和�
   :usage="['admin package', 'actions slot', 'page status']"
 >
   <YPageHeader
+    :heading-level="3"
     title="Component inventory"
     eyebrow="Admin"
     status="Phase 2 ready"

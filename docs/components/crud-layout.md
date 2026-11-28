@@ -52,6 +52,7 @@ const crudLayoutSetup = [
 
 const basicCode = [
   '<YCrudLayout',
+  '  :heading-level="3"',
   '  title="Component inventory"',
   '  eyebrow="Admin"',
   '  status="CRUD ready"',
@@ -110,6 +111,7 @@ CRUD Layout 是 Admin 包的资源管理页骨架。它参考主流组件库的 
   :usage="['admin package', 'layout slots', 'composed table page']"
 >
   <YCrudLayout
+    :heading-level="3"
     title="Component inventory"
     eyebrow="Admin"
     status="CRUD ready"

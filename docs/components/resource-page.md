@@ -170,6 +170,7 @@ const resourcePageSetup = [
 
 const basicCode = [
   '<YResourcePage',
+  '  :heading-level="3"',
   '  v-model:search-model="searchModel"',
   '  v-model:view-value="activeView"',
   '  title="Component resources"',
@@ -237,6 +238,7 @@ Resource Page 是 Admin 包里的页面级组合组件。它把 `YCrudLayout`、
   :usage="['resource workflow', 'search and saved views', 'drawer detail']"
 >
   <YResourcePage
+    :heading-level="3"
     v-model:search-model="searchModel"
     v-model:view-value="activeView"
     title="Component resources"
